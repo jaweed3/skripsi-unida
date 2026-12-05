@@ -1,0 +1,184 @@
+\documentclass[12pt,a4paper]{article}
+
+% Margin standar skripsi (Kiri 4cm, Atas 4cm, Kanan 3cm, Bawah 3cm)
+\usepackage[a4paper, left=4cm, top=4cm, right=3cm, bottom=3cm]{geometry}
+
+% Font Utama (Kompilasi menggunakan XeLaTeX)
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+
+% Spasi, Tabel, dan Format
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{indentfirst}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+% Bahasa & Font Arab (WAJIB dimuat SETELAH hyperref agar bidi tidak bentrok)
+\usepackage{polyglossia}
+\setdefaultlanguage{indonesian}
+\setotherlanguage{arabic}
+\newfontfamily\arabicfont[Script=Arabic, Scale=1.2]{Amiri}
+
+% Pengaturan Judul Bab, Sub-bab, dan Penomoran Tabel
+\titleformat{\section}{\centering\bfseries\fontsize{14}{16}\selectfont}{}{0em}{}
+\titleformat{\subsection}{\bfseries\fontsize{12}{14}\selectfont}{\thesubsection}{0.8em}{}
+\renewcommand{\thesubsection}{1.\arabic{subsection}}
+\renewcommand{\thetable}{1.\arabic{table}}
+
+% Paragraf menjorok ke dalam (gaya skripsi)
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+
+\begin{document}
+\renewcommand{\tablename}{Tabel}
+\sloppy
+	
+	% Header Tugas
+	\begin{center}
+		{\bfseries\large RENCANA PENELITIAN (BAB I PENDAHULUAN)}\\[0.3em]
+		{\normalsize Tugas Pertemuan ke-11 Metodologi Penelitian}\\[0.2em]
+		{\normalsize Fatih Jawwad Al Mumtaz (NIM: 452024611047)}\\
+		{\small Program Studi Teknik Informatika, Fakultas Sains dan Teknologi\\
+			Universitas Darussalam Gontor}
+	\end{center}
+	\vspace{0.5cm}
+	
+	\section*{BAB I\\PENDAHULUAN}
+	\vspace{0.3cm}
+	
+	\subsection{Latar Belakang}
+	
+	Beras (\textit{Oryza sativa} L.) merupakan pangan pokok bagi lebih dari 90\% penduduk Indonesia dengan rata-rata konsumsi mencapai 95 kg per kapita per tahun.\footnote{Badan Pusat Statistik, \textit{Pengeluaran untuk Konsumsi Penduduk Indonesia Berdasarkan Hasil Susenas} (Jakarta: BPS, 2024).} Untuk menjaga standar perdagangan dan kualitas konsumsi, Badan Standardisasi Nasional menetapkan SNI 6128:2020 sebagai acuan resmi mutu beras giling. Dalam standar ini, beras kelas Premium mensyaratkan minimal 95\% beras kepala, maksimal 5\% butir patah, serta 0\% butir mengapur dan benda asing. Sementara itu, kelas Medium I memiliki batas toleransi minimal 78\% beras kepala, maksimal 20\% butir patah, maksimal 2\% butir mengapur, dan maksimal 0,02\% benda asing.\footnote{Badan Standardisasi Nasional, \textit{SNI 6128:2020: Beras} (Jakarta: BSN, 2020).}
+	
+	Meskipun standar mutu sudah jelas, proses penilaian kualitas beras di tingkat penggilingan padi rakyat (\textit{Rice Milling Unit}/RMU) masih mengandalkan pengamatan visual secara manual. Menurut penelitian Zareiforoush dkk., penilaian manual seperti ini lambat, sangat subjektif, dan hasilnya sering berubah-ubah karena kelelahan mata pengamat (\textit{analyst visual fatigue}).\footnote{Hemad Zareiforoush dkk., ``Qualitative Classification of Milled Rice Grains Using Computer Vision and Metaheuristic Techniques,'' \textit{Journal of Food Science and Technology} 53, no. 1 (2016): 118--131, https://doi.org/10.1007/s13197-015-1947-4.} Akibat tidak adanya alat ukur yang objektif, sering terjadi ketimpangan informasi mutu antara petani dan pedagang perantara yang berujung pada pemotongan harga sepihak (\textit{price discount}) terhadap hasil panen petani.
+	
+	Dalam pandangan Islam, teknologi seharusnya hadir untuk membawa kemaslahatan bersama (\textit{maslahah 'ammah}) dan sejalan dengan prinsip \textit{maqashid al-syari'ah}.\footnote{Ab\={u} Ish\={a}q Al-Sy\={a}thib\={i}, \textit{Al-Muw\={a}faq\={a}t f\={i} Ush\={u}l al-Syar\={i}'ah} (Kairo: D\={a}r Ibn 'Aff\={a}n, 1997); Hamid Fahmy Zarkasyi, \textit{Misykat: Refleksi tentang Westernisasi, Liberalisasi, dan Islam} (Jakarta: INSISTS, 2012).} Dari sisi menjaga harta (\textit{hifdz al-mal}), alat penilaian mutu beras yang objektif dapat mencegah kecurangan takaran maupun kualitas (\textit{tatfif}) sebagaimana diperingatkan dalam QS. Al-Muthaffifin ayat 1--3:
+	
+	\begin{center}
+		\begin{Arabic}
+			وَيْلٌ لِّلْمُطَفِّفِينَ ﴿١﴾ الَّذِينَ إِذَا اكْتَالُوا عَلَى النَّاسِ يَسْتَوْفُونَ ﴿٢﴾ وَإِذَا كَالُوهُمْ أَوْ وَزَنُوهُمْ يُخْسِرُونَ ﴿٣﴾
+		\end{Arabic}
+	\end{center}
+	
+	\noindent yang artinya: ``Celakalah bagi orang-orang yang curang (dalam menakar dan menimbang), (yaitu) orang-orang yang apabila menerima takaran dari orang lain mereka minta dicukupkan, dan apabila mereka menakar atau menimbang (untuk orang lain), mereka mengurangi.'' Penilaian yang transparan juga menghindarkan jual beli dari unsur ketidakjelasan (\textit{gharar}) sehingga hak ekonomi petani tetap terlindungi (\textit{la tadhlimuna wa la tudhlamun}, QS. Al-Baqarah [2]: 279).
+	
+	Selain menjaga harta, pemeriksaan mutu beras juga berkaitan dengan pemeliharaan jiwa (\textit{hifdz an-nafs}). Al-Qur'an memerintahkan umat manusia untuk mengonsumsi makanan yang halal sekaligus baik dan aman (\textit{thayyib}), sebagaimana firman Allah SWT dalam QS. Al-Baqarah ayat 168:
+	
+	\begin{center}
+		\begin{Arabic}
+			يَا أَيُّهَا النَّاسُ كُلُوا مِمَّا فِي الْأَرْضِ حَلَالًا طَيِّبًا
+		\end{Arabic}
+	\end{center}
+	
+	\noindent yang artinya: ``Wahai manusia, makanlah sebagian (makanan) di bumi yang halal lagi baik.'' Bulir beras yang terserang jamur \textit{Fusarium} dan \textit{Moldy} berpotensi menghasilkan racun mikotoksin seperti Aflatoksin yang berbahaya bagi kesehatan. Oleh karena itu, sistem deteksi cacat beras berbasis visi komputer yang mudah diakses oleh masyarakat pedesaan menjadi upaya nyata dalam menjaga keamanan pangan sekaligus menerapkan kaidah fikih \textit{raf'ul haraj} (menghilangkan kesulitan).
+	
+	Upaya mengotomatiskan inspeksi beras sebenarnya telah lama dilakukan menggunakan metode pengolahan citra klasik, seperti ekstraksi tekstur \textit{Gray-Level Co-occurrence Matrix} (GLCM) dan algoritma \textit{Support Vector Machine} (SVM).\footnote{Robert M. Haralick, K. Shanmugam, dan Its'hak Dinstein, ``Textural Features for Image Classification,'' \textit{IEEE Transactions on Systems, Man, and Cybernetics} SMC-3, no. 6 (1973): 610--621; Chengming Sun dkk., ``Evaluation and Analysis the Chalkiness of Connected Rice Kernels Based on Image Processing Technology and Support Vector Machine,'' \textit{Journal of Cereal Science} 60, no. 2 (2014): 426--432.} Walaupun ringan dijalankan di komputer standar, akurasinya sering kali di bawah 85\% karena sulit beradaptasi dengan perbedaan varietas dan kondisi pencahayaan. Perkembangan \textit{deep learning} melalui arsitektur \textit{Convolutional Neural Networks} (CNN) dan \textit{Vision Transformer} berhasil mengatasi keterbatasan tersebut.\footnote{Alexey Dosovitskiy dkk., ``An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale,'' dalam \textit{International Conference on Learning Representations (ICLR)} (2021), arXiv:2010.11929.} Fan dkk. misalnya, merilis dataset GrainSet yang berisi 31.000 citra bulir beras dengan delapan kelas mutu visual, lalu menetapkan SE-ResNet50 sebagai model acuan (\textit{baseline}) dengan akurasi 95,70\% dan Macro F1-score 91,90\%.\footnote{Lei Fan dkk., ``GrainSet: An Annotated Grain Kernel Image Database for Visual Quality Inspection,'' \textit{Scientific Data} 10, no. 1 (2023): 778, https://doi.org/10.1038/s41597-023-02660-8.}
+	
+	Walaupun akurat, model seperti SE-ResNet50 memiliki ukuran dan beban komputasi yang terlalu besar untuk dijalankan di ponsel, yakni 26,10 juta parameter dan ukuran file model mendekati 98 MB. Mengandalkan pemrosesan berbasis \textit{cloud} juga kurang realistis karena penggilingan padi di pedesaan belum tentu memiliki koneksi internet yang stabil, selain adanya biaya sewa server. Solusi yang paling praktis adalah menjalankan model secara \textit{offline} langsung di \textit{smartphone} Android (\textit{on-device inference}), mengingat perangkat tersebut sudah umum dimiliki oleh petani dan operator penggilingan padi. Perbandingan profil komputasi model acuan berkapasitas besar dan kandidat model ringan pada studi pendahuluan disajikan pada Tabel 1.1.
+	
+	\begin{table}[h!]
+		\centering
+		\caption{Perbandingan Profil Komputasi dan Performa Model pada Studi Pendahuluan (3.100 Citra Uji GrainSet)}
+		\vspace{0.2cm}
+		\small
+		\setlength{\tabcolsep}{4pt}
+		\begin{tabular}{@{}lccccp{2.7cm}@{}}
+			\toprule
+			\textbf{Arsitektur Model} & \textbf{Params (M)} & \textbf{Ukuran ONNX} & \textbf{Akurasi} & \textbf{Macro F1} & \textbf{Keterangan} \\
+			\midrule
+			SE-ResNet50 & 26,10 & 97,67 MB & 96,42\% & 94,48\% & Baseline Acuan (Fan dkk., 2023) \\
+			Swin-Tiny & 27,53 & 107,65 MB & 95,16\% & 92,43\% & Pembanding Transformer \\
+			EfficientNet-B0 & 4,02 & 15,30 MB & 95,71\% & 93,00\% & Pembanding CNN (Tan \& Le, 2019) \\
+			MobileNetV4-Small & 2,50 & 9,52 MB & 95,23\% & 92,19\% & Kandidat Utama (Qin dkk., 2024) \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+	
+	Tantangan lain yang muncul dalam dataset GrainSet adalah ketimpangan jumlah data antar kelas (\textit{class imbalance}). Sekitar 65\% data berupa bulir Normal, sedangkan 29\% sisanya terbagi ke beberapa kelas cacat yang masing-masing hanya berjumlah 4--8\%, serta 6\% berupa kotoran (\textit{impurities}). Kondisi ini membuat metrik akurasi biasa mudah menyesatkan karena model bisa terlihat akurat hanya dengan menebak kelas mayoritas. Oleh karena itu, Macro F1-score digunakan sebagai tolok ukur utama agar kemampuan model dalam mengenali kelas cacat minoritas tetap terpantau.
+	
+	Untuk menjawab kebutuhan ukuran kecil dan kecepatan tinggi di perangkat Android, penelitian ini memfokuskan kajian pada penggunaan arsitektur ringan seperti MobileNetV4-Small yang dikombinasikan dengan teknik kompresi \textit{Post-Training Integer Quantization} (PTQ INT8).\footnote{Danfeng Qin dkk., ``MobileNetV4: Universal Models for the Mobile Ecosystem,'' dalam \textit{Proceedings of the European Conference on Computer Vision (ECCV)} (2024), arXiv:2404.10518; Benoit Jacob dkk., ``Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference,'' dalam \textit{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)} (2018): 2704--2713.} Teknik PTQ INT8 dipilih karena mampu menekan ukuran model hingga sekitar 2,5 MB untuk dijalankan melalui ONNX Runtime Mobile tanpa perlu proses pelatihan ulang yang rumit. Hasil klasifikasi delapan kelas dari model tersebut kemudian dipetakan ke dalam kategori mutu SNI 6128:2020 melalui aplikasi Android yang bekerja sepenuhnya secara \textit{offline}.
+	
+	\subsection{Rumusan Masalah}
+	
+	Berdasarkan latar belakang tersebut, rumusan masalah dalam penelitian ini adalah:
+	\begin{enumerate}[leftmargin=1.25cm, itemsep=2pt]
+		\item Bagaimana kinerja model \textit{deep learning} berarsitektur ringan dalam mengklasifikasikan delapan kelas mutu visual bulir beras pada dataset GrainSet yang memiliki ketimpangan kelas ekstrem dibandingkan dengan model \textit{baseline} berkapasitas besar?
+		\item Sejauh mana penerapan kompresi \textit{Post-Training Integer Quantization} (PTQ INT8) memengaruhi ukuran model, kecepatan inferensi di perangkat mobile, serta kestabilan performa klasifikasi pada kelas cacat minoritas?
+		\item Bagaimana efektivitas integrasi model terkompresi ke dalam aplikasi Android \textit{offline} dalam memetakan hasil klasifikasi visual ke standar mutu beras SNI 6128:2020?
+	\end{enumerate}
+	
+	\subsection{Tujuan Penelitian}
+	
+	Sejalan dengan rumusan masalah di atas, tujuan dari penelitian ini adalah:
+	\begin{enumerate}[leftmargin=1.25cm, itemsep=2pt]
+		\item Mengevaluasi dan membandingkan kinerja klasifikasi serta efisiensi komputasi antara arsitektur ringan (seperti MobileNetV4-Small dan EfficientNet-B0) dengan model \textit{baseline} berkapasitas besar (SE-ResNet50 dan Swin-Tiny) pada dataset GrainSet.\footnote{Mingxing Tan dan Quoc V. Le, ``EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks,'' dalam \textit{International Conference on Machine Learning (ICML)} (PMLR, 2019): 6105--6114.}
+		\item Menganalisis dampak kompresi PTQ INT8 menggunakan ONNX Runtime terhadap pengurangan ukuran model, waktu inferensi pada perangkat Android, serta retensi akurasi dan Macro F1-score pada kelas cacat minoritas.
+		\item Mengimplementasikan model terkompresi ke dalam aplikasi Android \textit{offline} yang mampu menghitung persentase mutu beras secara otomatis sesuai standar SNI 6128:2020.
+	\end{enumerate}
+	
+	\subsection{Batasan Masalah}
+	
+	Agar penelitian tetap terarah dan terukur, ruang lingkup penelitian dibatasi pada hal-hal berikut:
+	\begin{enumerate}[leftmargin=1.25cm, itemsep=2pt]
+		\item Data pelatihan dan pengujian menggunakan subset citra beras (\textit{Rice}) dari dataset publik GrainSet sebanyak 31.000 citra bulir tunggal (\textit{single-kernel}) yang terdiri atas delapan kelas: \textit{Normal}, \textit{Fusarium \& Shriveled}, \textit{Sprouted}, \textit{Moldy}, \textit{Broken}, \textit{Attacked by Pests}, \textit{Unripe}, dan \textit{Impurities}.
+		\item Kompresi model difokuskan pada metode \textit{Post-Training Integer Quantization} (PTQ INT8) dalam format ONNX, tanpa membandingkan dengan metode \textit{Quantization-Aware Training} (QAT) atau \textit{pruning}.
+		\item Pengujian aplikasi dan latensi inferensi dibatasi pada perangkat Android (minimal Android 10, arsitektur ARM64, RAM 3 GB) dengan pemrosesan sepenuhnya \textit{offline}.
+		\item Penilaian mutu beras berdasarkan SNI 6128:2020 hanya mencakup parameter fisik yang tampak secara visual (butir utuh, butir patah, butir mengapur, butir rusak/berjamur, dan benda asing), tidak termasuk pengujian kadar air maupun kandungan kimia.
+	\end{enumerate}
+	
+	\subsection{Manfaat Penelitian}
+	
+	Penelitian ini diharapkan dapat memberikan manfaat sebagai berikut:
+	\begin{enumerate}[leftmargin=1.25cm, itemsep=4pt]
+		\item \textbf{Bagi Mahasiswa}\\
+		Memberikan pemahaman praktis mengenai tahapan pengembangan sistem \textit{Edge AI} secara utuh, mulai dari melatih model visi komputer pada dataset yang tidak seimbang, mengompresi model dengan kuantisasi INT8, hingga menerapkannya secara \textit{offline} di perangkat Android.
+		
+		\item \textbf{Bagi Kampus (Universitas Darussalam Gontor)}\\
+		Menambah referensi penelitian terapan di Program Studi Teknik Informatika dalam bidang visi komputer dan teknologi pangan, serta menjadi contoh penerapan integrasi nilai Islam (\textit{hifdz al-mal} dan \textit{hifdz an-nafs}) dalam rekayasa perangkat lunak.
+		
+		\item \textbf{Bagi Masyarakat}\\
+		Menawarkan alternatif alat bantu pemeriksaan mutu beras yang cepat, objektif, dan murah bagi petani maupun pengelola RMU di pedesaan cukup dengan memanfaatkan \textit{smartphone} yang sudah ada.
+		
+		\item \textbf{Bagi Peneliti Lain}\\
+		Menjadi bahan rujukan mengenai kompromi (\textit{trade-off}) antara kompresi model ringan (INT8) dan akurasi pada kelas cacat minoritas, yang dapat dikembangkan lebih lanjut untuk deteksi banyak bulir sekaligus (\textit{multi-kernel}) maupun pengujian pada varietas beras lokal Indonesia.
+	\end{enumerate}
+	
+	\newpage
+	\section*{DAFTAR PUSTAKA}
+	\vspace{0.2cm}
+	\begin{flushleft}
+		\setlength{\parindent}{-0.75cm}
+		\setlength{\leftskip}{0.75cm}
+		\setlength{\parskip}{6pt}
+		
+		Al-Sy\={a}thib\={i}, Ab\={u} Ish\={a}q. \textit{Al-Muw\={a}faq\={a}t f\={i} Ush\={u}l al-Syar\={i}'ah}. Kairo: D\={a}r Ibn 'Aff\={a}n, 1997.
+		
+		Badan Pusat Statistik. \textit{Pengeluaran untuk Konsumsi Penduduk Indonesia Berdasarkan Hasil Susenas}. Jakarta: BPS, 2024.
+		
+		Badan Standardisasi Nasional. \textit{SNI 6128:2020: Beras}. Jakarta: BSN, 2020.
+		
+		Dosovitskiy, Alexey, Lucas Beyer, Alexander Kolesnikov, Dirk Weissenborn, Xiaohua Zhai, Thomas Unterthiner, Mostafa Dehghani, dkk. ``An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale.'' Dalam \textit{International Conference on Learning Representations (ICLR)}. 2021. arXiv:2010.11929.
+		
+		Fan, Lei, Yiwen Ding, Dongdong Fan, Yong Wu, Hongxia Chu, Maurice Pagnucco, dan Yang Song. ``GrainSet: An Annotated Grain Kernel Image Database for Visual Quality Inspection.'' \textit{Scientific Data} 10, no. 1 (2023): 778. https://doi.org/10.1038/s41597-023-02660-8.
+		
+		Haralick, Robert M., K. Shanmugam, dan Its'hak Dinstein. ``Textural Features for Image Classification.'' \textit{IEEE Transactions on Systems, Man, and Cybernetics} SMC-3, no. 6 (1973): 610--621. https://doi.org/10.1109/TSMC.1973.4309314.
+		
+		Jacob, Benoit, Skirmantas Kligys, Bo Chen, Menglong Zhu, Matthew Tang, Andrew Howard, Hartwig Adam, dan Dmitry Kalenichenko. ``Quantization and Training of Neural Networks for Efficient Integer-Arithmetic-Only Inference.'' Dalam \textit{Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}, 2704--2713. 2018.
+		
+		Qin, Danfeng, Chas Leichner, Manolis Delakis, Marco Fornoni, Shixin Luo, Fan Yang, Weijun Wang, dkk. ``MobileNetV4: Universal Models for the Mobile Ecosystem.'' Dalam \textit{Proceedings of the European Conference on Computer Vision (ECCV)}. 2024. arXiv:2404.10518.
+		
+		Sun, Chengming, Tao Liu, Chunlei Ji, Ming Jiang, Tian Tian, Doudou Guo, Lijian Wang, Yingying Chen, dan Xinkai Liang. ``Evaluation and Analysis the Chalkiness of Connected Rice Kernels Based on Image Processing Technology and Support Vector Machine.'' \textit{Journal of Cereal Science} 60, no. 2 (2014): 426--432. https://doi.org/10.1016/j.jcs.2014.04.009.
+		
+		Tan, Mingxing, dan Quoc V. Le. ``EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks.'' Dalam \textit{International Conference on Machine Learning (ICML)}, 6105--6114. PMLR, 2019.
+		
+		Zareiforoush, Hemad, Saeid Minaei, Mohammad Reza Alizadeh, dan Ahmad Banakar. ``Qualitative Classification of Milled Rice Grains Using Computer Vision and Metaheuristic Techniques.'' \textit{Journal of Food Science and Technology} 53, no. 1 (2016): 118--131. https://doi.org/10.1007/s13197-015-1947-4.
+		
+		Zarkasyi, Hamid Fahmy. \textit{Misykat: Refleksi tentang Westernisasi, Liberalisasi, dan Islam}. Jakarta: INSISTS, 2012.
+		
+	\end{flushleft}
+	
+\end{document}

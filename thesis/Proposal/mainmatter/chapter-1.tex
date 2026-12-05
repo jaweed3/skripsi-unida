@@ -1,0 +1,71 @@
+\chapter{PENDAHULUAN}
+	\section{Latar Belakang}
+
+	Beras merupakan pangan pokok bagi sebagian besar penduduk Indonesia, sehingga mutunya berkaitan langsung dengan ketahanan pangan, keadilan harga, dan keamanan konsumsi. Mutu beras di Indonesia diatur melalui SNI 6128:2020 yang dikeluarkan Badan Standardisasi Nasional \cite{bsn2020sni}. Dalam praktiknya, penilaian mutu di penggilingan padi rakyat dan gudang lokal masih banyak bertumpu pada pengamatan visual manusia. Cara ini lambat, subjektif, dan dipengaruhi kelelahan serta kondisi pencahayaan pengamat \cite{zareiforoush2016qualitative,xia2025overall}. Akibatnya, petani kecil rentan menerima penilaian mutu yang tidak konsisten saat bertransaksi dengan pedagang perantara.
+
+	Kemajuan visi komputer dan \textit{deep learning} membuka peluang untuk mengotomatiskan inspeksi ini. Fan dkk. \cite{fan2023grainset} membangun GrainSet, basis data citra bulir tunggal yang memuat lebih dari 350 ribu citra empat jenis serealia, dengan subset beras sebanyak 31.000 citra yang terbagi ke dalam delapan kelas: \textit{Normal}, \textit{Fusarium \& Shriveled} (F\&S), \textit{Sprouted} (SD), \textit{Moldy} (MY), \textit{Attacked by Pests} (AP), \textit{Broken} (BN), \textit{Unripe} (UN), dan \textit{Impurities} (IM). Model acuan mereka, yaitu ResNet-50 dengan modul \textit{Squeeze-and-Excitation}, mencapai akurasi sekitar 95,7\% dan F1-score sekitar 91,9\% pada subset beras. Penelitian lain juga menunjukkan bahwa deteksi dan klasifikasi bulir beras berbasis citra layak dilakukan, baik pada citra mikroskop industri \cite{xia2025overall,moses2022damage} maupun pada foto kamera ponsel \cite{saeedi2024cellphone}.
+
+	Namun terdapat jarak antara hasil di laboratorium dan pemakaian di lapangan. Pertama, model acuan berukuran besar: SE-ResNet50 memiliki sekitar 26,1 juta parameter dan berkas ONNX sekitar 98 MB, sehingga tidak ideal dijalankan di ponsel kelas menengah ke bawah. Kedua, penggilingan di wilayah perdesaan tidak selalu memiliki koneksi internet yang stabil, sehingga inferensi berbasis \textit{cloud} kurang praktis. Ketiga, citra GrainSet diambil dengan perangkat pencitraan khusus \cite{fan2023grainset}, sedangkan pengguna di lapangan akan memotret dengan kamera ponsel; Xia dkk. \cite{xia2025overall} sendiri menyebut evaluasi desain ringan pada perangkat keras nyata sebagai pekerjaan lanjutan yang masih diperlukan. Karena itu, pendekatan \textit{Edge AI}, yakni inferensi langsung di perangkat tanpa server, menjadi arah yang relevan, didukung arsitektur ringan seperti MobileNetV4 \cite{qin2024mobilenetv4}, EfficientNet \cite{tan2019efficientnet}, dan MobileNetV3 \cite{howard2019mobilenetv3}, serta kuantisasi bilangan bulat \cite{jacob2018quantization}.
+
+	Studi pendahuluan yang telah dilakukan penulis pada 3.100 citra uji resmi GrainSet memperlihatkan pola tersebut (Tabel~\ref{tab:pendahuluan}). MobileNetV4-Small memperoleh akurasi 95,23\% dan \textit{Macro F1} 92,19\%, selisih sekitar 1,2 poin akurasi dari SE-ResNet50 (96,42\%), dengan jumlah parameter sekitar 10 kali lebih kecil dan ukuran berkas ONNX 9,52 MB. Setelah kuantisasi INT8, ukurannya menjadi 2,52 MB (berkurang sekitar 73,5\% dari versi FP32). Perlu dicatat bahwa selisih antar model ringan sangat tipis dan baru dari satu kali pelatihan, sehingga perlu diuji ulang dengan beberapa \textit{seed}. Studi pendahuluan juga menemukan bahwa kuantisasi INT8 dinamis pada CPU komputer pelatihan tidak mempercepat inferensi (6,41 ms dibanding 1,69 ms pada FP32). Artinya, pengecilan ukuran tidak otomatis berarti lebih cepat, dan pengukuran harus dilakukan pada perangkat Android sebenarnya.
+
+	\begin{table}[h!]
+		\centering
+		\caption{Hasil studi pendahuluan pada 3.100 citra uji GrainSet (kelas Rice, 8 kategori). Latensi diukur pada CPU komputer pelatihan dengan ONNX Runtime (4 \textit{thread}), belum pada perangkat Android.}
+		\label{tab:pendahuluan}
+		\small
+		\begin{tabular}{lccccc}
+			\toprule
+			\textbf{Model} & \textbf{Param. (juta)} & \textbf{ONNX FP32 (MB)} & \textbf{Akurasi (\%)} & \textbf{Macro F1 (\%)} & \textbf{Latensi (ms)} \\
+			\midrule
+			SE-ResNet50 (acuan) & 26,10 & 97,67 & 96,42 & 94,48 & 404,0 \\
+			Swin-Tiny & 27,53 & 107,65 & 95,16 & 92,43 & 51,8 \\
+			EfficientNet-B0 & 4,02 & 15,30 & 95,71 & 93,00 & 4,7 \\
+			MobileNetV4-Small & 2,50 & 9,52 & 95,23 & 92,19 & 1,7 \\
+			MobileNetV3-Large & 4,21 & 16,06 & 95,03 & 92,55 & 3,1 \\
+			\bottomrule
+		\end{tabular}
+	\end{table}
+
+	Akurasi saja juga belum cukup. Sekitar dua pertiga citra uji berupa kelas \textit{Normal}, sedangkan tujuh kelas lainnya hanya berjumlah 150--200 citra, sehingga \textit{Macro F1} lebih layak dijadikan metrik utama. Selain itu, pengguna perlu tahu apakah model memperhatikan bagian bulir yang tepat. Teknik \textit{Grad-CAM} \cite{selvaraju2017gradcam} dapat memvisualisasikan area citra yang memengaruhi keputusan model, dan telah dipakai bersama \textit{Swin Transformer} pada tugas penghitungan biji-bijian \cite{chen2026swin}. Pada 16 sampel uji awal (dua per kelas), masing-masing dari tiga model (SE-ResNet50, Swin-Tiny, MobileNetV4-Small) benar pada 15 sampel. SE-ResNet50 dan MobileNetV4-Small keliru pada satu bulir \textit{Normal} yang sama (masing-masing dikira \textit{Sprouted} dan \textit{Attacked by Pests}), sedangkan Swin-Tiny keliru pada satu bulir \textit{Moldy}. Kesalahan yang berbeda antar arsitektur ini menjadi alasan untuk menganalisis penjelasan visual secara lebih sistematis, bukan hanya membandingkan angka.
+
+	Dari sudut pandang nilai Islam, penilaian mutu yang objektif sejalan dengan larangan berbuat curang dalam takaran dan timbangan (QS. al-Muthaffifin [83]: 1--3) serta perintah mengonsumsi makanan yang halal dan baik (\textit{thayyib}) (QS. al-Baqarah [2]: 168). Alat bantu yang murah dan mudah diakses membantu melindungi harta (\textit{hifdz al-mal}) petani dan kesehatan konsumen (\textit{hifdz an-nafs}), terutama terkait bulir berjamur yang berpotensi mengandung racun. %% Tempelkan blok ayat berbahasa Arab dari tugas11.tex di sini bila dosen mensyaratkan.
+
+	Berdasarkan uraian tersebut, penelitian ini mengusulkan pengembangan klasifikasi mutu bulir padi berbasis \textit{Edge AI} pada aplikasi \textit{mobile}, dengan membandingkan arsitektur ringan terhadap model acuan, menganalisis perilaku model melalui \textit{Grad-CAM}, serta mengukur dampak kuantisasi dan latensi pada perangkat Android. Penelitian ini merupakan bagian dari riset hibah pembimbing tentang deteksi dan klasifikasi bulir padi, dengan fokus penulis pada penerapan ke aplikasi \textit{mobile}.
+
+	\section{Rumusan Masalah}
+	Berdasarkan permasalahan yang telah dijelaskan penulis pada bagian latar belakang, maka rumusan masalah yang dapat dibuat adalah sebagai berikut:
+	\begin{secenumerate}
+		\item Belum diketahuinya arsitektur ringan yang paling sesuai untuk mengklasifikasikan delapan kelas mutu bulir padi pada dataset GrainSet, karena model acuan SE-ResNet50 berukuran besar (sekitar 26,1 juta parameter dan 98 MB) dan perbandingannya dengan arsitektur ringan serta Swin-Tiny belum diuji dengan pengulangan pelatihan yang memadai.
+		\item Belum dianalisisnya pola perhatian model menggunakan \textit{Grad-CAM} pada arsitektur CNN, \textit{Transformer}, dan arsitektur ringan, sehingga penyebab kesalahan klasifikasi, terutama pada kelas minoritas, belum dapat dijelaskan.
+		\item Belum diketahuinya dampak kuantisasi INT8 terhadap latensi inferensi dan kinerja klasifikasi pada perangkat Android, karena studi pendahuluan pada CPU komputer menunjukkan ukuran model mengecil tetapi inferensi tidak menjadi lebih cepat.
+		\item Belum tersedianya aplikasi \textit{mobile offline} yang menjalankan model terpilih untuk mengklasifikasikan bulir padi dari foto kamera ponsel, serta belum diketahui kelayakan teknisnya pada foto yang domainnya berbeda dari citra GrainSet.
+	\end{secenumerate}
+
+	\section{Tujuan Penelitian}
+	Tujuan penelitian ini adalah:
+	\begin{secenumerate}
+		\item Membandingkan kinerja klasifikasi dan efisiensi model arsitektur ringan dengan SE-ResNet50 dan Swin-Tiny pada dataset GrainSet menggunakan pengulangan pelatihan dan metrik yang sesuai untuk data tidak seimbang.
+		\item Menganalisis perbedaan pola perhatian antar arsitektur menggunakan \textit{Grad-CAM} dan mengaitkannya dengan jenis kesalahan klasifikasi.
+		\item Mengukur dampak kuantisasi INT8 terhadap ukuran, latensi pada perangkat Android, dan retensi kinerja klasifikasi.
+		\item Mengimplementasikan dan menguji aplikasi \textit{mobile offline} berbasis model terpilih, termasuk pengujian pada foto yang diambil dengan kamera ponsel.
+	\end{secenumerate}
+
+	\section{Batasan Masalah}
+	Agar penelitian terarah, ruang lingkupnya dibatasi sebagai berikut:
+	\begin{secenumerate}
+		\item Data pelatihan dan pengujian menggunakan subset \textit{Rice} dari GrainSet (31.000 citra bulir tunggal, delapan kelas) dengan pembagian data resmi; data tambahan berupa foto kamera ponsel dikumpulkan dalam jumlah terbatas khusus untuk pengujian ketahanan aplikasi.
+		\item Model yang dibandingkan terbatas pada SE-ResNet50, Swin-Tiny, EfficientNet-B0, MobileNetV4-Small, dan MobileNetV3-Large.
+		\item Kompresi difokuskan pada \textit{Post-Training Quantization} (PTQ) INT8; \textit{Quantization-Aware Training} dan \textit{pruning} tidak dibahas.
+		\item Pengukuran latensi dilakukan pada sejumlah perangkat Android yang tersedia bagi penulis, tanpa koneksi internet.
+		\item Keluaran aplikasi berupa kelas mutu dan komposisi bulir berdasarkan hitungan butir; pemetaan ke parameter SNI 6128:2020 hanya bersifat indikatif karena SNI menggunakan persentase berat dan parameter yang tidak sepenuhnya identik dengan delapan kelas GrainSet.
+	\end{secenumerate}
+
+	\section{Manfaat Penelitian}
+	Penelitian ini diharapkan memberi manfaat berikut:
+	\begin{secenumerate}
+		\item \textbf{Bagi Mahasiswa}: memberi pengalaman menyeluruh membangun sistem \textit{Edge AI}, mulai dari pelatihan pada data tidak seimbang, analisis penjelasan model, kuantisasi, hingga penerapan di Android.
+		\item \textbf{Bagi Kampus}: menambah rujukan penelitian terapan visi komputer untuk pangan di Program Studi Teknik Informatika dan mendukung keterlibatan mahasiswa dalam riset hibah dosen, dengan integrasi nilai Islam dalam rekayasa perangkat lunak.
+		\item \textbf{Bagi Masyarakat}: menyediakan alat bantu pemeriksaan mutu bulir padi yang cepat, murah, dan dapat berjalan tanpa internet bagi petani dan pengelola penggilingan.
+		\item \textbf{Bagi Peneliti Lain}: menyediakan data perbandingan arsitektur, analisis \textit{Grad-CAM}, dan pengukuran perangkat nyata yang dapat dikembangkan ke deteksi banyak bulir sekaligus dan varietas lokal Indonesia.
+	\end{secenumerate}

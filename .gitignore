@@ -1,0 +1,50 @@
+# OS & Editor
+.DS_Store
+._*
+*.swp
+.vscode/
+.idea/
+
+# Python / ML
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+wandb/
+mlruns/
+
+# Large ML Artifacts & Datasets (keep in pc-putih / external storage)
+ml/runs/
+ml/datasets/rice/
+*.pth
+*.pt
+*.ckpt
+*.onnx
+!mobile/assets/models/*.onnx
+
+# LaTeX build intermediates (keep compiled *.pdf)
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+
+# Flutter / Mobile
+mobile/build/
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/.packages
+mobile/android/.gradle/
+mobile/ios/Pods/

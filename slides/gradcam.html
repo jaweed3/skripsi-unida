@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Grad-CAM Explainability — Skripsi Edge AI Mutu Beras (UNIDA Gontor)
+    </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background: #fafafa;
+        color: #09090b;
+      }
+      .font-mono-code {
+        font-family: "Geist Mono", monospace;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid #e4e4e7;
+        border-radius: 10px;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      }
+      .filter-btn.active {
+        background: #09090b;
+        color: #fff;
+        border-color: #09090b;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen p-4 sm:p-6 md:p-8 max-w-6xl mx-auto">
+    <!-- Header -->
+    <header
+      class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-zinc-200 mb-6"
+    >
+      <div>
+        <div class="flex items-center space-x-2">
+          <span
+            class="px-2 py-0.5 text-[10px] font-mono-code font-bold bg-zinc-950 text-white rounded"
+            >GRAD-CAM EXPLAINABILITY</span
+          >
+        </div>
+        <h1 class="text-xl sm:text-2xl font-extrabold text-zinc-950 mt-1">
+          Visualisasi Grad-CAM: Swin-Tiny vs SE-ResNet50 vs MobileNetV4-Small
+        </h1>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <a
+          href="./experiments.html"
+          class="px-3 py-1.5 text-xs font-mono-code font-semibold bg-white border border-zinc-300 rounded hover:bg-zinc-100 transition"
+        >
+          <i class="fa-solid fa-arrow-left mr-1"></i> Kembali ke Experiments
+        </a>
+        <a
+          href="./"
+          class="px-3 py-1.5 text-xs font-mono-code font-semibold bg-white border border-zinc-300 rounded hover:bg-zinc-100 transition"
+        >
+          <i class="fa-solid fa-chalkboard mr-1"></i> Slides
+        </a>
+      </div>
+    </header>
+
+    <!-- Model Target Layers Summary -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-6">
+      <div class="card p-3.5 border-l-4 border-l-red-500">
+        <div class="text-[10px] uppercase font-mono-code text-zinc-500">
+          1. Swin-Tiny (ViT 2026)
+        </div>
+        <div class="text-sm font-bold font-mono-code mt-0.5">
+          layers[-1].blocks[-1].norm2
+        </div>
+        <div class="text-[11px] text-zinc-500 mt-1">
+          Reshape 7&times;7 (768 ch) &bull; Windowed self-attention cenderung
+          menyebar global di sepanjang badan bulir.
+        </div>
+      </div>
+      <div class="card p-3.5 border-l-4 border-l-blue-600">
+        <div class="text-[10px] uppercase font-mono-code text-zinc-500">
+          2. SE-ResNet50 (Baseline CNN)
+        </div>
+        <div class="text-sm font-bold font-mono-code mt-0.5">layer4[-1]</div>
+        <div class="text-[11px] text-zinc-500 mt-1">
+          Spatial 7&times;7 (2048 ch) &bull; Atensi fokus pada fitur cacat lokal
+          (ujung kecambah, bercak hama, patahan).
+        </div>
+      </div>
+      <div class="card p-3.5 border-l-4 border-l-emerald-600">
+        <div
+          class="text-[10px] uppercase font-mono-code text-emerald-700 font-bold"
+        >
+          3. MobileNetV4-Small (Kandidat Utama)
+        </div>
+        <div class="text-sm font-bold font-mono-code text-emerald-800 mt-0.5">
+          blocks[-1]
+        </div>
+        <div class="text-[11px] text-zinc-600 mt-1">
+          Spatial 7&times;7 (960 ch) &bull; Meskipun 10&times; lebih ringan,
+          lokalisasi fitur cacatnya tetap tajam dan konsisten.
+        </div>
+      </div>
+    </section>
+
+    <!-- View Mode & Class Filter -->
+    <section class="card p-4 mb-6">
+      <div
+        class="flex flex-col md:flex-row md:items-center justify-between gap-3"
+      >
+        <div class="flex flex-wrap items-center gap-1.5" id="classFilters">
+          <button
+            data-class="ALL"
+            class="filter-btn active px-2.5 py-1 text-xs font-mono-code border border-zinc-300 rounded transition"
+          >
+            Semua (16)
+          </button>
+          <button
+            data-class="0_NOR"
+            class="filter-btn px-2.5 py-1 text-xs font-mono-code border border-zinc-300 rounded hover:bg-zinc-100 transition"
+          >
+            0_NOR
+          </button>
+          <button
+            data-class="1_F&S"
+            class="filter-btn px-2.5 py-1 text-xs font-mono-code border border-zinc-300 rounded hover:bg-zinc-100 transition"
+          >
+            1_F&amp;S
+          </button>
+          <button
+            data-class="2_SD"
+            class="filter-btn px-2.5 py-1 text-xs font-mono-code border border-zinc-300 rounded hover:bg-zinc-100 transition"
+          >
+            2_SD
+          </button>
+          <button
+            data-class="3_MY"
+            class="filter-btn px-2.5 py-1 text-xs font-mono-code border border-zinc-300 rounded hover:bg-zinc-100 transition"
+          >
+            3_MY
+          </button>
+          <button
+            data-class="4_AP"
+            class="filter-btn px-2.5 py-1 text-xs font-mono-code border border-zinc-300 rounded hover:bg-zinc-100 transition"
+          >
+            4_AP
+          </button>
+          <button
+            data-class="5_BN"
+            class="filter-btn px-2.5 py-1 text-xs font-mono-code border border-zinc-300 rounded hover:bg-zinc-100 transition"
+          >
+            5_BN
+          </button>
+          <button
+            data-class="6_UN"
+            class="filter-btn px-2.5 py-1 text-xs font-mono-code border border-zinc-300 rounded hover:bg-zinc-100 transition"
+          >
+            6_UN
+          </button>
+          <button
+            data-class="7_IM"
+            class="filter-btn px-2.5 py-1 text-xs font-mono-code border border-zinc-300 rounded hover:bg-zinc-100 transition"
+          >
+            7_IM
+          </button>
+        </div>
+        <button
+          id="toggleGridBtn"
+          class="px-3 py-1.5 text-xs font-mono-code font-semibold bg-zinc-100 border border-zinc-300 rounded hover:bg-zinc-200 transition self-start md:self-auto"
+        >
+          <i class="fa-solid fa-table-cells mr-1"></i> Tampilkan Grid 8 Kelas
+        </button>
+      </div>
+    </section>
+
+    <!-- Summary Grid (collapsible) -->
+    <section id="summaryGridSection" class="card p-4 mb-6 hidden">
+      <div class="flex items-center justify-between mb-3">
+        <h2
+          class="text-sm font-bold font-mono-code uppercase tracking-wider text-zinc-800"
+        >
+          Grid Ringkasan 8 Kelas (1 Sampel Representatif per Kelas)
+        </h2>
+        <span class="text-[11px] font-mono-code text-zinc-500"
+          >Klik gambar untuk memperbesar</span
+        >
+      </div>
+      <img
+        src="./assets/gradcam/gradcam_comparison_grid.png"
+        alt="Grad-CAM 8 Class Comparison Grid"
+        class="w-full rounded border border-zinc-200 cursor-zoom-in"
+        onclick="
+          openLightbox(
+            this.src,
+            'Grid Ringkasan 8 Kelas — Swin-Tiny vs SE-ResNet50 vs MobileNetV4-Small',
+          )
+        "
+      />
+    </section>
+
+    <!-- Per-Sample Cards Container -->
+    <section id="samplesContainer" class="space-y-4 mb-8"></section>
+
+    <!-- Lightbox Modal -->
+    <div
+      id="lightbox"
+      class="fixed inset-0 bg-black/85 z-50 hidden items-center justify-center p-4"
+      onclick="closeLightbox()"
+    >
+      <div
+        class="max-w-6xl w-full bg-white rounded-lg p-3 relative"
+        onclick="event.stopPropagation()"
+      >
+        <div
+          class="flex items-center justify-between pb-2 mb-2 border-b border-zinc-200"
+        >
+          <span
+            id="lightboxCaption"
+            class="text-xs font-mono-code font-semibold text-zinc-800"
+          ></span>
+          <button
+            onclick="closeLightbox()"
+            class="px-2 py-1 text-xs font-mono-code bg-zinc-100 hover:bg-zinc-200 rounded"
+          >
+            Tutup (ESC)
+          </button>
+        </div>
+        <img
+          id="lightboxImg"
+          src=""
+          alt="Zoomed Grad-CAM"
+          class="w-full max-h-[82vh] object-contain mx-auto"
+        />
+      </div>
+    </div>
+
+    <footer
+      class="text-center text-[11px] font-mono-code text-zinc-400 py-4 border-t border-zinc-200"
+    >
+      Grad-CAM dijalankan pada NVIDIA RTX 4060 menggunakan checkpoint terbaik
+      masing-masing model &bull; UNIDA Gontor 2026
+    </footer>
+
+    <script>
+      const CLASS_NAMES = {
+        "0_NOR": "0_NOR (Normal)",
+        "1_F&S": "1_F&S (Fusarium / Shriveled)",
+        "2_SD": "2_SD (Sprouted)",
+        "3_MY": "3_MY (Moldy)",
+        "4_AP": "4_AP (Attacked by Pests)",
+        "5_BN": "5_BN (Broken)",
+        "6_UN": "6_UN (Unripe)",
+        "7_IM": "7_IM (Impurities)",
+      };
+
+      let allSamples = [];
+      let activeClass = "ALL";
+
+      function badgeHtml(label, info) {
+        const ok = info.correct;
+        const cls = ok
+          ? "bg-emerald-50 text-emerald-800 border-emerald-200"
+          : "bg-red-50 text-red-700 border-red-200";
+        const icon = ok ? "fa-check" : "fa-xmark";
+        return `<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded border text-[11px] font-mono-code ${cls}">
+                <i class="fa-solid ${icon}"></i>
+                <strong>${label}:</strong> ${info.pred_dir} (${info.confidence_pct.toFixed(1)}%)
+            </span>`;
+      }
+
+      function renderSamples() {
+        const container = document.getElementById("samplesContainer");
+        const filtered =
+          activeClass === "ALL"
+            ? allSamples
+            : allSamples.filter((s) => s.class_dir === activeClass);
+
+        container.innerHTML = filtered
+          .map((item) => {
+            const imgPath = `./assets/gradcam/${item.strip_image}`;
+            const title = `${CLASS_NAMES[item.class_dir] || item.class_dir} — ${item.filename}`;
+            return `
+                <article class="card p-4">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2 mb-3">
+                        <div>
+                            <span class="text-xs font-mono-code font-bold text-zinc-900">${CLASS_NAMES[item.class_dir] || item.class_dir}</span>
+                            <span class="text-[11px] font-mono-code text-zinc-500 ml-2">${item.filename}</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            ${badgeHtml("Swin-Tiny", item.models.swin_tiny)}
+                            ${badgeHtml("SE-ResNet50", item.models.seresnet50)}
+                            ${badgeHtml("MobileNetV4-S", item.models.mobilenetv4_small)}
+                        </div>
+                    </div>
+                    <img src="${imgPath}" alt="${title}" loading="lazy" class="w-full rounded border border-zinc-200 cursor-zoom-in" onclick="openLightbox('${imgPath}', '${title}')">
+                </article>`;
+          })
+          .join("");
+      }
+
+      function openLightbox(src, caption) {
+        const lb = document.getElementById("lightbox");
+        document.getElementById("lightboxImg").src = src;
+        document.getElementById("lightboxCaption").textContent = caption;
+        lb.classList.remove("hidden");
+        lb.classList.add("flex");
+      }
+
+      function closeLightbox() {
+        const lb = document.getElementById("lightbox");
+        lb.classList.add("hidden");
+        lb.classList.remove("flex");
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeLightbox();
+      });
+
+      document.getElementById("classFilters").addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-class]");
+        if (!btn) return;
+        activeClass = btn.dataset.class;
+        document
+          .querySelectorAll(".filter-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderSamples();
+      });
+
+      document.getElementById("toggleGridBtn").addEventListener("click", () => {
+        const sec = document.getElementById("summaryGridSection");
+        const btn = document.getElementById("toggleGridBtn");
+        const hidden = sec.classList.toggle("hidden");
+        btn.innerHTML = hidden
+          ? '<i class="fa-solid fa-table-cells mr-1"></i> Tampilkan Grid 8 Kelas'
+          : '<i class="fa-solid fa-eye-slash mr-1"></i> Sembunyikan Grid 8 Kelas';
+      });
+
+      fetch("./assets/gradcam/gradcam_metrics.json")
+        .then((r) => r.json())
+        .then((data) => {
+          allSamples = data;
+          renderSamples();
+        })
+        .catch((err) => {
+          document.getElementById("samplesContainer").innerHTML =
+            `<div class="card p-4 text-xs font-mono-code text-red-600">Gagal memuat gradcam_metrics.json (${err}). Pastikan halaman diakses melalui web server (bukan file://).</div>`;
+        });
+    </script>
+  </body>
+</html>

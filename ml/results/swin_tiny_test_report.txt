@@ -1,0 +1,18 @@
+Test Accuracy    : 95.16%
+Test Macro F1    : 92.43%
+Test Weighted F1 : 95.34%
+
+                            precision    recall  f1-score   support
+
+            0_NOR (Normal)     0.9968    0.9475    0.9715      2000
+1_F&S (Fusarium/Shriveled)     0.9463    0.9400    0.9431       150
+           2_SD (Sprouted)     0.7277    0.9800    0.8352       150
+              3_MY (Moldy)     0.9189    0.9067    0.9128       150
+  4_AP (Attacked by Pests)     0.7796    0.9667    0.8631       150
+             5_BN (Broken)     0.9527    0.9400    0.9463       150
+             6_UN (Unripe)     0.8970    0.9867    0.9397       150
+         7_IM (Impurities)     0.9801    0.9850    0.9825       200
+
+                  accuracy                         0.9516      3100
+                 macro avg     0.8999    0.9566    0.9243      3100
+              weighted avg     0.9590    0.9516    0.9534      3100
