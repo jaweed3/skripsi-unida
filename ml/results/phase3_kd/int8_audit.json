@@ -1,0 +1,21 @@
+{
+  "fp32": {
+    "onnx_path": "runs/checkpoints/phase3_kd_swin_to_coordatt_rice_full/best_model_fp32.onnx",
+    "size_mb": 9.86,
+    "accuracy_pct": 97.16,
+    "macro_f1_pct": 95.56,
+    "weighted_f1_pct": 97.25,
+    "mean_latency_ms": 1.82,
+    "p95_latency_ms": 2.2
+  },
+  "static_int8": {
+    "onnx_path": "runs/checkpoints/phase3_kd_swin_to_coordatt_rice_full/best_model_int8_static.onnx",
+    "size_mb": 2.79,
+    "accuracy_pct": 95.58,
+    "macro_f1_pct": 93.57,
+    "weighted_f1_pct": 95.8,
+    "mean_latency_ms": 0.99,
+    "p95_latency_ms": 1.2
+  },
+  "static_agreement_pct": 98.06
+}

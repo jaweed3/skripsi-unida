@@ -1,0 +1,282 @@
+{
+  "data_dir": "/home/master_core_ti/skripsi-grain/datasets/rice/test",
+  "num_samples": 3100,
+  "models": {
+    "mobilenetv4_small_coordatt_kd": {
+      "model_key": "mobilenetv4_small_coordatt_kd",
+      "title": "MobileNetV4-S + CoordAtt (KD Swin)",
+      "checkpoint": "/home/master_core_ti/skripsi-grain/GrainSet/runs/checkpoints/phase3_kd_swin_to_coordatt_rice_full/best_model.pth",
+      "num_samples": 3100,
+      "accuracy_pct": 97.16,
+      "macro_f1_pct": 95.56,
+      "weighted_f1_pct": 97.25,
+      "macro_pr_auc_pct": 99.28,
+      "macro_roc_auc_pct": 99.94,
+      "ece_pct": 0.819,
+      "per_class": [
+        {
+          "class_idx": 0,
+          "class_dir": "0_NOR",
+          "class_label": "0_NOR (Normal)",
+          "support": 2000,
+          "precision_pct": 99.85,
+          "recall_pct": 96.8,
+          "f1_pct": 98.3,
+          "pr_auc_pct": 99.98,
+          "roc_auc_pct": 99.96
+        },
+        {
+          "class_idx": 1,
+          "class_dir": "1_F&S",
+          "class_label": "1_F&S (Fusarium/Shriveled)",
+          "support": 150,
+          "precision_pct": 97.96,
+          "recall_pct": 96.0,
+          "f1_pct": 96.97,
+          "pr_auc_pct": 99.71,
+          "roc_auc_pct": 99.99
+        },
+        {
+          "class_idx": 2,
+          "class_dir": "2_SD",
+          "class_label": "2_SD (Sprouted)",
+          "support": 150,
+          "precision_pct": 76.41,
+          "recall_pct": 99.33,
+          "f1_pct": 86.38,
+          "pr_auc_pct": 99.4,
+          "roc_auc_pct": 99.96
+        },
+        {
+          "class_idx": 3,
+          "class_dir": "3_MY",
+          "class_label": "3_MY (Moldy)",
+          "support": 150,
+          "precision_pct": 94.19,
+          "recall_pct": 97.33,
+          "f1_pct": 95.74,
+          "pr_auc_pct": 98.69,
+          "roc_auc_pct": 99.94
+        },
+        {
+          "class_idx": 4,
+          "class_dir": "4_AP",
+          "class_label": "4_AP (Attacked by Pests)",
+          "support": 150,
+          "precision_pct": 91.98,
+          "recall_pct": 99.33,
+          "f1_pct": 95.51,
+          "pr_auc_pct": 99.63,
+          "roc_auc_pct": 99.98
+        },
+        {
+          "class_idx": 5,
+          "class_dir": "5_BN",
+          "class_label": "5_BN (Broken)",
+          "support": 150,
+          "precision_pct": 98.6,
+          "recall_pct": 94.0,
+          "f1_pct": 96.25,
+          "pr_auc_pct": 98.45,
+          "roc_auc_pct": 99.82
+        },
+        {
+          "class_idx": 6,
+          "class_dir": "6_UN",
+          "class_label": "6_UN (Unripe)",
+          "support": 150,
+          "precision_pct": 93.67,
+          "recall_pct": 98.67,
+          "f1_pct": 96.1,
+          "pr_auc_pct": 98.74,
+          "roc_auc_pct": 99.94
+        },
+        {
+          "class_idx": 7,
+          "class_dir": "7_IM",
+          "class_label": "7_IM (Impurities)",
+          "support": 200,
+          "precision_pct": 99.0,
+          "recall_pct": 99.5,
+          "f1_pct": 99.25,
+          "pr_auc_pct": 99.62,
+          "roc_auc_pct": 99.98
+        }
+      ],
+      "confusion_matrix": [
+        [
+          1936,
+          0,
+          43,
+          3,
+          9,
+          1,
+          8,
+          0
+        ],
+        [
+          1,
+          144,
+          1,
+          2,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          1,
+          149,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          146,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          149,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          3,
+          3,
+          141,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0,
+          148,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          199
+        ]
+      ],
+      "reliability_bins": [
+        {
+          "bin": "0.00-0.07",
+          "count": 0,
+          "avg_conf": null,
+          "avg_acc": null
+        },
+        {
+          "bin": "0.07-0.13",
+          "count": 0,
+          "avg_conf": null,
+          "avg_acc": null
+        },
+        {
+          "bin": "0.13-0.20",
+          "count": 0,
+          "avg_conf": null,
+          "avg_acc": null
+        },
+        {
+          "bin": "0.20-0.27",
+          "count": 0,
+          "avg_conf": null,
+          "avg_acc": null
+        },
+        {
+          "bin": "0.27-0.33",
+          "count": 2,
+          "avg_conf": 28.17,
+          "avg_acc": 50.0
+        },
+        {
+          "bin": "0.33-0.40",
+          "count": 5,
+          "avg_conf": 37.98,
+          "avg_acc": 60.0
+        },
+        {
+          "bin": "0.40-0.47",
+          "count": 8,
+          "avg_conf": 44.44,
+          "avg_acc": 25.0
+        },
+        {
+          "bin": "0.47-0.53",
+          "count": 22,
+          "avg_conf": 49.86,
+          "avg_acc": 45.45
+        },
+        {
+          "bin": "0.53-0.60",
+          "count": 18,
+          "avg_conf": 56.38,
+          "avg_acc": 50.0
+        },
+        {
+          "bin": "0.60-0.67",
+          "count": 36,
+          "avg_conf": 63.3,
+          "avg_acc": 69.44
+        },
+        {
+          "bin": "0.67-0.73",
+          "count": 39,
+          "avg_conf": 69.57,
+          "avg_acc": 74.36
+        },
+        {
+          "bin": "0.73-0.80",
+          "count": 43,
+          "avg_conf": 76.64,
+          "avg_acc": 83.72
+        },
+        {
+          "bin": "0.80-0.87",
+          "count": 80,
+          "avg_conf": 83.51,
+          "avg_acc": 86.25
+        },
+        {
+          "bin": "0.87-0.93",
+          "count": 120,
+          "avg_conf": 90.31,
+          "avg_acc": 94.17
+        },
+        {
+          "bin": "0.93-1.00",
+          "count": 2727,
+          "avg_conf": 99.33,
+          "avg_acc": 99.56
+        }
+      ]
+    }
+  }
+}
