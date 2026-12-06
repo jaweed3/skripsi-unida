@@ -1,0 +1,153 @@
+\DocumentMetadata{tagging=on}
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage[margin=2.5cm]{geometry}
+
+\begin{document}
+	
+	\title{Report Analysis about Grad-Cam Experiment \\ \large Thesis Progress Report}
+	\author{Fatih Jawwad Al Mumtaz}
+	\date{\today}
+	\maketitle
+	
+	
+	\section{Experiment Initialization}
+	\subsection{Setup Experiment}
+	This experiment is conducted using GrainSet dataset by (Fan et al. , 2023) with 3 models which is described below:
+	\begin{table}[h]
+		\centering
+		\begin{tabular}{|c|l|r|}
+			\hline
+			No & Name & Parameters \\
+			\hline
+			1. & Swin-Tiny & 27.53M \\ 
+			2. & SE-Resnet50 &  26.10M \\
+			3. & MobileNetV4-Small & 2.50M \\ 
+			\hline
+		\end{tabular}
+		\caption{Model Description}
+	\end{table}
+	
+	\section{Result Analysis}
+	
+	\subsection{Model Prediction Analysis}
+	Prediction Result from the models, with 16 samples from all 8 classes.
+	
+	\begin{table}[h]
+		\centering
+		\begin{tabular}{|c|l|c|l|}
+			\hline
+			No & Name & Correct Prediction & Misclassified Sample (GT $\rightarrow$ Pred) \\
+			\hline
+			1. & Swin-Tiny & 15/16 & Moldy (3\_MY) $\rightarrow$ Broken (5\_BN), 77.5\% \\ 
+			2. & SE-ResNet50 & 15/16 & Normal (0\_NOR) $\rightarrow$ Sprouted (2\_SD), 77.7\% \\
+			3. & MobileNetV4-Small & 15/16 & Normal (0\_NOR) $\rightarrow$ Pest-Attacked (4\_AP), 77.1\% \\ 
+			\hline
+		\end{tabular}
+		\caption{Model Prediction Summary on 16 GrainSet Rice Test Samples}
+		\label{tab:model_prediction}
+	\end{table}
+	
+	\subsection{Visual Analysis Result on Grad-Cam Experiment}
+	\subsubsection{Attention Pattern on Correct Predictions}
+		
+	Prediction pattern that happen on "normal" label in Figure~\ref{fig:nor_1}, that all of the models classified correctly 
+	as the label, but swin tiny, in both prediction, is putting the attention more in grain outside area. And other 
+	models, both SE-ResNet50 and MobilenetV4-Small successfully putting the attention inside grain area.
+	
+	in Fusarium label as showed in Figure~\ref{fig:fus_1} , Swin-Tiny model recognize 
+	correctly the area needed for prediction, with relevant feature of the label,	
+	Res-Net50 and MobileNetV4-Small predicted correctly, 
+	but not by identifying right area feature based on label. This fusarium case is repeated on the second 
+	prediction, with same prediction in Figure~\ref{fig:fus_2}, and same situation on the models, which 
+	Swin-Tiny correctly recognize the image with relevant feature (Shriveled Area) on the top area  of the sample.
+	
+	Pest-Attacked rice grain is visually distinct (in Figure~\ref{fig:pst_1}), so models can recognize better than 
+	other class labels. swin tiny correctly identify areas as main feature of the labels, 
+	followed by MobileNetV4-Small and SE-Resnet50. 
+	
+	Another type, Broken Grain (Figure~\ref{fig:brk_1}). it's typically more visible than other classes if seen from grain shapes, 
+	but unfortunately, both MobileNetV4-Small and SE-Resnet50 cannot identify main visual feature of the broken label sample.
+	and somehow ended to recognize more from the bottom area of the samples.
+	
+	
+	\subsubsection{Error Analysis on Misclassified Samples}
+	
+	In moldy case prediction, two of the models successfully recognize the moldy label, in first 
+	prediction (Figure~\ref{fig:mol_1}), Swin-Tiny with MobileNetV4-Small correctly recognize the relevant moldy area, 
+	but surprisingly, Swin-Tiny missed the label prediction, and MobileNetV4-Small correctly recognize 
+	even with low confidence. 
+	
+	In the second prediction (Figure~\ref{fig:mol_2}), three of them guessed correctly, but all of them cannot 
+	specifically detected whether the image is really moldy or just tricked 
+	to that guess. also, seems after seeing the moldy dataset, it pretty obvious that the model cannot 
+	generalize this case even if its recognize very good result from the label, but the grad-cam 
+	heatmap says otherwise. The MobileNetV4-Small focused on the bottom area of samples as feature that 
+	need more attention, also SE-Resnet, its likely whether the moldy feature indeed 
+	need more dataset for figure it out, or the model otherwise just remembers 
+	unimportant features.
+	
+	Also first sample in Normal label prediction, Swin-Tiny correctly classified the grain, even with 53.4\% confidence, 
+	as showed in Figure~\ref{fig:nor_2}, swin model more focused on areas outside the grain, unlike 
+	other two models, MobileNetV4-Small and SE-ResNet50. But even with more focused area, both of them misclassified 
+	and returning incorrect prediction, this likely seems to happen because normal class is not having a visually 
+	recognizable feature, so it tends to trick the model and make them to focused outside the grain area.
+	
+	\begin{figure}[htbp]
+		\includegraphics[width=\textwidth]{assets/sample_0_0_NOR_1.png}
+		\caption{Normal Label Prediction}
+		\label{fig:nor_1}
+	\end{figure}
+	
+	\begin{figure}[htbp]
+		\includegraphics[width=\textwidth]{assets/sample_0_0_NOR_0.png}
+		\caption{Normal Label Prediction}
+		\label{fig:nor_2}
+	\end{figure}
+	
+	\begin{figure}[htbp]
+		\includegraphics[width=\textwidth]{assets/sample_1_1_F_S_0.png}
+		\caption{Fusarium Label Prediction}
+		\label{fig:fus_1}
+	\end{figure}
+	
+	\begin{figure}[htbp]
+		\includegraphics[width=\textwidth]{assets/sample_1_1_F_S_1.png}
+		\caption{Fusarium Label Prediction}
+		\label{fig:fus_2}
+	\end{figure}
+	
+	\begin{figure}[htbp]
+		\includegraphics[width=\textwidth]{assets/sample_3_3_MY_0.png}
+		\caption{Moldy Label Prediction}
+		\label{fig:mol_1}
+	\end{figure}
+	
+	\begin{figure}[htbp]
+		\includegraphics[width=\textwidth]{assets/sample_3_3_MY_1.png}
+		\caption{Moldy Label Prediction}
+		\label{fig:mol_2}
+	\end{figure}
+	
+	\begin{figure}[htbp]
+		\includegraphics[width=\textwidth]{assets/sample_5_5_BN_0.png}
+		\caption{Broken Label Prediction}
+		\label{fig:brk_1}
+	\end{figure}
+	
+	\begin{figure}[htbp]
+		\includegraphics[width=\textwidth]{assets/sample_4_4_AP_1.png}
+		\caption{Pest Attacked Label Prediction}
+		\label{fig:pst_1}
+	\end{figure}
+	
+	
+	\section{Conclusion and Next Steps}
+	After sequence of inference and gradcam analysis, we know that some feature class is not
+	visually compelling, even if the model successfully recognize and giving the right prediction. 
+	The problem with minority classes is the models sometimes incorrectly recognize the right feature, 
+	so additional dataset is required to help them recognize better and relevant feature from samples.
+	
+	
+	
+\end{document}
