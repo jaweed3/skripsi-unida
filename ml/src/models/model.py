@@ -4,6 +4,7 @@ import torch
 
 from collections import OrderedDict
 from .backbones.resnet import seresnet50
+from .attention_edge import MobileNetV4EdgeAttention
 from timm.models import vgg19, inception_v3, vit_base_patch16_224
 from timm.models.resnet import resnet50, resnet152
 
@@ -19,6 +20,8 @@ models = {
     'resnet50':resnet50,
     'resnet152':resnet152,
     'mobilenetv4_small': lambda **kw: timm.create_model('mobilenetv4_conv_small', **kw),
+    'mobilenetv4_small_coordatt': lambda **kw: MobileNetV4EdgeAttention(attn_type='coordatt', **kw),
+    'mobilenetv4_small_cbam': lambda **kw: MobileNetV4EdgeAttention(attn_type='cbam', **kw),
     'mobilenetv3_large': lambda **kw: timm.create_model('mobilenetv3_large_100', **kw),
     'efficientnet_b0': lambda **kw: timm.create_model('efficientnet_b0', **kw),
     'edgenext_x_small': lambda **kw: timm.create_model('edgenext_x_small', **kw)

@@ -1,0 +1,75 @@
+{
+  "num_samples": 3100,
+  "calib_samples": 200,
+  "cpu_threads": 4,
+  "models": {
+    "phase2_baseline_aug": {
+      "title": "MobileNetV4-Small + DomainAug",
+      "fp32": {
+        "onnx_path": "/home/master_core_ti/skripsi-grain/GrainSet/runs/checkpoints/phase2_baseline_aug_rice_full/best_model_fp32.onnx",
+        "size_mb": 9.52,
+        "accuracy_pct": 96.45,
+        "macro_f1_pct": 94.97,
+        "weighted_f1_pct": 96.63,
+        "mean_latency_ms": 1.47,
+        "p95_latency_ms": 1.93
+      },
+      "dynamic_int8": {
+        "onnx_path": "/home/master_core_ti/skripsi-grain/GrainSet/runs/checkpoints/phase2_baseline_aug_rice_full/best_model_int8.onnx",
+        "size_mb": 2.52,
+        "accuracy_pct": 68.65,
+        "macro_f1_pct": 25.9,
+        "weighted_f1_pct": 60.93,
+        "mean_latency_ms": 15.87,
+        "p95_latency_ms": 18.6
+      },
+      "static_int8": {
+        "onnx_path": "/home/master_core_ti/skripsi-grain/GrainSet/runs/checkpoints/phase2_baseline_aug_rice_full/best_model_int8_static.onnx",
+        "size_mb": 2.67,
+        "accuracy_pct": 95.32,
+        "macro_f1_pct": 93.87,
+        "weighted_f1_pct": 95.63,
+        "mean_latency_ms": 0.85,
+        "p95_latency_ms": 1.06
+      },
+      "dynamic_agreement_pct": 66.13,
+      "static_agreement_pct": 98.26,
+      "static_acc_delta_pct": -1.13,
+      "static_macro_f1_delta_pct": -1.1
+    },
+    "phase2_coordatt": {
+      "title": "MobileNetV4-Small + CoordAtt",
+      "fp32": {
+        "onnx_path": "/home/master_core_ti/skripsi-grain/GrainSet/runs/checkpoints/phase2_coordatt_rice_full/best_model_fp32.onnx",
+        "size_mb": 9.86,
+        "accuracy_pct": 98.03,
+        "macro_f1_pct": 96.82,
+        "weighted_f1_pct": 98.07,
+        "mean_latency_ms": 1.81,
+        "p95_latency_ms": 2.19
+      },
+      "dynamic_int8": {
+        "onnx_path": "/home/master_core_ti/skripsi-grain/GrainSet/runs/checkpoints/phase2_coordatt_rice_full/best_model_int8.onnx",
+        "size_mb": 2.62,
+        "accuracy_pct": 6.45,
+        "macro_f1_pct": 1.52,
+        "weighted_f1_pct": 0.78,
+        "mean_latency_ms": 16.32,
+        "p95_latency_ms": 18.95
+      },
+      "static_int8": {
+        "onnx_path": "/home/master_core_ti/skripsi-grain/GrainSet/runs/checkpoints/phase2_coordatt_rice_full/best_model_int8_static.onnx",
+        "size_mb": 2.79,
+        "accuracy_pct": 96.45,
+        "macro_f1_pct": 94.87,
+        "weighted_f1_pct": 96.58,
+        "mean_latency_ms": 0.99,
+        "p95_latency_ms": 1.19
+      },
+      "dynamic_agreement_pct": 6.52,
+      "static_agreement_pct": 98.03,
+      "static_acc_delta_pct": -1.58,
+      "static_macro_f1_delta_pct": -1.95
+    }
+  }
+}
