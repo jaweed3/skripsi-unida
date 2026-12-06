@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arsitektur Model (Netron View) — Skripsi Edge AI Mutu Beras</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: "Plus Jakarta Sans", sans-serif; background: #fafafa; color: #09090b; }
+    .font-mono-code { font-family: "Geist Mono", monospace; }
+    .card { background: #fff; border: 1px solid #e4e4e7; border-radius: 10px; box-shadow: 0 1px 2px rgba(0,0,0,.03); }
+    .netron-node {
+      border-radius: 7px;
+      border: 1px solid #d4d4d8;
+      background: #fff;
+      font-family: "Geist Mono", monospace;
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,.05);
+    }
+    .netron-hdr { padding: 4px 10px; font-size: 11px; font-weight: 700; color: #fff; display: flex; justify-content: space-between; align-items: center; }
+    .netron-body { padding: 5px 10px; font-size: 10px; color: #3f3f46; background: #fcfcfd; }
+    .op-input { background: #27272a; }
+    .op-conv { background: #2563eb; }
+    .op-attn { background: #059669; }
+    .op-trans { background: #7c3aed; }
+    .op-pool { background: #d97706; }
+    .op-head { background: #0f172a; }
+    .arrow-down { text-align: center; color: #a1a1aa; font-size: 11px; line-height: 1.1; margin: 2px 0; }
+    .tab-btn.active { background: #09090b; color: #fff; border-color: #09090b; }
+  </style>
+</head>
+<body class="min-h-screen p-4 sm:p-6 md:p-8 max-w-6xl mx-auto">
+  <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-zinc-200 mb-6">
+    <div>
+      <span class="px-2 py-0.5 text-[10px] font-mono-code font-bold bg-emerald-700 text-white rounded">NETRON ARCHITECTURE VIEW</span>
+      <h1 class="text-xl sm:text-2xl font-extrabold text-zinc-950 mt-1">Arsitektur Model ML: CNN, Transformer &amp; Mobile + CoordAtt</h1>
+    </div>
+    <nav class="flex flex-wrap items-center gap-2 text-xs font-mono-code font-semibold">
+      <a href="./" class="px-3 py-1.5 bg-white border border-zinc-300 rounded hover:bg-zinc-100">Home</a>
+      <a href="./slides.html" class="px-3 py-1.5 bg-white border border-zinc-300 rounded hover:bg-zinc-100">Slides</a>
+      <a href="./models.html" class="px-3 py-1.5 bg-zinc-950 text-white rounded">Models</a>
+      <a href="./experiments.html" class="px-3 py-1.5 bg-white border border-zinc-300 rounded hover:bg-zinc-100">Experiments</a>
+      <a href="./auc-report.html" class="px-3 py-1.5 bg-white border border-zinc-300 rounded hover:bg-zinc-100">AUC Report</a>
+      <a href="./augmented.html" class="px-3 py-1.5 bg-white border border-zinc-300 rounded hover:bg-zinc-100">Augmented &amp; INT8</a>
+      <a href="./gradcam.html" class="px-3 py-1.5 bg-white border border-zinc-300 rounded hover:bg-zinc-100">Grad-CAM</a>
+    </nav>
+  </header>
+
+  <!-- Selector Tabs -->
+  <div class="flex flex-wrap gap-2 mb-5" id="modelTabs">
+    <button data-model="coordatt" class="tab-btn active px-3.5 py-2 text-xs font-mono-code font-bold bg-white border border-zinc-300 rounded-lg">
+      MobileNetV4-S + CoordAtt (Usulan)
+    </button>
+    <button data-model="mnv4" class="tab-btn px-3.5 py-2 text-xs font-mono-code font-bold bg-white border border-zinc-300 rounded-lg">
+      MobileNetV4-Conv-Small
+    </button>
+    <button data-model="swin" class="tab-btn px-3.5 py-2 text-xs font-mono-code font-bold bg-white border border-zinc-300 rounded-lg">
+      Swin-Tiny (Transformer)
+    </button>
+    <button data-model="seresnet" class="tab-btn px-3.5 py-2 text-xs font-mono-code font-bold bg-white border border-zinc-300 rounded-lg">
+      SE-ResNet50 (Baseline)
+    </button>
+  </div>
+
+  <!-- Main Architecture View -->
+  <section id="archPanel" class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6"></section>
+
+  <!-- Other Benchmarked Models -->
+  <section class="card p-4 overflow-x-auto">
+    <h2 class="text-sm font-bold font-mono-code uppercase tracking-wider text-zinc-800 mb-3">Ringkasan Model Pembanding Lainnya</h2>
+    <table class="w-full text-left text-xs font-mono-code min-w-[600px]">
+      <thead>
+        <tr class="border-b border-zinc-200 text-zinc-500 text-[11px]">
+          <th class="py-1.5">Arsitektur</th>
+          <th class="py-1.5">Tipe</th>
+          <th class="py-1.5 text-center">Params</th>
+          <th class="py-1.5 text-center">ONNX FP32</th>
+          <th class="py-1.5 text-center">Test Acc</th>
+          <th class="py-1.5">Catatan</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-zinc-100">
+        <tr><td class="py-1.5 font-semibold">EfficientNet-B0</td><td>Compound-Scaled CNN (MBConv + SE)</td><td class="text-center">4.02M</td><td class="text-center">15.30 MB</td><td class="text-center font-bold">95.71%</td><td>Akurat, namun 5.5x lebih besar dari INT8 usulan.</td></tr>
+        <tr><td class="py-1.5 font-semibold">MobileNetV3-Large</td><td>Mobile CNN (Depthwise + SE + HardSwish)</td><td class="text-center">4.21M</td><td class="text-center">16.06 MB</td><td class="text-center">95.03%</td><td>Stabil untuk NNAPI, ukuran lebih besar dari MNv4-S.</td></tr>
+        <tr><td class="py-1.5 font-semibold">EdgeNeXt-XSmall</td><td>Hybrid CNN + Split Depthwise Attention</td><td class="text-center">2.15M</td><td class="text-center">8.38 MB</td><td class="text-center">88.00%</td><td>Konvergensi lebih lambat &amp; latency CPU 84.60 ms.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <script>
+    const MODELS = {
+      coordatt: {
+        badge: "USULAN UTAMA • 2.59M PARAM",
+        title: "MobileNetV4-Conv-Small + Coordinate Attention",
+        specs: [
+          ["Test Accuracy (FP32 / Static INT8)", "98.03% / 96.45%"],
+          ["Macro F1 (FP32 / Static INT8)", "96.82% / 94.87%"],
+          ["ONNX Size (FP32 / Static INT8)", "9.86 MB / 2.79 MB"],
+          ["CPU 4T Latency (Static INT8)", "0.99 ms / gambar"],
+          ["Grad-CAM Target Layer", "model.attn (CoordAtt)"],
+          ["XAI Deletion AUC / Inside-Kernel", "0.4560 / 57.25%"]
+        ],
+        desc: "Menggabungkan backbone Universal Inverted Bottleneck (UIB) MobileNetV4-Small dengan blok Coordinate Attention (CoordAtt) pada peta fitur spasial terakhir [B, 960, 7, 7]. Berbeda dari Squeeze-and-Excitation (SE) yang hanya melakukan channel attention, CoordAtt memfaktorkan global pooling menjadi dua arah (H dan W) sehingga model mengetahui koordinat spasial lesi pada bulir beras dengan tambahan hanya +0.09M parameter.",
+        nodes: [
+          { cls: "op-input", name: "Input", tag: "Tensor", desc: "image: float32 [1, 3, 224, 224]" },
+          { cls: "op-conv", name: "Stem Conv2d + BN + ReLU", tag: "3x3 s2", desc: "out: [1, 32, 112, 112]" },
+          { cls: "op-conv", name: "UIB Stage 1–2 (ExtraDW / FusedIB)", tag: "MobileNetV4", desc: "out: [1, 64, 28, 28]" },
+          { cls: "op-conv", name: "UIB Stage 3–4 (Universal Inverted Bottleneck)", tag: "Depthwise + PW", desc: "out: [1, 128, 7, 7]" },
+          { cls: "op-conv", name: "ConvHead 1x1 + Act", tag: "Expand", desc: "out: [1, 960, 7, 7]" },
+          { cls: "op-attn", name: "CoordAtt (X_Pool + Y_Pool -> Conv1x1 -> Sigmoid)", tag: "🔥 Grad-CAM", desc: "H-attn [1,960,7,1] * W-attn [1,960,1,7] -> [1, 960, 7, 7]" },
+          { cls: "op-pool", name: "GlobalAveragePool + Conv1x1(1280)", tag: "Head", desc: "out: [1, 1280, 1, 1]" },
+          { cls: "op-head", name: "Gemm / Linear Classifier", tag: "8 Kelas", desc: "logits: float32 [1, 8]" }
+        ]
+      },
+      mnv4: {
+        badge: "MOBILE BASELINE • 2.50M PARAM",
+        title: "MobileNetV4-Conv-Small (Qin et al., ECCV 2024)",
+        specs: [
+          ["Test Accuracy / Macro F1", "95.23% / 92.19%"],
+          ["ONNX Size (FP32 / INT8)", "9.52 MB / 2.52 MB"],
+          ["CPU 4T Latency (FP32)", "1.69 ms / gambar"],
+          ["Grad-CAM Target Layer", "model.blocks[-1]"],
+          ["XAI Deletion AUC / Inside-Kernel", "0.8054 / 53.00%"]
+        ],
+        desc: "Arsitektur mobile CNN murni berbasis Universal Inverted Bottleneck (UIB) yang menggabungkan Inverted Bottleneck, ConvNeXt, dan ExtraDW. Sangat cepat dan ringan, namun tanpa modul spatial attention dan tanpa augmentasi geometrik penuh, 47% energi atensi Grad-CAM bocor ke latar belakang dan Deletion AUC tinggi (0.8054).",
+        nodes: [
+          { cls: "op-input", name: "Input", tag: "Tensor", desc: "image: float32 [1, 3, 224, 224]" },
+          { cls: "op-conv", name: "Stem Conv2d 3x3 s2", tag: "Conv+BN", desc: "out: [1, 32, 112, 112]" },
+          { cls: "op-conv", name: "UIB Stages 1–3", tag: "FusedIB + UIB", desc: "out: [1, 96, 14, 14]" },
+          { cls: "op-conv", name: "blocks[-1] (UIB Stage 4 + Conv1x1)", tag: "🔥 Grad-CAM", desc: "out: [1, 960, 7, 7]" },
+          { cls: "op-pool", name: "GlobalAveragePool + Head Conv", tag: "Pooling", desc: "out: [1, 1280, 1, 1]" },
+          { cls: "op-head", name: "Gemm / Linear Classifier", tag: "8 Kelas", desc: "logits: float32 [1, 8]" }
+        ]
+      },
+      swin: {
+        badge: "TEACHER TRANSFORMER • 27.53M PARAM",
+        title: "Swin-Tiny (swin_tiny_patch4_window7_224)",
+        specs: [
+          ["Test Accuracy / Macro F1", "95.16% / 92.43%"],
+          ["ONNX Size (FP32)", "107.65 MB"],
+          ["CPU 4T Latency", "51.75 ms / gambar"],
+          ["Grad-CAM Target Layer", "layers[-1].blocks[-1].norm2 (+7x7 reshape)"],
+          ["XAI Deletion AUC / Inside-Kernel", "0.6948 / 55.50%"]
+        ],
+        desc: "Hierarchical Vision Transformer dengan Shifted Window Multi-Head Self-Attention (7x7 window). Mampu menangkap relasi global antar-patch dan memiliki kalibrasi sangat baik (ECE 0.796%), sehingga dipilih sebagai Teacher pada Knowledge Distillation. Namun ukuran 107.65 MB dan latency 51.75 ms terlalu berat untuk APK mobile.",
+        nodes: [
+          { cls: "op-input", name: "Input", tag: "Tensor", desc: "image: float32 [1, 3, 224, 224]" },
+          { cls: "op-trans", name: "PatchEmbed (Conv2d 4x4 s4) + LayerNorm", tag: "4x4 Patch", desc: "tokens: [1, 3136, 96] (56x56)" },
+          { cls: "op-trans", name: "Stage 1–3 (W-MSA / SW-MSA + PatchMerging)", tag: "Shifted Window", desc: "tokens: [1, 196, 384] (14x14)" },
+          { cls: "op-trans", name: "Stage 4: layers[-1].blocks[-1].norm2", tag: "🔥 Grad-CAM", desc: "tokens: [1, 49, 768] -> reshape (1, 768, 7, 7)" },
+          { cls: "op-pool", name: "LayerNorm + AdaptiveAvgPool1d", tag: "Global Pool", desc: "out: [1, 768]" },
+          { cls: "op-head", name: "Linear Classifier", tag: "8 Kelas", desc: "logits: float32 [1, 8]" }
+        ]
+      },
+      seresnet: {
+        badge: "CNN BASELINE • 26.10M PARAM",
+        title: "SE-ResNet50 (Squeeze-and-Excitation ResNet50)",
+        specs: [
+          ["Test Accuracy / Macro F1", "96.42% / 94.48%"],
+          ["ONNX Size (FP32)", "97.67 MB"],
+          ["CPU 4T Latency", "404.02 ms / gambar"],
+          ["Grad-CAM Target Layer", "model.layer4[-1]"],
+          ["XAI Deletion AUC / Inside-Kernel", "0.5346 / 56.12%"]
+        ],
+        desc: "Model baseline standar pada paper GrainSet (Nature 2023). Menggunakan residual bottleneck 50-layer dengan modul Squeeze-and-Excitation (SE) untuk pembobotan channel. Sangat akurat (96.42%) dan faithful, tetapi latency CPU 404 ms (408x lebih lambat dari Static INT8 usulan) membuatnya tidak layak untuk inferensi mobile real-time.",
+        nodes: [
+          { cls: "op-input", name: "Input", tag: "Tensor", desc: "image: float32 [1, 3, 224, 224]" },
+          { cls: "op-conv", name: "Stem Conv 7x7 s2 + MaxPool 3x3 s2", tag: "Downsample", desc: "out: [1, 64, 56, 56]" },
+          { cls: "op-conv", name: "Layer 1–3 (Bottleneck + SE Channel Attn)", tag: "Residual", desc: "out: [1, 1024, 14, 14]" },
+          { cls: "op-attn", name: "layer4[-1] (Bottleneck 2048 + SE Block)", tag: "🔥 Grad-CAM", desc: "out: [1, 2048, 7, 7]" },
+          { cls: "op-pool", name: "GlobalAveragePool2d", tag: "Pooling", desc: "out: [1, 2048]" },
+          { cls: "op-head", name: "Gemm / FC Classifier", tag: "8 Kelas", desc: "logits: float32 [1, 8]" }
+        ]
+      }
+    };
+
+    function renderModel(key) {
+      const m = MODELS[key];
+      const nodesHtml = m.nodes.map((n, i) => `
+        <div class="netron-node">
+          <div class="netron-hdr ${n.cls}">
+            <span>${n.name}</span>
+            <span class="opacity-85 text-[10px]">${n.tag}</span>
+          </div>
+          <div class="netron-body">${n.desc}</div>
+        </div>
+        ${i < m.nodes.length - 1 ? '<div class="arrow-down">&darr;</div>' : ''}
+      `).join("");
+
+      const specsHtml = m.specs.map(([k, v]) => `
+        <div class="flex justify-between gap-2 py-1.5 border-b border-zinc-100 text-xs">
+          <span class="text-zinc-500">${k}</span>
+          <span class="font-mono-code font-bold text-zinc-900 text-right">${v}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("archPanel").innerHTML = `
+        <div class="lg:col-span-5 card p-4 bg-zinc-50/60">
+          <div class="text-[10px] font-mono-code uppercase text-zinc-500 mb-3 flex items-center justify-between">
+            <span>Netron Layer Flow</span>
+            <span>FP32 / ONNX Graph</span>
+          </div>
+          ${nodesHtml}
+        </div>
+        <div class="lg:col-span-7 card p-5">
+          <span class="px-2 py-0.5 text-[10px] font-mono-code font-bold bg-emerald-100 text-emerald-800 rounded">${m.badge}</span>
+          <h2 class="text-lg font-extrabold text-zinc-950 mt-2">${m.title}</h2>
+          <p class="text-xs text-zinc-600 leading-relaxed mt-2 mb-4">${m.desc}</p>
+          <div class="border-t border-zinc-200 pt-2">
+            ${specsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    document.getElementById("modelTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-model]");
+      if (!btn) return;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderModel(btn.dataset.model);
+    });
+
+    renderModel("coordatt");
+  </script>
+</body>
+</html>
