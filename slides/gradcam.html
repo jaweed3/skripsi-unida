@@ -50,7 +50,7 @@
           >
         </div>
         <h1 class="text-xl sm:text-2xl font-extrabold text-zinc-950 mt-1">
-          Visualisasi Grad-CAM: Swin-Tiny vs SE-ResNet50 vs MobileNetV4-Small
+          Visualisasi Grad-CAM: Swin-Tiny vs SE-ResNet50 vs MobileNetV4-S vs +CoordAtt
         </h1>
       </div>
       <div class="flex flex-wrap items-center gap-2">
@@ -58,7 +58,19 @@
           href="./experiments.html"
           class="px-3 py-1.5 text-xs font-mono-code font-semibold bg-white border border-zinc-300 rounded hover:bg-zinc-100 transition"
         >
-          <i class="fa-solid fa-arrow-left mr-1"></i> Kembali ke Experiments
+          Experiments
+        </a>
+        <a
+          href="./auc-report.html"
+          class="px-3 py-1.5 text-xs font-mono-code font-semibold bg-white border border-zinc-300 rounded hover:bg-zinc-100 transition"
+        >
+          AUC Report
+        </a>
+        <a
+          href="./augmented.html"
+          class="px-3 py-1.5 text-xs font-mono-code font-semibold bg-white border border-zinc-300 rounded hover:bg-zinc-100 transition"
+        >
+          Augmented &amp; INT8
         </a>
         <a
           href="./"
@@ -296,6 +308,7 @@
                             ${badgeHtml("Swin-Tiny", item.models.swin_tiny)}
                             ${badgeHtml("SE-ResNet50", item.models.seresnet50)}
                             ${badgeHtml("MobileNetV4-S", item.models.mobilenetv4_small)}
+                            ${item.models.mobilenetv4_small_coordatt ? badgeHtml("MNv4+CoordAtt", item.models.mobilenetv4_small_coordatt) : ""}
                         </div>
                     </div>
                     <img src="${imgPath}" alt="${title}" loading="lazy" class="w-full rounded border border-zinc-200 cursor-zoom-in" onclick="openLightbox('${imgPath}', '${title}')">

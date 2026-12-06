@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DomainAug, CoordAtt &amp; INT8 Audit — Skripsi Edge AI Mutu Beras (UNIDA Gontor)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: "Plus Jakarta Sans", sans-serif; background: #fafafa; color: #09090b; }
+    .font-mono-code { font-family: "Geist Mono", monospace; }
+    .card { background: #fff; border: 1px solid #e4e4e7; border-radius: 10px; box-shadow: 0 1px 2px rgba(0,0,0,.03); }
+  </style>
+</head>
+<body class="min-h-screen p-4 sm:p-6 md:p-8 max-w-6xl mx-auto">
+  <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-zinc-200 mb-6">
+    <div>
+      <span class="px-2 py-0.5 text-[10px] font-mono-code font-bold bg-emerald-700 text-white rounded">FASE 2 &amp; 3 &bull; DOMAIN AUGMENTATION + COORDATT + INT8</span>
+      <h1 class="text-xl sm:text-2xl font-extrabold text-zinc-950 mt-1">Strategi Augmentasi, Coordinate Attention &amp; Audit Kuantisasi INT8</h1>
+    </div>
+    <nav class="flex flex-wrap items-center gap-2 text-xs font-mono-code font-semibold">
+      <a href="./" class="px-3 py-1.5 bg-white border border-zinc-300 rounded hover:bg-zinc-100">Slides</a>
+      <a href="./experiments.html" class="px-3 py-1.5 bg-white border border-zinc-300 rounded hover:bg-zinc-100">Experiments</a>
+      <a href="./auc-report.html" class="px-3 py-1.5 bg-white border border-zinc-300 rounded hover:bg-zinc-100">AUC Report</a>
+      <a href="./augmented.html" class="px-3 py-1.5 bg-zinc-950 text-white rounded">Augmented &amp; INT8</a>
+      <a href="./gradcam.html" class="px-3 py-1.5 bg-white border border-zinc-300 rounded hover:bg-zinc-100">Grad-CAM</a>
+    </nav>
+  </header>
+
+  <section class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+    <div class="card p-4">
+      <h2 class="text-sm font-bold font-mono-code uppercase text-zinc-800 mb-2">1. Domain-Safe Augmentation + Loss</h2>
+      <ul class="text-xs text-zinc-700 space-y-2 leading-relaxed">
+        <li><strong>Geometrik penuh:</strong> <code>RandomRotate90</code>, <code>HorizontalFlip</code>, <code>VerticalFlip</code>, dan <code>ShiftScaleRotate(&plusmn;30&deg;)</code> memaksa model tidak menghafal orientasi/tepi scanner.</li>
+        <li><strong>Anti-Shortcut:</strong> <code>CoarseDropout(max_holes=4, 16&times;16)</code> mencegah ketergantungan pada satu titik latar/lesi.</li>
+        <li><strong>Proteksi warna beras:</strong> Menghapus <code>RGBShift(20)</code> yang merusak ciri kelas warna (<code>6_UN</code> Unripe, <code>3_MY</code> Moldy), diganti <code>RandomBrightnessContrast(&plusmn;12%)</code> ringan.</li>
+        <li><strong>Imbalance &amp; Kalibrasi:</strong> <code>Sqrt-Inverse Class Weights</code> + <code>label_smoothing=0.05</code> + <code>CosineAnnealingLR</code>.</li>
+      </ul>
+    </div>
+    <div class="card p-4 border-l-4 border-l-emerald-600">
+      <h2 class="text-sm font-bold font-mono-code uppercase text-zinc-800 mb-2">2. Coordinate Attention (CoordAtt) +0.09M Param</h2>
+      <ul class="text-xs text-zinc-700 space-y-2 leading-relaxed">
+        <li><strong>Masalah CNN biasa / SE:</strong> <code>mobilenetv4_conv_small</code> tidak memiliki <em>spatial attention</em>, sehingga 47% energi Grad-CAM bocor ke luar biji.</li>
+        <li><strong>Solusi:</strong> Memasang blok <code>CoordAtt</code> (Hou dkk., CVPR 2021) pada peta fitur akhir <code>960&times;7&times;7</code> sebelum global pooling.</li>
+        <li><strong>Dampak:</strong> Parameter hanya naik <strong>2.50M &rarr; 2.59M</strong>, namun Macro F1 melompat <strong>92.19% &rarr; 96.82%</strong> dan kelas terlemah <code>4_AP</code> naik <strong>+13.96%</strong> (84.71% &rarr; 98.67%).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card p-4 mb-6 overflow-x-auto">
+    <h2 class="text-sm font-bold font-mono-code uppercase tracking-wider text-zinc-800 mb-3">3. Temuan Kritis Kuantisasi: Naive Dynamic INT8 vs Calibrated Static INT8</h2>
+    <table class="w-full text-left text-xs font-mono-code min-w-[680px]">
+      <thead>
+        <tr class="border-b border-zinc-200 text-zinc-500 text-[11px]">
+          <th class="py-1.5">Varian &amp; Presisi</th>
+          <th class="py-1.5 text-center">Ukuran ONNX</th>
+          <th class="py-1.5 text-center">Test Acc</th>
+          <th class="py-1.5 text-center">Macro F1</th>
+          <th class="py-1.5 text-center">CPU 4T Latency</th>
+          <th class="py-1.5 text-center">FP32 Agreement</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-zinc-100">
+        <tr><td class="py-1.5">DomainAug (FP32)</td><td class="text-center">9.52 MB</td><td class="text-center">96.45%</td><td class="text-center">94.97%</td><td class="text-center">1.47 ms</td><td class="text-center">100.00%</td></tr>
+        <tr><td class="py-1.5 text-red-600">DomainAug (Dynamic INT8)</td><td class="text-center">2.52 MB</td><td class="text-center text-red-600 font-bold">68.65%</td><td class="text-center text-red-600">25.90%</td><td class="text-center">15.87 ms</td><td class="text-center">66.13%</td></tr>
+        <tr><td class="py-1.5 font-semibold">DomainAug (Static INT8)</td><td class="text-center">2.67 MB</td><td class="text-center font-bold">95.32%</td><td class="text-center font-bold">93.87%</td><td class="text-center font-bold">0.85 ms</td><td class="text-center">98.26%</td></tr>
+        <tr><td class="py-1.5">DomainAug + CoordAtt (FP32)</td><td class="text-center">9.86 MB</td><td class="text-center font-bold">98.03%</td><td class="text-center font-bold">96.82%</td><td class="text-center">1.81 ms</td><td class="text-center">100.00%</td></tr>
+        <tr><td class="py-1.5 text-red-600">DomainAug + CoordAtt (Dynamic INT8)</td><td class="text-center">2.62 MB</td><td class="text-center text-red-600 font-bold">6.45%</td><td class="text-center text-red-600">1.52%</td><td class="text-center">16.32 ms</td><td class="text-center">6.52%</td></tr>
+        <tr class="bg-emerald-50/70"><td class="py-1.5 font-bold text-emerald-950">DomainAug + CoordAtt (Static INT8)</td><td class="text-center font-bold">2.79 MB</td><td class="text-center font-bold text-emerald-700">96.45%</td><td class="text-center font-bold text-emerald-700">94.87%</td><td class="text-center font-bold text-emerald-700">0.99 ms</td><td class="text-center font-bold text-emerald-700">98.03%</td></tr>
+      </tbody>
+    </table>
+    <p class="text-[11px] text-zinc-600 mt-3 leading-relaxed">
+      <strong>Kesimpulan Deployment:</strong> <code>quantize_dynamic</code> gagal total pada blok <code>Conv2d + Hardswish + Sigmoid</code> (anjlok ke 6.45%). Dengan <strong>Calibrated Static INT8 (QDQ, 200 sampel kalibrasi)</strong>, model <strong>2.79 MB</strong> mempertahankan akurasi <strong>96.45%</strong> (setara SE-ResNet50 97.67 MB) dengan kecepatan <strong>0.99 ms/gambar</strong>.
+    </p>
+  </section>
+</body>
+</html>

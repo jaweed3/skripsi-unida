@@ -22,6 +22,12 @@
         "pred_dir": "4_AP",
         "correct": false,
         "confidence_pct": 77.11
+      },
+      "mobilenetv4_small_coordatt": {
+        "pred_idx": 2,
+        "pred_dir": "2_SD",
+        "correct": false,
+        "confidence_pct": 74.68
       }
     }
   },
@@ -48,6 +54,12 @@
         "pred_dir": "0_NOR",
         "correct": true,
         "confidence_pct": 99.99
+      },
+      "mobilenetv4_small_coordatt": {
+        "pred_idx": 0,
+        "pred_dir": "0_NOR",
+        "correct": true,
+        "confidence_pct": 86.29
       }
     }
   },
@@ -74,6 +86,12 @@
         "pred_dir": "1_F&S",
         "correct": true,
         "confidence_pct": 100.0
+      },
+      "mobilenetv4_small_coordatt": {
+        "pred_idx": 1,
+        "pred_dir": "1_F&S",
+        "correct": true,
+        "confidence_pct": 95.25
       }
     }
   },
@@ -100,6 +118,12 @@
         "pred_dir": "1_F&S",
         "correct": true,
         "confidence_pct": 99.98
+      },
+      "mobilenetv4_small_coordatt": {
+        "pred_idx": 1,
+        "pred_dir": "1_F&S",
+        "correct": true,
+        "confidence_pct": 96.59
       }
     }
   },
@@ -126,6 +150,12 @@
         "pred_dir": "2_SD",
         "correct": true,
         "confidence_pct": 98.42
+      },
+      "mobilenetv4_small_coordatt": {
+        "pred_idx": 2,
+        "pred_dir": "2_SD",
+        "correct": true,
+        "confidence_pct": 95.85
       }
     }
   },
@@ -152,6 +182,12 @@
         "pred_dir": "2_SD",
         "correct": true,
         "confidence_pct": 99.99
+      },
+      "mobilenetv4_small_coordatt": {
+        "pred_idx": 2,
+        "pred_dir": "2_SD",
+        "correct": true,
+        "confidence_pct": 95.0
       }
     }
   },
@@ -178,6 +214,12 @@
         "pred_dir": "3_MY",
         "correct": true,
         "confidence_pct": 46.03
+      },
+      "mobilenetv4_small_coordatt": {
+        "pred_idx": 3,
+        "pred_dir": "3_MY",
+        "correct": true,
+        "confidence_pct": 75.44
       }
     }
   },
@@ -204,6 +246,12 @@
         "pred_dir": "3_MY",
         "correct": true,
         "confidence_pct": 85.48
+      },
+      "mobilenetv4_small_coordatt": {
+        "pred_idx": 3,
+        "pred_dir": "3_MY",
+        "correct": true,
+        "confidence_pct": 95.71
       }
     }
   },
@@ -230,6 +278,12 @@
         "pred_dir": "4_AP",
         "correct": true,
         "confidence_pct": 93.9
+      },
+      "mobilenetv4_small_coordatt": {
+        "pred_idx": 4,
+        "pred_dir": "4_AP",
+        "correct": true,
+        "confidence_pct": 91.93
       }
     }
   },
@@ -256,6 +310,12 @@
         "pred_dir": "4_AP",
         "correct": true,
         "confidence_pct": 96.47
+      },
+      "mobilenetv4_small_coordatt": {
+        "pred_idx": 4,
+        "pred_dir": "4_AP",
+        "correct": true,
+        "confidence_pct": 96.23
       }
     }
   },
@@ -282,6 +342,12 @@
         "pred_dir": "5_BN",
         "correct": true,
         "confidence_pct": 97.76
+      },
+      "mobilenetv4_small_coordatt": {
+        "pred_idx": 5,
+        "pred_dir": "5_BN",
+        "correct": true,
+        "confidence_pct": 95.66
       }
     }
   },
@@ -308,6 +374,12 @@
         "pred_dir": "5_BN",
         "correct": true,
         "confidence_pct": 100.0
+      },
+      "mobilenetv4_small_coordatt": {
+        "pred_idx": 5,
+        "pred_dir": "5_BN",
+        "correct": true,
+        "confidence_pct": 96.35
       }
     }
   },
@@ -334,6 +406,12 @@
         "pred_dir": "6_UN",
         "correct": true,
         "confidence_pct": 99.93
+      },
+      "mobilenetv4_small_coordatt": {
+        "pred_idx": 6,
+        "pred_dir": "6_UN",
+        "correct": true,
+        "confidence_pct": 95.72
       }
     }
   },
@@ -360,6 +438,12 @@
         "pred_dir": "6_UN",
         "correct": true,
         "confidence_pct": 99.73
+      },
+      "mobilenetv4_small_coordatt": {
+        "pred_idx": 6,
+        "pred_dir": "6_UN",
+        "correct": true,
+        "confidence_pct": 95.9
       }
     }
   },
@@ -386,6 +470,12 @@
         "pred_dir": "7_IM",
         "correct": true,
         "confidence_pct": 100.0
+      },
+      "mobilenetv4_small_coordatt": {
+        "pred_idx": 7,
+        "pred_dir": "7_IM",
+        "correct": true,
+        "confidence_pct": 95.04
       }
     }
   },
@@ -412,6 +502,12 @@
         "pred_dir": "7_IM",
         "correct": true,
         "confidence_pct": 100.0
+      },
+      "mobilenetv4_small_coordatt": {
+        "pred_idx": 7,
+        "pred_dir": "7_IM",
+        "correct": true,
+        "confidence_pct": 94.81
       }
     }
   }

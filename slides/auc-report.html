@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUC &amp; XAI Quantitative Report — Skripsi Edge AI Mutu Beras (UNIDA Gontor)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: "Plus Jakarta Sans", sans-serif; background: #fafafa; color: #09090b; }
+    .font-mono-code { font-family: "Geist Mono", monospace; }
+    .card { background: #fff; border: 1px solid #e4e4e7; border-radius: 10px; box-shadow: 0 1px 2px rgba(0,0,0,.03); }
+  </style>
+</head>
+<body class="min-h-screen p-4 sm:p-6 md:p-8 max-w-6xl mx-auto">
+  <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-zinc-200 mb-6">
+    <div>
+      <span class="px-2 py-0.5 text-[10px] font-mono-code font-bold bg-zinc-950 text-white rounded">FASE 1 &amp; 2 &bull; XAI QUANTITATIVE &amp; CALIBRATION</span>
+      <h1 class="text-xl sm:text-2xl font-extrabold text-zinc-950 mt-1">Laporan AUC, Faithfulness Grad-CAM &amp; Kalibrasi Model</h1>
+    </div>
+    <nav class="flex flex-wrap items-center gap-2 text-xs font-mono-code font-semibold">
+      <a href="./" class="px-3 py-1.5 bg-white border border-zinc-300 rounded hover:bg-zinc-100">Slides</a>
+      <a href="./experiments.html" class="px-3 py-1.5 bg-white border border-zinc-300 rounded hover:bg-zinc-100">Experiments</a>
+      <a href="./auc-report.html" class="px-3 py-1.5 bg-zinc-950 text-white rounded">AUC Report</a>
+      <a href="./augmented.html" class="px-3 py-1.5 bg-white border border-zinc-300 rounded hover:bg-zinc-100">Augmented &amp; INT8</a>
+      <a href="./gradcam.html" class="px-3 py-1.5 bg-white border border-zinc-300 rounded hover:bg-zinc-100">Grad-CAM</a>
+    </nav>
+  </header>
+
+  <!-- Summary Cards -->
+  <section class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+    <div class="card p-3.5">
+      <div class="text-[10px] font-mono-code uppercase text-zinc-500">Baseline Del-AUC (MNv4-S)</div>
+      <div class="text-2xl font-extrabold font-mono-code text-red-600 mt-1">0.8054</div>
+      <div class="text-[11px] text-zinc-500 mt-0.5">47.0% atensi bocor ke luar biji</div>
+    </div>
+    <div class="card p-3.5 border-l-4 border-l-emerald-500">
+      <div class="text-[10px] font-mono-code uppercase text-emerald-700">+DomainAug + CoordAtt</div>
+      <div class="text-2xl font-extrabold font-mono-code text-emerald-700 mt-1">0.4560</div>
+      <div class="text-[11px] text-zinc-500 mt-0.5">Turun 43.4% &bull; Lebih faithful dari ResNet</div>
+    </div>
+    <div class="card p-3.5">
+      <div class="text-[10px] font-mono-code uppercase text-zinc-500">Inside-Kernel Energy</div>
+      <div class="text-2xl font-extrabold font-mono-code text-zinc-900 mt-1">57.25%</div>
+      <div class="text-[11px] text-zinc-500 mt-0.5">Naik dari 53.00% (Otsu kernel mask)</div>
+    </div>
+    <div class="card p-3.5">
+      <div class="text-[10px] font-mono-code uppercase text-zinc-500">Macro PR-AUC (CoordAtt)</div>
+      <div class="text-2xl font-extrabold font-mono-code text-zinc-900 mt-1">98.68%</div>
+      <div class="text-[11px] text-zinc-500 mt-0.5">Baseline: 97.77% (3.100 test set)</div>
+    </div>
+  </section>
+
+  <!-- Deletion & Insertion Curves -->
+  <section class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
+    <div class="card p-4">
+      <h2 class="text-xs font-bold font-mono-code uppercase text-zinc-700 mb-2">Grad-CAM Deletion Curve (&darr; Lebih Rendah = Lebih Faithful)</h2>
+      <div class="h-64"><canvas id="delChart"></canvas></div>
+      <p class="text-[11px] text-zinc-500 mt-2">
+        Pada baseline, menghapus 100% piksel penting hanya menurunkan confidence dari 0.92 ke 0.66. Setelah <strong>DomainAug + CoordAtt</strong>, confidence langsung anjlok ke 0.18.
+      </p>
+    </div>
+    <div class="card p-4">
+      <h2 class="text-xs font-bold font-mono-code uppercase text-zinc-700 mb-2">Grad-CAM Insertion Curve (&uarr; Lebih Tinggi = Lebih Faithful)</h2>
+      <div class="h-64"><canvas id="insChart"></canvas></div>
+      <p class="text-[11px] text-zinc-500 mt-2">
+        Pada 20% piksel teratas yang dibuka dari gambar blur, <strong>+CoordAtt</strong> memulihkan confidence dari 0.18 ke <strong>0.70</strong> (kurva paling curam di awal).
+      </p>
+    </div>
+  </section>
+
+  <!-- Cross-Method Consistency Table -->
+  <section class="card p-4 mb-6 overflow-x-auto">
+    <h2 class="text-sm font-bold font-mono-code uppercase tracking-wider text-zinc-800 mb-3">1. Konsistensi Lintas Metode XAI (400 Sampel Terstratifikasi)</h2>
+    <table class="w-full text-left text-xs font-mono-code min-w-[640px]">
+      <thead>
+        <tr class="border-b border-zinc-200 text-zinc-500 text-[11px]">
+          <th class="py-1.5">Model</th>
+          <th class="py-1.5 text-center">CAM Method</th>
+          <th class="py-1.5 text-center">Deletion AUC (&darr;)</th>
+          <th class="py-1.5 text-center">Insertion AUC (&uarr;)</th>
+          <th class="py-1.5 text-center">Inside-Kernel (&uarr;)</th>
+          <th class="py-1.5 text-center">Test ECE</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-zinc-100">
+        <tr><td class="py-1.5">SE-ResNet50 (26.1M)</td><td class="text-center">Grad-CAM</td><td class="text-center font-bold">0.5346</td><td class="text-center">0.7201</td><td class="text-center">56.12%</td><td class="text-center">0.798%</td></tr>
+        <tr><td class="py-1.5">SE-ResNet50 (26.1M)</td><td class="text-center">LayerCAM</td><td class="text-center font-bold">0.5319</td><td class="text-center">0.7275</td><td class="text-center">57.76%</td><td class="text-center">0.798%</td></tr>
+        <tr><td class="py-1.5">Swin-Tiny (27.5M)</td><td class="text-center">Grad-CAM</td><td class="text-center">0.6948</td><td class="text-center">0.7357</td><td class="text-center">55.50%</td><td class="text-center">0.796%</td></tr>
+        <tr><td class="py-1.5">Swin-Tiny (27.5M)</td><td class="text-center">LayerCAM</td><td class="text-center">0.6723</td><td class="text-center">0.7500</td><td class="text-center">56.52%</td><td class="text-center">0.796%</td></tr>
+        <tr><td class="py-1.5 text-red-700">MobileNetV4-S Baseline (2.50M)</td><td class="text-center">Grad-CAM</td><td class="text-center text-red-600 font-bold">0.8054</td><td class="text-center">0.8305</td><td class="text-center">53.00%</td><td class="text-center text-amber-600">1.642%</td></tr>
+        <tr><td class="py-1.5 text-red-700">MobileNetV4-S Baseline (2.50M)</td><td class="text-center">LayerCAM</td><td class="text-center text-red-600 font-bold">0.7892</td><td class="text-center">0.8422</td><td class="text-center">52.35%</td><td class="text-center text-amber-600">1.642%</td></tr>
+        <tr><td class="py-1.5">MobileNetV4-S + DomainAug (2.50M)</td><td class="text-center">Grad-CAM</td><td class="text-center font-bold text-amber-700">0.6577</td><td class="text-center">0.7431</td><td class="text-center">56.97%</td><td class="text-center text-zinc-500">9.434%*</td></tr>
+        <tr class="bg-emerald-50/70"><td class="py-1.5 font-bold text-emerald-950">MobileNetV4-S + DomainAug + CoordAtt (2.59M)</td><td class="text-center font-bold">Grad-CAM</td><td class="text-center font-bold text-emerald-700">0.4560</td><td class="text-center font-bold text-emerald-700">0.7990</td><td class="text-center font-bold text-emerald-700">57.25%</td><td class="text-center text-zinc-500">10.091%*</td></tr>
+      </tbody>
+    </table>
+    <p class="text-[11px] text-zinc-500 mt-2">*ECE meningkat pada varian Fase 2 karena efek <code>label_smoothing=0.05</code> yang sengaja menahan probabilitas maksimum agar model tidak overconfident (<em>underconfident</em>, bukan salah kalibrasi berbahaya).</p>
+  </section>
+
+  <!-- Per-Class F1 Comparison -->
+  <section class="card p-4 mb-6 overflow-x-auto">
+    <h2 class="text-sm font-bold font-mono-code uppercase tracking-wider text-zinc-800 mb-3">2. Per-Class F1-Score MobileNetV4-Small: Baseline vs DomainAug vs CoordAtt (3.100 Test Set)</h2>
+    <table class="w-full text-left text-xs font-mono-code min-w-[600px]">
+      <thead>
+        <tr class="border-b border-zinc-200 text-zinc-500 text-[11px]">
+          <th class="py-1.5">Kelas Mutu</th>
+          <th class="py-1.5 text-center">Support</th>
+          <th class="py-1.5 text-center">Baseline F1</th>
+          <th class="py-1.5 text-center">+DomainAug F1</th>
+          <th class="py-1.5 text-center">+CoordAtt F1</th>
+          <th class="py-1.5 text-center">Delta (CoordAtt vs Base)</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-zinc-100">
+        <tr><td class="py-1.5">0_NOR (Normal)</td><td class="text-center">2.000</td><td class="text-center">97.37%</td><td class="text-center">97.91%</td><td class="text-center font-bold text-emerald-700">98.84%</td><td class="text-center text-emerald-600">+1.47%</td></tr>
+        <tr><td class="py-1.5">1_F&amp;S (Fusarium/Shriveled)</td><td class="text-center">150</td><td class="text-center">95.36%</td><td class="text-center">96.37%</td><td class="text-center font-bold text-emerald-700">98.00%</td><td class="text-center text-emerald-600">+2.64%</td></tr>
+        <tr><td class="py-1.5">2_SD (Sprouted)</td><td class="text-center">150</td><td class="text-center">88.69%</td><td class="text-center">89.61%</td><td class="text-center font-bold text-emerald-700">92.31%</td><td class="text-center text-emerald-600">+3.62%</td></tr>
+        <tr><td class="py-1.5">3_MY (Moldy)</td><td class="text-center">150</td><td class="text-center">88.81%</td><td class="text-center">92.46%</td><td class="text-center font-bold text-emerald-700">95.39%</td><td class="text-center text-emerald-600">+6.58%</td></tr>
+        <tr><td class="py-1.5">4_AP (Attacked by Pests)</td><td class="text-center">150</td><td class="text-center text-red-600 font-bold">84.71%</td><td class="text-center">96.64%</td><td class="text-center font-bold text-emerald-700">98.67%</td><td class="text-center text-emerald-600 font-bold">+13.96%</td></tr>
+        <tr><td class="py-1.5">5_BN (Broken)</td><td class="text-center">150</td><td class="text-center">94.92%</td><td class="text-center">94.92%</td><td class="text-center font-bold text-emerald-700">97.01%</td><td class="text-center text-emerald-600">+2.09%</td></tr>
+        <tr><td class="py-1.5">6_UN (Unripe)</td><td class="text-center">150</td><td class="text-center">89.91%</td><td class="text-center">92.75%</td><td class="text-center font-bold text-emerald-700">94.87%</td><td class="text-center text-emerald-600">+4.96%</td></tr>
+        <tr><td class="py-1.5">7_IM (Impurities)</td><td class="text-center">200</td><td class="text-center">97.77%</td><td class="text-center">99.01%</td><td class="text-center font-bold text-emerald-700">99.50%</td><td class="text-center text-emerald-600">+1.73%</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <script>
+    const FRACS = ["0%","5%","10%","15%","20%","25%","30%","35%","40%","45%","50%","55%","60%","65%","70%","75%","80%","85%","90%","95%","100%"];
+    function mkCurve(id, datasets) {
+      new Chart(document.getElementById(id), {
+        type: "line",
+        data: { labels: FRACS, datasets },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 9, family: "Geist Mono" } } },
+            y: { min: 0, max: 1, grid: { color: "#f4f4f5" }, ticks: { font: { size: 10, family: "Geist Mono" } } }
+          },
+          plugins: { legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 9, family: "Geist Mono" } } } }
+        }
+      });
+    }
+    mkCurve("delChart", [
+      { label: "Baseline (AUC 0.8054)", data: [0.9202,0.9168,0.9062,0.8951,0.8837,0.8714,0.8583,0.8442,0.8363,0.8236,0.8088,0.7925,0.7818,0.7694,0.7577,0.7425,0.7287,0.7156,0.7001,0.6828,0.6631], borderColor: "#dc2626", borderWidth: 2, pointRadius: 0, tension: 0.25 },
+      { label: "+DomainAug (AUC 0.6577)", data: [0.9172,0.8722,0.8383,0.8179,0.7942,0.7715,0.7537,0.7364,0.72,0.7088,0.6906,0.6694,0.6364,0.6026,0.5684,0.5366,0.5104,0.4845,0.4533,0.3904,0.2805], borderColor: "#f59e0b", borderWidth: 2, pointRadius: 0, tension: 0.25 },
+      { label: "+CoordAtt (AUC 0.4560)", data: [0.9215,0.8772,0.7925,0.7182,0.6593,0.615,0.5662,0.5184,0.4739,0.4373,0.4051,0.3754,0.3521,0.3287,0.3002,0.2735,0.2491,0.2252,0.2065,0.1953,0.1824], borderColor: "#10b981", borderWidth: 2.5, pointRadius: 0, tension: 0.25 }
+    ]);
+    mkCurve("insChart", [
+      { label: "Baseline (AUC 0.8305)", data: [0.6631,0.7142,0.7384,0.7529,0.7586,0.7692,0.7744,0.7861,0.7987,0.8121,0.8279,0.8501,0.8662,0.8835,0.8997,0.9099,0.9171,0.9182,0.9195,0.9213,0.9202], borderColor: "#dc2626", borderWidth: 2, pointRadius: 0, tension: 0.25 },
+      { label: "+DomainAug (AUC 0.7431)", data: [0.2805,0.4055,0.4873,0.5571,0.6107,0.6565,0.6936,0.7278,0.7546,0.7785,0.797,0.8132,0.8295,0.841,0.8515,0.8636,0.8763,0.8866,0.9074,0.9248,0.9172], borderColor: "#f59e0b", borderWidth: 2, pointRadius: 0, tension: 0.25 },
+      { label: "+CoordAtt (AUC 0.7990)", data: [0.1824,0.3911,0.5461,0.6405,0.7016,0.7502,0.788,0.8141,0.8361,0.8554,0.8732,0.887,0.8995,0.9092,0.9147,0.9188,0.9218,0.924,0.9276,0.9284,0.9215], borderColor: "#10b981", borderWidth: 2.5, pointRadius: 0, tension: 0.25 }
+    ]);
+  </script>
+</body>
+</html>
