@@ -228,6 +228,21 @@
       />
     </section>
 
+    <!-- Interactive Ablation Per-Model Comparator (Fase 3c) -->
+    <section class="card p-4 mb-6 border-l-4 border-l-emerald-600">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+        <div>
+          <span class="px-2 py-0.5 text-[10px] font-mono-code font-bold bg-emerald-700 text-white rounded">FASE 3c &bull; INTERACTIVE MODEL COMPARATOR</span>
+          <h2 class="text-sm font-bold font-mono-code uppercase tracking-wider text-zinc-900 mt-1">
+            Komparasi Grad-CAM Per-Model Modifikasi MobileNetV4-Small
+          </h2>
+        </div>
+        <span class="text-[11px] font-mono-code text-zinc-500">Pilih model untuk dibandingkan side-by-side</span>
+      </div>
+      <div id="ablationModelToggles" class="flex flex-wrap gap-2 mb-4"></div>
+      <div id="ablationCompareContainer" class="space-y-4"></div>
+    </section>
+
     <!-- Per-Sample Cards Container -->
     <section id="samplesContainer" class="space-y-4 mb-8"></section>
 
@@ -377,6 +392,117 @@
           document.getElementById("samplesContainer").innerHTML =
             `<div class="card p-4 text-xs font-mono-code text-red-600">Gagal memuat gradcam_metrics.json (${err}). Pastikan halaman diakses melalui web server (bukan file://).</div>`;
         });
+
+      // Interactive Per-Model Comparator (Fase 3c)
+      let ablationManifest = null;
+      const selectedAblationModels = new Set([
+        "mobilenetv4_small",
+        "mobilenetv4_small_coordatt_relu",
+        "mobilenetv4_small_compact_gem",
+        "mobilenetv4_small_compact_coordatt_relu",
+      ]);
+
+      function renderAblationToggles() {
+        if (!ablationManifest) return;
+        const wrap = document.getElementById("ablationModelToggles");
+        wrap.innerHTML = ablationManifest.models
+          .map((m) => {
+            const checked = selectedAblationModels.has(m.key);
+            const cls = checked
+              ? "bg-emerald-700 text-white border-emerald-700"
+              : "bg-white text-zinc-700 border-zinc-300 hover:bg-zinc-100";
+            return `<button type="button" data-model-key="${m.key}" class="px-2.5 py-1 text-[11px] font-mono-code font-semibold border rounded transition ${cls}">
+              <i class="fa-solid ${checked ? "fa-square-check" : "fa-square"} mr-1"></i>${m.title}
+            </button>`;
+          })
+          .join("");
+      }
+
+      function renderAblationComparator() {
+        if (!ablationManifest) return;
+        const container = document.getElementById("ablationCompareContainer");
+        const activeModels = ablationManifest.models.filter((m) =>
+          selectedAblationModels.has(m.key),
+        );
+        const filtered =
+          activeClass === "ALL"
+            ? ablationManifest.samples
+            : ablationManifest.samples.filter((s) => s.class_dir === activeClass);
+
+        if (activeModels.length === 0) {
+          container.innerHTML = `<div class="text-xs font-mono-code text-zinc-500">Pilih minimal 1 model di atas untuk menampilkan perbandingan Grad-CAM.</div>`;
+          return;
+        }
+
+        const cols = activeModels.length + 1;
+        container.innerHTML = filtered
+          .map((sample) => {
+            const origPath = `./assets/gradcam_ablation/${sample.orig_image}`;
+            const origCard = `
+              <div class="border border-zinc-200 rounded p-2 bg-zinc-50">
+                <div class="text-[11px] font-mono-code font-bold text-zinc-900 mb-1 truncate">Original</div>
+                <div class="text-[10px] font-mono-code text-zinc-500 mb-1.5">GT: ${sample.class_dir}</div>
+                <img src="${origPath}" alt="Original ${sample.class_dir}" loading="lazy" class="w-full rounded cursor-zoom-in" onclick="openLightbox('${origPath}', 'Original — ${sample.class_label} (${sample.filename})')">
+              </div>`;
+            const modelCards = activeModels
+              .map((m) => {
+                const info = sample.models[m.key];
+                const imgPath = `./assets/gradcam_ablation/${info.image}`;
+                const ok = info.correct;
+                const badgeCls = ok
+                  ? "text-emerald-700"
+                  : "text-red-600";
+                return `
+                  <div class="border border-zinc-200 rounded p-2 bg-white">
+                    <div class="text-[11px] font-mono-code font-bold text-zinc-900 mb-1 truncate" title="${m.title}">${m.title}</div>
+                    <div class="text-[10px] font-mono-code font-semibold ${badgeCls} mb-1.5">${info.pred_dir} (${info.confidence_pct.toFixed(1)}%) [${ok ? "OK" : "MISS"}]</div>
+                    <img src="${imgPath}" alt="${m.title} ${sample.class_dir}" loading="lazy" class="w-full rounded cursor-zoom-in" onclick="openLightbox('${imgPath}', '${m.title} — ${sample.class_label} (${info.pred_dir}, ${info.confidence_pct.toFixed(1)}%)')">
+                  </div>`;
+              })
+              .join("");
+
+            return `
+              <div class="border border-zinc-200 rounded-lg p-3 bg-zinc-50/50">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-mono-code font-bold text-zinc-900">${sample.class_label}</span>
+                  <span class="text-[11px] font-mono-code text-zinc-500">${sample.filename}</span>
+                </div>
+                <div class="grid gap-2" style="grid-template-columns: repeat(${Math.min(cols, 5)}, minmax(0, 1fr));">
+                  ${origCard}
+                  ${modelCards}
+                </div>
+              </div>`;
+          })
+          .join("");
+      }
+
+      document
+        .getElementById("ablationModelToggles")
+        .addEventListener("click", (e) => {
+          const btn = e.target.closest("button[data-model-key]");
+          if (!btn) return;
+          const key = btn.dataset.modelKey;
+          if (selectedAblationModels.has(key)) {
+            selectedAblationModels.delete(key);
+          } else {
+            selectedAblationModels.add(key);
+          }
+          renderAblationToggles();
+          renderAblationComparator();
+        });
+
+      document.getElementById("classFilters").addEventListener("click", () => {
+        renderAblationComparator();
+      });
+
+      fetch("./assets/gradcam_ablation/manifest.json")
+        .then((r) => r.json())
+        .then((data) => {
+          ablationManifest = data;
+          renderAblationToggles();
+          renderAblationComparator();
+        })
+        .catch(() => {});
     </script>
   </body>
 </html>

@@ -28,7 +28,12 @@ from rice_eval_utils import MEANS, STDS, VAL_TRANSFORM
 VARIANT_TO_MODEL = {
     "baseline_aug": "mobilenetv4_small",
     "coordatt": "mobilenetv4_small_coordatt",
+    "coordatt_relu": "mobilenetv4_small_coordatt_relu",
     "cbam": "mobilenetv4_small_cbam",
+    "simam": "mobilenetv4_small_simam",
+    "multistage_coordatt": "mobilenetv4_small_multistage_coordatt",
+    "compact_gem": "mobilenetv4_small_compact_gem",
+    "compact_coordatt_relu": "mobilenetv4_small_compact_coordatt_relu",
 }
 
 

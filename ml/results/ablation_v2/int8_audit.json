@@ -1,0 +1,238 @@
+{
+  "num_samples": 3100,
+  "calib_samples": 200,
+  "cpu_threads": 4,
+  "models": {
+    "mobilenetv4_small_coordatt": {
+      "title": "MobileNetV4-S + CoordAtt",
+      "fp32": {
+        "onnx_path": "/home/master_core_ti/skripsi-grain/GrainSet/runs/checkpoints/phase2_coordatt_rice_full/best_model_fp32.onnx",
+        "size_mb": 9.86,
+        "accuracy_pct": 98.03,
+        "macro_f1_pct": 96.82,
+        "weighted_f1_pct": 98.07,
+        "mean_latency_ms": 1.8,
+        "p95_latency_ms": 2.21
+      },
+      "dynamic_int8": {
+        "onnx_path": "/home/master_core_ti/skripsi-grain/GrainSet/runs/checkpoints/phase2_coordatt_rice_full/best_model_int8.onnx",
+        "size_mb": 2.62,
+        "accuracy_pct": 6.45,
+        "macro_f1_pct": 1.52,
+        "weighted_f1_pct": 0.78,
+        "mean_latency_ms": 16.39,
+        "p95_latency_ms": 19.0
+      },
+      "static_int8": {
+        "onnx_path": "/home/master_core_ti/skripsi-grain/GrainSet/runs/checkpoints/phase2_coordatt_rice_full/best_model_int8_static.onnx",
+        "size_mb": 2.79,
+        "accuracy_pct": 96.45,
+        "macro_f1_pct": 94.87,
+        "weighted_f1_pct": 96.58,
+        "mean_latency_ms": 0.99,
+        "p95_latency_ms": 1.18
+      },
+      "dynamic_agreement_pct": 6.52,
+      "static_agreement_pct": 98.03,
+      "static_acc_delta_pct": -1.58
+    },
+    "mobilenetv4_small_cbam": {
+      "title": "MobileNetV4-S + CBAM",
+      "fp32": {
+        "onnx_path": "/home/master_core_ti/skripsi-grain/GrainSet/runs/checkpoints/phase2_cbam_rice_full/best_model_fp32.onnx",
+        "size_mb": 9.97,
+        "accuracy_pct": 96.81,
+        "macro_f1_pct": 95.51,
+        "weighted_f1_pct": 96.98,
+        "mean_latency_ms": 1.65,
+        "p95_latency_ms": 2.05
+      },
+      "dynamic_int8": {
+        "onnx_path": "/home/master_core_ti/skripsi-grain/GrainSet/runs/checkpoints/phase2_cbam_rice_full/best_model_int8.onnx",
+        "size_mb": 2.64,
+        "accuracy_pct": 30.52,
+        "macro_f1_pct": 45.98,
+        "weighted_f1_pct": 26.37,
+        "mean_latency_ms": 16.25,
+        "p95_latency_ms": 18.74
+      },
+      "static_int8": {
+        "onnx_path": "/home/master_core_ti/skripsi-grain/GrainSet/runs/checkpoints/phase2_cbam_rice_full/best_model_int8_static.onnx",
+        "size_mb": 2.79,
+        "accuracy_pct": 92.68,
+        "macro_f1_pct": 92.1,
+        "weighted_f1_pct": 93.66,
+        "mean_latency_ms": 0.97,
+        "p95_latency_ms": 1.18
+      },
+      "dynamic_agreement_pct": 31.58,
+      "static_agreement_pct": 95.42,
+      "static_acc_delta_pct": -4.13
+    },
+    "mobilenetv4_small_simam": {
+      "title": "MobileNetV4-S + SimAM",
+      "fp32": {
+        "onnx_path": "/home/master_core_ti/skripsi-grain/GrainSet/runs/checkpoints/phase2_simam_rice_full/best_model_fp32.onnx",
+        "size_mb": 9.53,
+        "accuracy_pct": 98.1,
+        "macro_f1_pct": 96.88,
+        "weighted_f1_pct": 98.14,
+        "mean_latency_ms": 1.68,
+        "p95_latency_ms": 2.05
+      },
+      "dynamic_int8": {
+        "onnx_path": "/home/master_core_ti/skripsi-grain/GrainSet/runs/checkpoints/phase2_simam_rice_full/best_model_int8.onnx",
+        "size_mb": 2.52,
+        "accuracy_pct": 10.0,
+        "macro_f1_pct": 14.05,
+        "weighted_f1_pct": 5.65,
+        "mean_latency_ms": 16.1,
+        "p95_latency_ms": 18.72
+      },
+      "static_int8": {
+        "onnx_path": "/home/master_core_ti/skripsi-grain/GrainSet/runs/checkpoints/phase2_simam_rice_full/best_model_int8_static.onnx",
+        "size_mb": 2.67,
+        "accuracy_pct": 97.55,
+        "macro_f1_pct": 96.05,
+        "weighted_f1_pct": 97.6,
+        "mean_latency_ms": 1.01,
+        "p95_latency_ms": 1.19
+      },
+      "dynamic_agreement_pct": 10.55,
+      "static_agreement_pct": 98.71,
+      "static_acc_delta_pct": -0.55
+    },
+    "mobilenetv4_small_coordatt_relu": {
+      "title": "MobileNetV4-S + CoordAtt (ReLU6)",
+      "fp32": {
+        "onnx_path": "/home/master_core_ti/skripsi-grain/GrainSet/runs/checkpoints/phase2_coordatt_relu_rice_full/best_model_fp32.onnx",
+        "size_mb": 9.86,
+        "accuracy_pct": 98.48,
+        "macro_f1_pct": 97.41,
+        "weighted_f1_pct": 98.51,
+        "mean_latency_ms": 1.8,
+        "p95_latency_ms": 2.2
+      },
+      "dynamic_int8": {
+        "onnx_path": "/home/master_core_ti/skripsi-grain/GrainSet/runs/checkpoints/phase2_coordatt_relu_rice_full/best_model_int8.onnx",
+        "size_mb": 2.62,
+        "accuracy_pct": 39.13,
+        "macro_f1_pct": 36.07,
+        "weighted_f1_pct": 44.91,
+        "mean_latency_ms": 16.36,
+        "p95_latency_ms": 18.96
+      },
+      "static_int8": {
+        "onnx_path": "/home/master_core_ti/skripsi-grain/GrainSet/runs/checkpoints/phase2_coordatt_relu_rice_full/best_model_int8_static.onnx",
+        "size_mb": 2.79,
+        "accuracy_pct": 98.29,
+        "macro_f1_pct": 96.99,
+        "weighted_f1_pct": 98.32,
+        "mean_latency_ms": 0.99,
+        "p95_latency_ms": 1.17
+      },
+      "dynamic_agreement_pct": 39.77,
+      "static_agreement_pct": 99.32,
+      "static_acc_delta_pct": -0.19
+    },
+    "mobilenetv4_small_multistage_coordatt": {
+      "title": "MobileNetV4-S + MultiStage CoordAtt",
+      "fp32": {
+        "onnx_path": "/home/master_core_ti/skripsi-grain/GrainSet/runs/checkpoints/phase2_multistage_coordatt_rice_full/best_model_fp32.onnx",
+        "size_mb": 9.88,
+        "accuracy_pct": 98.0,
+        "macro_f1_pct": 96.92,
+        "weighted_f1_pct": 98.06,
+        "mean_latency_ms": 1.92,
+        "p95_latency_ms": 2.28
+      },
+      "dynamic_int8": {
+        "onnx_path": "/home/master_core_ti/skripsi-grain/GrainSet/runs/checkpoints/phase2_multistage_coordatt_rice_full/best_model_int8.onnx",
+        "size_mb": 2.62,
+        "accuracy_pct": 17.84,
+        "macro_f1_pct": 32.7,
+        "weighted_f1_pct": 13.53,
+        "mean_latency_ms": 16.47,
+        "p95_latency_ms": 19.12
+      },
+      "static_int8": {
+        "onnx_path": "/home/master_core_ti/skripsi-grain/GrainSet/runs/checkpoints/phase2_multistage_coordatt_rice_full/best_model_int8_static.onnx",
+        "size_mb": 2.81,
+        "accuracy_pct": 70.1,
+        "macro_f1_pct": 80.17,
+        "weighted_f1_pct": 76.29,
+        "mean_latency_ms": 1.06,
+        "p95_latency_ms": 1.26
+      },
+      "dynamic_agreement_pct": 18.1,
+      "static_agreement_pct": 71.19,
+      "static_acc_delta_pct": -27.9
+    },
+    "mobilenetv4_small_compact_gem": {
+      "title": "MobileNetV4-S + Compact GeM",
+      "fp32": {
+        "onnx_path": "/home/master_core_ti/skripsi-grain/GrainSet/runs/checkpoints/phase2_compact_gem_rice_full/best_model_fp32.onnx",
+        "size_mb": 6.21,
+        "accuracy_pct": 97.87,
+        "macro_f1_pct": 96.47,
+        "weighted_f1_pct": 97.9,
+        "mean_latency_ms": 1.86,
+        "p95_latency_ms": 2.27
+      },
+      "dynamic_int8": {
+        "onnx_path": "/home/master_core_ti/skripsi-grain/GrainSet/runs/checkpoints/phase2_compact_gem_rice_full/best_model_int8.onnx",
+        "size_mb": 1.7,
+        "accuracy_pct": 85.84,
+        "macro_f1_pct": 79.5,
+        "weighted_f1_pct": 87.19,
+        "mean_latency_ms": 16.38,
+        "p95_latency_ms": 18.96
+      },
+      "static_int8": {
+        "onnx_path": "/home/master_core_ti/skripsi-grain/GrainSet/runs/checkpoints/phase2_compact_gem_rice_full/best_model_int8_static.onnx",
+        "size_mb": 1.83,
+        "accuracy_pct": 96.58,
+        "macro_f1_pct": 94.76,
+        "weighted_f1_pct": 96.72,
+        "mean_latency_ms": 1.13,
+        "p95_latency_ms": 1.32
+      },
+      "dynamic_agreement_pct": 86.45,
+      "static_agreement_pct": 97.87,
+      "static_acc_delta_pct": -1.29
+    },
+    "mobilenetv4_small_compact_coordatt_relu": {
+      "title": "MobileNetV4-S + Compact CoordAtt (ReLU6)",
+      "fp32": {
+        "onnx_path": "/home/master_core_ti/skripsi-grain/GrainSet/runs/checkpoints/phase2_compact_coordatt_relu_rice_full/best_model_fp32.onnx",
+        "size_mb": 6.55,
+        "accuracy_pct": 97.65,
+        "macro_f1_pct": 96.43,
+        "weighted_f1_pct": 97.72,
+        "mean_latency_ms": 2.03,
+        "p95_latency_ms": 2.43
+      },
+      "dynamic_int8": {
+        "onnx_path": "/home/master_core_ti/skripsi-grain/GrainSet/runs/checkpoints/phase2_compact_coordatt_relu_rice_full/best_model_int8.onnx",
+        "size_mb": 1.79,
+        "accuracy_pct": 82.48,
+        "macro_f1_pct": 82.96,
+        "weighted_f1_pct": 85.94,
+        "mean_latency_ms": 16.66,
+        "p95_latency_ms": 19.23
+      },
+      "static_int8": {
+        "onnx_path": "/home/master_core_ti/skripsi-grain/GrainSet/runs/checkpoints/phase2_compact_coordatt_relu_rice_full/best_model_int8_static.onnx",
+        "size_mb": 1.95,
+        "accuracy_pct": 96.48,
+        "macro_f1_pct": 95.14,
+        "weighted_f1_pct": 96.64,
+        "mean_latency_ms": 1.12,
+        "p95_latency_ms": 1.35
+      },
+      "dynamic_agreement_pct": 82.32,
+      "static_agreement_pct": 98.39,
+      "static_acc_delta_pct": -1.17
+    }
+  }
+}

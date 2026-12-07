@@ -12,6 +12,7 @@ Dokumen ini adalah **single source of truth** untuk status riset, eksperimen ML,
 | **Fase 2** | Domain-Safe Augmentation + Sqrt Class Weights + `CoordAtt` (+0,09M param) | **DONE** | Acc **98,03%**, Macro F1 **96,82%**, Del-AUC **0,4560** |
 | **Fase 3** | Audit ONNX FP32 vs Dynamic INT8 vs Calibrated Static INT8 (CPU 4T) | **DONE** | Static INT8: **96,45%** Acc, **2,79 MB**, **0,99 ms/img** |
 | **Fase 3b** | Knowledge Distillation (`Swin-Tiny` $\rightarrow$ `MobileNetV4-S + CoordAtt`) | **DONE** | Acc **97,16%**, PR-AUC **99,28%**, ECE **0,819%**, Inside-Kernel **58,32%** |
+| **Fase 3c** | Ablation Arsitektur `MobileNetV4-S` (`CBAM`, `SimAM`, `CoordAtt-ReLU6`, `MultiStage`, `Compact-GeM`, `Compact-CoordAtt-ReLU6`) | **DONE** | `ml/results/ablation_v2/` (`CoordAtt-ReLU6` **98,48%** FP32 / **98,29%** INT8; `Compact` **1,64–1,73M**) |
 | **Fase 4** | Dokumentasi Web (`skripsi.wedjaw.my.id`) + MLflow Live (`ml.wedjaw.my.id`) + GitHub Sync | **DONE** | Semua halaman live + 9 run di MLflow |
 | **Fase 5** | Aplikasi Android Offline (`mobile/`) + Uji Kamera HP Nyata + Penulisan Naskah `thesis/` | **PENDING** | Lihat Backlog di Bagian 4 |
 
@@ -36,6 +37,24 @@ Dokumen ini adalah **single source of truth** untuk status riset, eksperimen ML,
 - **Solusi:** **Calibrated Static INT8 (QDQ, 200 sampel kalibrasi)** memulihkan performa:
   - `DomainAug + CoordAtt (Static INT8)`: **96,45%** Acc | Macro F1 **94,87%** | **2,79 MB** | **0,99 ms** | FP32 Agreement **98,03%**.
   - `CoordAtt + KD Swin (Static INT8)`: **95,58%** Acc | Macro F1 **93,57%** | **2,79 MB** | **0,99 ms** | FP32 Agreement **98,06%**.
+
+### C. Ablation Modifikasi Arsitektur `MobileNetV4-Small` (3.100 Test Set; Grad-CAM 400 Sampel; Static INT8 CPU 4T)
+Semua varian dilatih dengan `DomainAug + Sqrt Class Weights` (`--epochs 20 --patience 7`). Hasil lengkap di `ml/results/ablation_v2/`:
+
+| Varian | Params | FP32 Acc | Macro F1 | PR-AUC | Del-AUC ($\downarrow$) | Ins-AUC ($\uparrow$) | Inside-Kernel ($\uparrow$) | Static INT8 Acc | Static INT8 F1 | Size INT8 | Latensi INT8 | Agree |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `CoordAtt` *(Ref)* | 2,592M | 98,03% | 96,82% | 98,68% | 0,4560 | 0,7990 | 57,25% | 96,45% | 94,87% | 2,79 MB | 0,99 ms | 98,03% |
+| `CBAM` | 2,619M | 96,81% | 95,51% | 98,15% | 0,5931 | 0,8153 | 56,34% | 92,68% | 92,10% | 2,79 MB | **0,97 ms** | 95,42% |
+| `SimAM` | 2,503M | 98,10% | 96,88% | **99,25%** | 0,5344 | 0,8098 | 59,23% | 97,55% | 96,05% | 2,67 MB | 1,01 ms | 98,71% |
+| `CoordAtt (ReLU6)` | 2,592M | **98,48%** | **97,41%** | 98,75% | 0,6006 | 0,7226 | 56,32% | **98,29%** | **96,99%** | 2,79 MB | 0,99 ms | **99,32%** |
+| `MultiStage CoordAtt` | 2,594M | 98,00% | 96,92% | 98,81% | 0,5293 | 0,8080 | 58,44% | 70,10% | 80,17% | 2,81 MB | 1,06 ms | 71,19% |
+| `Compact GeM` | **1,637M** | 97,87% | 96,47% | 99,09% | 0,4916 | 0,8076 | **65,01%** | 96,58% | 94,76% | **1,83 MB** | 1,13 ms | 97,87% |
+| `Compact CoordAtt (ReLU6)` | 1,725M | 97,61% | 96,40% | 98,58% | **0,4527** | **0,8338** | 60,94% | 96,48% | 95,14% | 1,95 MB | 1,12 ms | 98,39% |
+
+**Temuan Kunci Ablation:**
+- **Juara Akurasi & Static INT8:** `CoordAtt (ReLU6)` memangkas drop kuantisasi Static INT8 dari `-1,58%` (`Hardswish`) menjadi hanya `-0,19%` (**98,48% FP32 $\rightarrow$ 98,29% Static INT8**, Macro F1 **96,99%**).
+- **Juara Ringan & Grad-CAM Faithfulness:** `Compact GeM` (`1,637M` param, **1,83 MB** INT8) mencetak **Inside-Kernel 65,01%**, sementara kombo `Compact CoordAtt (ReLU6)` (`1,725M` param, **1,95 MB** INT8) mencetak **Del-AUC 0,4527** dan **Ins-AUC 0,8338** terbaik keseluruhan.
+- **Akumulasi Error `Hardswish`:** `MultiStage CoordAtt` (`14×14` + `7×7` dengan `Hardswish`) anjlok ke **70,10%** di Static INT8, mengonfirmasi sensitivitas `Hardswish` terhadap kuantisasi INT8.
 
 ---
 
@@ -72,6 +91,6 @@ Dokumen ini adalah **single source of truth** untuk status riset, eksperimen ML,
    - Masukkan angka lengkap Fase 1–3 & KD ke bab Metodologi dan Hasil & Pembahasan di `thesis/Thesis/`.
 
 ### Opsional / Eksperimen Tambahan
-- [ ] Jalankan pembanding **`CBAM`**: `python train_phase2_edge.py --variant cbam --epochs 20` di `pc-putih` untuk melengkapi ablation `CoordAtt` vs `CBAM`.
+- [x] Jalankan pembanding **`CBAM`** (+ 5 varian ablation arsitektur `MobileNetV4-S` lainnya di `ml/results/ablation_v2/`).
 - [ ] Audit faithfulness **Insertion/Deletion langsung pada model ONNX Static INT8** (bukan hanya FP32).
 - [ ] Tambahkan **Cloudflare Zero Trust Access** pada `ml.wedjaw.my.id` jika ingin membatasi akses MLflow hanya ke email tertentu.

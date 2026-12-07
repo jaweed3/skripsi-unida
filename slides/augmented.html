@@ -78,5 +78,48 @@
       <strong>Kesimpulan Deployment:</strong> <code>quantize_dynamic</code> gagal total pada blok <code>Conv2d + Hardswish + Sigmoid</code> (anjlok ke 6.45%). Dengan <strong>Calibrated Static INT8 (QDQ, 200 sampel kalibrasi)</strong>, model <strong>2.79 MB</strong> mempertahankan akurasi <strong>96.45%</strong> (setara SE-ResNet50 97.67 MB) dengan kecepatan <strong>0.99 ms/gambar</strong>.
     </p>
   </section>
+
+  <section class="card p-4 mb-6 overflow-x-auto">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <h2 class="text-sm font-bold font-mono-code uppercase tracking-wider text-zinc-800">4. Fase 3c: Ablation Modifikasi Arsitektur MobileNetV4-Small (7 Varian)</h2>
+      <span class="px-2 py-0.5 text-[10px] font-mono-code font-semibold bg-zinc-100 text-zinc-700 rounded">3.100 Test Set &bull; 400 Grad-CAM &bull; Static INT8 CPU 4T</span>
+    </div>
+    <table class="w-full text-left text-xs font-mono-code min-w-[820px]">
+      <thead>
+        <tr class="border-b border-zinc-200 text-zinc-500 text-[11px]">
+          <th class="py-1.5">Varian Arsitektur</th>
+          <th class="py-1.5 text-center">Params</th>
+          <th class="py-1.5 text-center">FP32 Acc</th>
+          <th class="py-1.5 text-center">Macro F1</th>
+          <th class="py-1.5 text-center">Del-AUC (&darr;)</th>
+          <th class="py-1.5 text-center">Ins-AUC (&uarr;)</th>
+          <th class="py-1.5 text-center">Inside-Kernel</th>
+          <th class="py-1.5 text-center">Static INT8 Acc</th>
+          <th class="py-1.5 text-center">Size INT8</th>
+          <th class="py-1.5 text-center">Latency</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-zinc-100">
+        <tr><td class="py-1.5">CoordAtt (Hardswish, Ref)</td><td class="text-center">2.592M</td><td class="text-center">98.03%</td><td class="text-center">96.82%</td><td class="text-center">0.4560</td><td class="text-center">0.7990</td><td class="text-center">57.25%</td><td class="text-center">96.45%</td><td class="text-center">2.79 MB</td><td class="text-center">0.99 ms</td></tr>
+        <tr><td class="py-1.5">CBAM (Channel + Spatial)</td><td class="text-center">2.619M</td><td class="text-center">96.81%</td><td class="text-center">95.51%</td><td class="text-center">0.5931</td><td class="text-center">0.8153</td><td class="text-center">56.34%</td><td class="text-center text-amber-700">92.68%</td><td class="text-center">2.79 MB</td><td class="text-center font-bold">0.97 ms</td></tr>
+        <tr><td class="py-1.5">SimAM (0-Param Attention)</td><td class="text-center">2.503M</td><td class="text-center">98.10%</td><td class="text-center">96.88%</td><td class="text-center">0.5344</td><td class="text-center">0.8098</td><td class="text-center">59.23%</td><td class="text-center">97.55%</td><td class="text-center">2.67 MB</td><td class="text-center">1.01 ms</td></tr>
+        <tr class="bg-emerald-50/70"><td class="py-1.5 font-bold text-emerald-950">CoordAtt (ReLU6)</td><td class="text-center">2.592M</td><td class="text-center font-bold text-emerald-700">98.48%</td><td class="text-center font-bold text-emerald-700">97.41%</td><td class="text-center">0.6006</td><td class="text-center">0.7226</td><td class="text-center">56.32%</td><td class="text-center font-bold text-emerald-700">98.29%</td><td class="text-center">2.79 MB</td><td class="text-center">0.99 ms</td></tr>
+        <tr><td class="py-1.5">MultiStage CoordAtt (14&times;14+7&times;7)</td><td class="text-center">2.594M</td><td class="text-center">98.00%</td><td class="text-center">96.92%</td><td class="text-center">0.5293</td><td class="text-center">0.8080</td><td class="text-center">58.44%</td><td class="text-center text-red-600 font-bold">70.10%</td><td class="text-center">2.81 MB</td><td class="text-center">1.06 ms</td></tr>
+        <tr class="bg-blue-50/60"><td class="py-1.5 font-bold text-blue-950">Compact GeM (384ch + SimAM)</td><td class="text-center font-bold text-blue-700">1.637M</td><td class="text-center">97.87%</td><td class="text-center">96.47%</td><td class="text-center">0.4916</td><td class="text-center">0.8076</td><td class="text-center font-bold text-blue-700">65.01%</td><td class="text-center">96.58%</td><td class="text-center font-bold text-blue-700">1.83 MB</td><td class="text-center">1.13 ms</td></tr>
+        <tr class="bg-violet-50/60"><td class="py-1.5 font-bold text-violet-950">Compact CoordAtt (ReLU6) + GeM</td><td class="text-center font-bold text-violet-700">1.725M</td><td class="text-center">97.61%</td><td class="text-center">96.40%</td><td class="text-center font-bold text-violet-700">0.4527</td><td class="text-center font-bold text-violet-700">0.8338</td><td class="text-center font-bold">60.94%</td><td class="text-center">96.48%</td><td class="text-center font-bold text-violet-700">1.95 MB</td><td class="text-center">1.12 ms</td></tr>
+      </tbody>
+    </table>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4 text-[11px] text-zinc-700 leading-relaxed">
+      <div class="p-3 rounded bg-emerald-50/70 border border-emerald-200">
+        <strong class="text-emerald-900">1. Akurasi &amp; INT8 Terbaik:</strong> Mengganti <code>Hardswish</code> ke <code>ReLU6</code> pada <code>CoordAtt</code> menaikkan akurasi FP32 ke <strong>98.48%</strong> dan memangkas drop Static INT8 menjadi hanya <strong>-0.19%</strong> (<strong>98.29%</strong>, Agree <strong>99.32%</strong>).
+      </div>
+      <div class="p-3 rounded bg-blue-50/60 border border-blue-200">
+        <strong class="text-blue-900">2. Paling Ringan &amp; Fokus Biji:</strong> Memangkas <code>conv_head</code> (960&rarr;384) + <code>GeM Pooling</code> + <code>SimAM</code> menekan bobot <strong>36.8%</strong> (<strong>1.637M</strong> param, <strong>1.83 MB</strong> INT8) dengan Inside-Kernel tertinggi (<strong>65.01%</strong>).
+      </div>
+      <div class="p-3 rounded bg-violet-50/60 border border-violet-200">
+        <strong class="text-violet-900">3. Kombo Faithfulness Terbaik:</strong> <code>Compact CoordAtt (ReLU6) + GeM</code> (<strong>1.725M</strong> param, <strong>1.95 MB</strong> INT8) mencatat <strong>Del-AUC 0.4527</strong> dan <strong>Ins-AUC 0.8338</strong> terbaik keseluruhan.
+      </div>
+    </div>
+  </section>
 </body>
 </html>
