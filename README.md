@@ -14,6 +14,7 @@
   - Visualisasi Grad-CAM: https://skripsi.wedjaw.my.id/gradcam
   - MLflow Live Tracking: https://ml.wedjaw.my.id
 - **Tracker Progres & Rencana Kerja (untuk Agent/Developer):** [PROGRESS_AND_PLAN.md](./PROGRESS_AND_PLAN.md)
+- **Aturan Proyek & Standar Kerja:** [RULES.md](./RULES.md)
 
 ---
 
