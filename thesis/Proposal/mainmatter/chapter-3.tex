@@ -1,31 +1,66 @@
-\chapter{RESEARCH METHODOLOGY}
-	\section{Type and Approach of Research}
-	\setlength{\leftskip}{0.7cm}
-	\lipsum[3]		
-	\section{Object of Research}
-	The recent advent and rapid proliferation of Large Language Models (LLMs) mark a pivotal moment in the history of artificial intelligence. These sophisticated neural networks,\footcite{alip2022} predominantly built upon the transformer architecture, are trained on vast corpora of text and code, enabling them to generate human-like text, translate languages, and answer questions with remarkable fluency. This capability signifies a paradigm shift from traditional,\footcite{azizah2024} rule-based AI to more intuitive and generative systems, fundamentally altering the landscape of human-computer interaction. Models such as OpenAI's GPT series and Google's Gemini have demonstrated that by scaling up data and computational power, machines can acquire a nuanced understanding of language and context that was previously thought to be uniquely human.
-	
-	The impact of LLMs is profoundly dualistic, presenting both unprecedented opportunities and significant challenges. In fields ranging from software development to biomedical research\footcite{alnajjar2007}, these models are accelerating innovation by automating code generation, assisting in drug discovery, and offering powerful tools for data analysis. However, their deployment is not without peril. Critical issues such as inherent biases learned from training data, the potential for mass dissemination of misinformation,\footcite{alip2022} and the substantial environmental footprint of training these models demand urgent attention. Furthermore, the "black box" nature of many LLMs—where even their creators cannot fully explain the reasoning behind a specific output—poses a significant hurdle for transparency and accountability in critical applications.
-	
-	Looking ahead, the trajectory of LLM development points toward greater integration and capability, moving closer to what some envision as Artificial General Intelligence (AGI). Future iterations are expected to feature enhanced multimodality,\footcite{akbar2024} allowing them to seamlessly process and generate information across text, images, and audio. Concurrently, research is focused on improving their reasoning abilities, reducing computational costs, and increasing their factual accuracy through novel training techniques.\footcite{alhusain2016} The ultimate goal remains the responsible stewardship of this technology. Achieving a future where LLMs augment human potential safely and equitably will require a concerted effort from researchers, policymakers, and society at large to establish robust ethical frameworks and governance.
-	\section{Sources of Data}
-	\lipsum[3]
-	\section{Methods of Data Collection}
-	\lipsum[3]
-	\section{Data Analysis Method}	
-	\lipsum[3]
-	or if summarized as in table~\ref{tab:contoh-t} below.
-	
+\chapter{METODOLOGI PENELITIAN}
+
+	\section{Jenis dan Pendekatan Penelitian}
+	Penelitian ini merupakan penelitian eksperimental kuantitatif yang dipadukan dengan pengembangan rekayasa perangkat lunak berbasis \textit{Edge AI}. Pendekatan eksperimental digunakan untuk mengevaluasi kinerja klasifikasi, kesetiaan penjelasan visual (\textit{explainability}), kalibrasi probabilitas, serta efisiensi komputasi dari berbagai arsitektur \textit{deep learning} dan teknik kompresi model pada perangkat tepi. Selanjutnya, model terbaik diintegrasikan ke dalam prototipe aplikasi Android luring (\textit{offline}) untuk menguji kelayakan teknis di luar kondisi pemindai laboratorium.
+
+	\section{Sumber dan Pembagian Data}
+	Data utama penelitian ini menggunakan subset \textit{Rice} dari dataset publik GrainSet \cite{fan2023grainset} yang terdiri atas 31.000 citra bulir padi tunggal beresolusi seragam dengan delapan kelas mutu: \textit{Normal} (\texttt{0\_NOR}), \textit{Fusarium \& Shriveled} (\texttt{1\_F\&S}), \textit{Sprouted} (\texttt{2\_SD}), \textit{Moldy} (\texttt{3\_MY}), \textit{Attacked by Pests} (\texttt{4\_AP}), \textit{Broken} (\texttt{5\_BN}), \textit{Unripe} (\texttt{6\_UN}), dan \textit{Impurities} (\texttt{7\_IM}). Pembagian data mengikuti pemisahan resmi GrainSet agar perbandingan terhadap model acuan bersifat objektif:
+	\begin{secenumerate}
+		\item \textbf{Data Latih (\textit{Train})}: 24.767 citra untuk pembaruan bobot model dan perhitungan bobot kelas.
+		\item \textbf{Data Validasi (\textit{Val})}: 3.095 citra untuk pemilihan \textit{checkpoint} terbaik berdasarkan \textit{Val Macro F1} dan \textit{early stopping}.
+		\item \textbf{Data Uji (\textit{Test})}: 3.100 citra untuk evaluasi akhir klasifikasi, kalibrasi, XAI kuantitatif, serta audit kuantisasi INT8.
+		\item \textbf{Data Uji Lapangan (Kamera Ponsel)}: 20--50 foto bulir beras yang diambil langsung menggunakan kamera ponsel dengan latar dan pencahayaan alami untuk menguji ketahanan terhadap pergeseran domain (\textit{domain shift}).
+	\end{secenumerate}
+
+	\section{Tahapan Penelitian}
+	Pelaksanaan penelitian disusun dalam lima tahapan berurutan sebagai berikut:
+
+	\subsection{Tahap 1: Evaluasi \textit{Baseline} dan XAI Kuantitatif}
+	Model acuan berat (\texttt{SE-ResNet50} dan \texttt{Swin-Tiny}) dibandingkan dengan arsitektur ringan (\texttt{MobileNetV4-Small}, \texttt{EfficientNet-B0}, dan \texttt{MobileNetV3-Large}) pada seluruh 3.100 citra uji. Selain metrik klasifikasi, dilakukan audit XAI kuantitatif pada 400 sampel terstratifikasi (50 citra per kelas) menggunakan \textit{Grad-CAM} \cite{selvaraju2017gradcam}.
+
+	\subsection{Tahap 2: \textit{Domain-Safe Augmentation} dan Penanganan Ketidakseimbangan Kelas}
+	Karena sekitar dua pertiga dataset merupakan kelas \textit{Normal}, pelatihan \texttt{MobileNetV4-Small} ditingkatkan menggunakan fungsi rugi \textit{Cross-Entropy} berbobot \textit{Sqrt-Inverse Class Weights} dan \textit{label smoothing} ($0{,}05$). Augmentasi dirancang aman terhadap ciri warna beras (\textit{domain-safe}): transformasi geometrik penuh (\texttt{RandomRotate90}, \texttt{HorizontalFlip}, \texttt{VerticalFlip}, \texttt{ShiftScaleRotate} $\pm 30^\circ$), variasi pencahayaan ringan (\texttt{RandomBrightnessContrast} $\pm 12\%$), serta \texttt{CoarseDropout} (maksimal 4 lubang $16\times16$) tanpa distorsi warna ekstrem (\texttt{RGBShift}) yang dapat merusak fitur kelas \textit{Unripe} dan \textit{Moldy}.
+
+	\subsection{Tahap 3: Ablasi Modifikasi Arsitektur \texttt{MobileNetV4-Small} dan \textit{Knowledge Distillation}}
+	Untuk memperoleh keseimbangan optimal antara akurasi, \textit{Macro F1}, fokus \textit{Grad-CAM}, dan ukuran model, dilakukan studi ablasi pada \texttt{MobileNetV4-Small} dengan tujuh konfigurasi (Tabel~\ref{tab:ablation-plan}):
+	\begin{secenumerate}
+		\item \textbf{Variasi Mekanisme Atensi}: membandingkan \texttt{CoordAtt} (\textit{Hardswish}), \texttt{CBAM}, dan \texttt{SimAM} (atensi 3D tanpa parameter tambahan) pada peta fitur akhir $960\times7\times7$.
+		\item \textbf{Variasi Posisi dan Aktivasi Atensi}: menguji penyisipan \texttt{CoordAtt} pada multi-tahap ($14\times14$ dan $7\times7$) serta penggantian aktivasi \texttt{Hardswish} menjadi \texttt{ReLU6} untuk stabilitas kuantisasi INT8.
+		\item \textbf{Kompresi \textit{Head} dan \textit{GeM Pooling}}: memangkas dimensi \textit{conv\_head} dari $960\rightarrow 1280$ menjadi $384$ saluran dengan \textit{Generalized Mean (GeM) Pooling} untuk menekan jumlah parameter sekaligus menjaga kepekaan terhadap cacat lokal berukuran kecil.
+		\item \textbf{\textit{Knowledge Distillation} (KD)}: mentransfer distribusi pengetahuan (\textit{soft logits}) dari model guru \texttt{Swin-Tiny} ke \texttt{MobileNetV4-Small + CoordAtt} untuk memperbaiki kalibrasi probabilitas (\textit{ECE}).
+	\end{secenumerate}
+
 	\begin{table}[h!]
 		\centering
-		\caption{contoh tabel.}
-		\label{tab:contoh-t}
+		\caption{Matriks konfigurasi ablasi modifikasi arsitektur \texttt{MobileNetV4-Small}.}
+		\label{tab:ablation-plan}
+		\footnotesize
 		\begin{tabular}{llcc}
 			\toprule
-			\textbf{Framework} & \textbf{Bahasa} & \textbf{Pola Arsitektur} & \textbf{Tahun Rilis} \\
+			\textbf{Varian} & \textbf{Modifikasi Utama} & \textbf{Aktivasi} & \textbf{Param. (Juta)} \\
 			\midrule
-			Laravel & PHP & MVC & 2011 \\
-			Django & Python & MVT (Mirip MVC) & 2005 \\
+			\texttt{Baseline+DomainAug} & Augmentasi aman-domain + \textit{Sqrt Weights} & -- & 2,503 \\
+			\texttt{CoordAtt (Ref)} & \textit{CoordAtt} di $960\times7\times7$ & \textit{Hardswish} & 2,592 \\
+			\texttt{CBAM} & \textit{Channel + Spatial Attention} ($7\times7$) & \textit{ReLU} & 2,619 \\
+			\texttt{SimAM} & Atensi 3D bebas-parameter & \textit{Sigmoid} & 2,503 \\
+			\texttt{CoordAtt (ReLU6)} & \textit{CoordAtt} ramah kuantisasi & \textit{ReLU6} & 2,592 \\
+			\texttt{MultiStage CoordAtt} & \textit{CoordAtt} di $14\times14$ dan $7\times7$ & \textit{Hardswish} & 2,594 \\
+			\texttt{Compact GeM} & \textit{SimAM} + \textit{GeM} + \textit{Head} $384$ch & \textit{ReLU6} & 1,637 \\
+			\texttt{Compact CoordAtt} & \textit{CoordAtt (ReLU6)} + \textit{GeM} + \textit{Head} $384$ch & \textit{ReLU6} & 1,725 \\
 			\bottomrule
 		\end{tabular}
 	\end{table}
+
+	\subsection{Tahap 4: Kompresi ONNX dan Audit Kuantisasi INT8}
+	Seluruh model terbaik diekspor ke format ONNX (\textit{opset} 14) dalam presisi \texttt{FP32}, kemudian diaudit terhadap dua skema \textit{Post-Training Quantization} (PTQ) \cite{jacob2018quantization} pada CPU 4-\textit{thread}: (1) \textit{Dynamic INT8} dan (2) \textit{Calibrated Static INT8 (QDQ)} menggunakan 200 citra kalibrasi terstratifikasi (25 citra per kelas dari data latih).
+
+	\subsection{Tahap 5: Integrasi Aplikasi Android Luring dan Uji Kamera Ponsel}
+	Model \texttt{Static INT8} terpilih diintegrasikan ke aplikasi Android berbasis Flutter menggunakan \textit{ONNX Runtime Mobile} agar dapat berjalan tanpa koneksi internet. Aplikasi dilengkapi pemetaan indikatif dari distribusi delapan kelas GrainSet terhadap parameter mutu SNI 6128:2020 \cite{bsn2020sni}, lalu diuji pada citra kamera ponsel untuk mengukur latensi nyata dan ketahanan visual \textit{Grad-CAM}.
+
+	\section{Metrik Evaluasi}
+	Evaluasi menyeluruh mencakup empat dimensi utama:
+	\begin{secenumerate}
+		\item \textbf{Kinerja Klasifikasi dan Kalibrasi}: \textit{Accuracy}, \textit{Macro F1-Score} (metrik utama data tidak seimbang), \textit{Macro PR-AUC}, serta \textit{Expected Calibration Error} (ECE, 15 \textit{bin}).
+		\item \textbf{Kesetiaan XAI Kuantitatif}: \textit{Deletion AUC} (semakin rendah semakin tajam penurunan keyakinan saat piksel terpenting dihapus), \textit{Insertion AUC} (semakin tinggi semakin baik), dan \textit{Inside-Kernel Energy Ratio} (proporsi energi \textit{Grad-CAM} yang jatuh tepat di dalam masker segmentasi bulir Otsu).
+		\item \textbf{Efisiensi dan Konsistensi Kuantisasi}: jumlah parameter (juta), ukuran berkas ONNX (MB), latensi inferensi per citra (ms), serta \textit{FP32 Agreement} (\% kesesuaian prediksi INT8 terhadap FP32).
+	\end{secenumerate}
