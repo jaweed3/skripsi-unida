@@ -4,10 +4,16 @@
 
 - **Mahasiswa:** Fatih Jawwad Al Mumtaz (NIM `432022611076`)
 - **Pembimbing:** Ustadz Oddy Virgantara Putra, M.T.
-- **Presentasi & Laporan Publik (Cloudflare Pages):**
-  - Slides: https://skripsi.wedjaw.my.id
+- **Presentasi & Laporan Publik (Cloudflare):**
+  - Home & Navigasi: https://skripsi.wedjaw.my.id
+  - Slides Presentasi: https://skripsi.wedjaw.my.id/slides
+  - Arsitektur Model: https://skripsi.wedjaw.my.id/models
   - Benchmark & Kurva Training: https://skripsi.wedjaw.my.id/experiments
+  - Laporan AUC & XAI: https://skripsi.wedjaw.my.id/auc-report
+  - DomainAug, CoordAtt, INT8 & KD: https://skripsi.wedjaw.my.id/augmented
   - Visualisasi Grad-CAM: https://skripsi.wedjaw.my.id/gradcam
+  - MLflow Live Tracking: https://ml.wedjaw.my.id
+- **Tracker Progres & Rencana Kerja (untuk Agent/Developer):** [PROGRESS_AND_PLAN.md](./PROGRESS_AND_PLAN.md)
 
 ---
 
