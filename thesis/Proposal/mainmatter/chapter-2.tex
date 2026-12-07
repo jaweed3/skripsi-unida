@@ -7,18 +7,19 @@
 		\centering
 		\caption{Ringkasan penelitian terdahulu yang relevan}
 		\label{tab:terdahulu}
-		\small
-		\begin{tabular}{p{2.5cm}p{4.6cm}p{3.6cm}p{3.6cm}}
+		\scriptsize
+		\setlength{\tabcolsep}{3.5pt}
+		\begin{tabular}{p{2.2cm}p{4.0cm}p{3.2cm}p{3.2cm}}
 			\toprule
-			\textbf{Peneliti (tahun)} & \textbf{Fokus dan metode} & \textbf{Hasil utama} & \textbf{Celah} \\
+			\textbf{Peneliti} & \textbf{Fokus dan Metode} & \textbf{Hasil Utama} & \textbf{Celah Penelitian} \\
 			\midrule
-			Fan dkk. (2023) \cite{fan2023grainset} & Basis data GrainSet: lebih dari 350 ribu citra bulir tunggal (gandum, jagung, sorgum, beras) dengan anotasi inspektur; model acuan ResNet-50 dengan modul SE & Subset beras 31.000 citra, 8 kelas; akurasi sekitar 95,7\% dan F1 sekitar 91,9\% & Membandingkan beberapa arsitektur berukuran besar (VGG19, Inception-v3, ResNet, ViT); tidak berfokus pada penerapan di perangkat terbatas maupun penjelasan perilaku model \\
-			Moses dkk. (2022) \cite{moses2022damage} & Klasifikasi kerusakan beras giling pada citra beresolusi tinggi dengan \textit{deep CNN} & EfficientNet-B0 mencapai akurasi keseluruhan 98,37\% (sebagaimana dirujuk Xia dkk.) & Data bukan GrainSet; tanpa uji pada ponsel \\
-			Din dkk. (2024) \cite{din2024ricenet} & RiceNet: CNN untuk klasifikasi varietas beras & Lima varietas, sekitar 4.700 citra, akurasi 94\% (sebagaimana dirujuk Xia dkk.) & Klasifikasi varietas, bukan mutu bulir \\
-			Saeedi Kelishami dkk. (2024) \cite{saeedi2024cellphone} & Deteksi dan klasifikasi beras Persia dari foto ponsel dengan ResNet dan U-Net & Menunjukkan kelayakan citra non-profesional untuk klasifikasi bulir tunggal dan sampel curah & Varietas, bukan kelas cacat mutu; tidak membandingkan model ringan dan kuantisasi \\
-			Xia dkk. (2025) \cite{xia2025overall} & Mekanisme \textit{real-time}: YOLOv5 dengan SimAM untuk deteksi, ConvNeXt-Tiny dengan ECA untuk kelengkapan bulir, K-means untuk kapur & mAP 99,14\% dan akurasi 97,89\% (deteksi), rata-rata 97,61\% (kelengkapan) pada enam varietas Tiongkok & Citra industri dengan latar polos; penulis menyatakan evaluasi desain ringan pada perangkat nyata masih perlu dilakukan \\
-			Chen dkk. (2026) \cite{chen2026swin} & \textit{Swin Transformer} untuk penghitungan biji-bijian, dengan \textit{Grad-CAM} dan LIME & Akurasi tertinggi 98\%, melampaui ResNet-50 dan DINO & Tugas penghitungan, bukan klasifikasi mutu; tanpa analisis efisiensi di ponsel \\
-			Saddami dkk. (2024) \cite{saddami2024green} & Membandingkan CNN \textit{mobile} (ShuffleNet, MobileNetV2, EfficientNet-B0) untuk penyakit daun padi dengan perspektif efisiensi & Menegaskan model ringan sebagai pilihan hemat komputasi & Objek daun padi, bukan bulir; bukan GrainSet \\
+			\cite{fan2023grainset} & Dataset GrainSet (>350 ribu citra 4 serealia); baseline SE-ResNet50 & Beras 31.000 citra (8 kelas); Akurasi 95,7\%, F1 91,9\% & Fokus model besar; tanpa optimasi perangkat tepi maupun XAI \\
+			\cite{moses2022damage} & Klasifikasi kerusakan beras giling citra resolusi tinggi dengan \textit{CNN} & EfficientNet-B0 akurasi 98,37\% (dirujuk Xia dkk.) & Bukan GrainSet; belum diuji pada kamera ponsel \\
+			\cite{din2024ricenet} & RiceNet: arsitektur CNN untuk klasifikasi varietas beras & 5 varietas (~4.700 citra), akurasi 94\% & Klasifikasi varietas, bukan kelas cacat mutu \\
+			\cite{saeedi2024cellphone} & Deteksi \& klasifikasi beras Persia dari foto ponsel (ResNet, U-Net) & Citra non-profesional layak untuk bulir tunggal & Tidak menyasar cacat mutu, model ringan, dan kuantisasi \\
+			\cite{xia2025overall} & YOLOv5+SimAM, ConvNeXt-Tiny+ECA, K-means kapur & mAP 99,14\%, akurasi kelengkapan 97,61\% & Citra latar polos industri; belum uji perangkat nyata \\
+			\cite{chen2026swin} & \textit{Swin Transformer} untuk hitung biji dengan \textit{Grad-CAM} & Akurasi 98\%, melampaui ResNet-50 dan DINO & Tugas penghitungan, tanpa analisis efisiensi ponsel \\
+			\cite{saddami2024green} & Uji CNN \textit{mobile} (ShuffleNet, MobileNetV2, EfficientNet-B0) & Menegaskan efisiensi komputasi model ringan & Objek daun padi, bukan bulir beras GrainSet \\
 			\bottomrule
 		\end{tabular}
 	\end{table}
@@ -38,7 +39,7 @@
 	Karena \textit{Macro F1} merata-ratakan semua kelas dengan bobot sama, metrik ini peka terhadap kinerja pada kelas minoritas, berbeda dengan akurasi yang didominasi kelas mayoritas.
 
 	\subsection{Arsitektur yang Dibandingkan}
-	\textbf{SE-ResNet50} adalah ResNet-50 yang ditambah blok \textit{Squeeze-and-Excitation}, yaitu penimbang ulang kanal fitur berdasarkan informasi global \cite{hu2018senet}; arsitektur ini dipakai sebagai model acuan GrainSet \cite{fan2023grainset}. \textbf{EfficientNet-B0} memakai \textit{compound scaling}, yaitu penskalaan seragam kedalaman, lebar, dan resolusi \cite{tan2019efficientnet}. \textbf{MobileNetV3} menggabungkan pencarian arsitektur sadar perangkat keras dengan aktivasi \textit{hard-swish} \cite{howard2019mobilenetv3}. \textbf{MobileNetV4} memperkenalkan blok \textit{Universal Inverted Bottleneck} (UIB) yang dirancang efisien lintas jenis prosesor \textit{mobile} \cite{qin2024mobilenetv4}; varian \textit{Conv-Small} yang digunakan hanya memakai blok konvolusi. \textbf{Swin Transformer} menghitung perhatian di dalam jendela lokal yang bergeser sehingga kompleksitasnya linear terhadap ukuran citra, berbeda dengan perhatian global yang kuadratik terhadap jumlah token \cite{liu2021swin}.
+	\textit{SE-ResNet50} adalah ResNet-50 yang ditambah blok \textit{Squeeze-and-Excitation}, yaitu penimbang ulang kanal fitur berdasarkan informasi global (\cite{hu2018senet}); arsitektur ini dipakai sebagai model acuan GrainSet (\cite{fan2023grainset}). \textit{EfficientNet-B0} memakai \textit{compound scaling}, yaitu penskalaan seragam kedalaman, lebar, dan resolusi (\cite{tan2019efficientnet}). \textit{MobileNetV3} menggabungkan pencarian arsitektur sadar perangkat keras dengan aktivasi \textit{hard-swish} (\cite{howard2019mobilenetv3}). \textit{MobileNetV4} memperkenalkan blok \textit{Universal Inverted Bottleneck} (UIB) yang dirancang efisien lintas jenis prosesor \textit{mobile} (\cite{qin2024mobilenetv4}); varian \textit{Conv-Small} yang digunakan hanya memakai blok konvolusi, dan pada penelitian ini dimodifikasi dengan modul atensi ringan (\textit{CoordAtt}, \textit{CBAM}, \textit{SimAM}) serta \textit{GeM Pooling}. \textit{Swin Transformer} menghitung perhatian di dalam jendela lokal yang bergeser sehingga kompleksitasnya linear terhadap ukuran citra, berbeda dengan perhatian global yang kuadratik terhadap jumlah token (\cite{liu2021swin}).
 
 	\subsection{Kuantisasi Model}
 	Kuantisasi memetakan nilai riil $r$ (FP32) ke bilangan bulat $q$ (misalnya INT8) dengan faktor skala $S$ dan titik nol $Z$ \cite{jacob2018quantization}:

@@ -36,14 +36,14 @@
     {\thesection}
     {0.5em}
     {}
-    \titlespacing{\section}{0.7cm}{10pt}{7pt}
+    \titlespacing{\section}{0pt}{10pt}{6pt}
     
     \titleformat{\subsection}[hang]
     {\normalfont\bfseries}
     {\thesubsection}
     {0.5em}
     {}
-    \titlespacing{\subsection}{1.4cm}{10pt}{7pt}
+    \titlespacing{\subsection}{0.4cm}{8pt}{5pt}
     
     % =================== TOC CONFIGURATION ===================
     \contentsmargin{2.5em}
@@ -76,15 +76,15 @@
 \usepackage{enumitem}
 
 \newlist{secenumerate}{enumerate}{3}
-\setlist[secenumerate,1]{label=\arabic*.,leftmargin=3em}
+\setlist[secenumerate,1]{label=\arabic*.,leftmargin=1.6em}
 \setlist[secenumerate,2]{label=(\alph*),leftmargin=*}
 
 \newlist{subsecenumerate}{enumerate}{3}
-\setlist[subsecenumerate,1]{label=\Alph*.,leftmargin=5em}
+\setlist[subsecenumerate,1]{label=\Alph*.,leftmargin=2em}
 \setlist[subsecenumerate,2]{label=(\roman*),leftmargin=*}
 
 \newlist{sysenumerate}{enumerate}{3}
-\setlist[sysenumerate,1]{label=\arabic*.,leftmargin=3em}
+\setlist[sysenumerate,1]{label=\arabic*.,leftmargin=1.6em}
 \setlist[sysenumerate,2]{label=\thesysenumeratei\arabic*,leftmargin=*}
 \setlist[sysenumerate,3]{label=\thesysenumerateii.\arabic*,leftmargin=*}
 
@@ -98,7 +98,7 @@
 
 % =================== PREFERENCES ===================
 \usepackage{csquotes}
-\usepackage[style=chicago-notes, backend=bibtex]{biblatex}
+\usepackage[style=authoryear, maxcitenames=2, backend=bibtex]{biblatex}
 
 %=================== COSTUMIZATION ==========================
 \addto\captionsenglish{

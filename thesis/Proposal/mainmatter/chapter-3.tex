@@ -6,10 +6,10 @@
 	\section{Sumber dan Pembagian Data}
 	Data utama penelitian ini menggunakan subset \textit{Rice} dari dataset publik GrainSet \cite{fan2023grainset} yang terdiri atas 31.000 citra bulir padi tunggal beresolusi seragam dengan delapan kelas mutu: \textit{Normal} (\texttt{0\_NOR}), \textit{Fusarium \& Shriveled} (\texttt{1\_F\&S}), \textit{Sprouted} (\texttt{2\_SD}), \textit{Moldy} (\texttt{3\_MY}), \textit{Attacked by Pests} (\texttt{4\_AP}), \textit{Broken} (\texttt{5\_BN}), \textit{Unripe} (\texttt{6\_UN}), dan \textit{Impurities} (\texttt{7\_IM}). Pembagian data mengikuti pemisahan resmi GrainSet agar perbandingan terhadap model acuan bersifat objektif:
 	\begin{secenumerate}
-		\item \textbf{Data Latih (\textit{Train})}: 24.767 citra untuk pembaruan bobot model dan perhitungan bobot kelas.
-		\item \textbf{Data Validasi (\textit{Val})}: 3.095 citra untuk pemilihan \textit{checkpoint} terbaik berdasarkan \textit{Val Macro F1} dan \textit{early stopping}.
-		\item \textbf{Data Uji (\textit{Test})}: 3.100 citra untuk evaluasi akhir klasifikasi, kalibrasi, XAI kuantitatif, serta audit kuantisasi INT8.
-		\item \textbf{Data Uji Lapangan (Kamera Ponsel)}: 20--50 foto bulir beras yang diambil langsung menggunakan kamera ponsel dengan latar dan pencahayaan alami untuk menguji ketahanan terhadap pergeseran domain (\textit{domain shift}).
+		\item Data Latih (\textit{Train}): 24.767 citra untuk pembaruan bobot model dan perhitungan bobot kelas.
+		\item Data Validasi (\textit{Val}): 3.095 citra untuk pemilihan \textit{checkpoint} terbaik berdasarkan \textit{Val Macro F1} dan \textit{early stopping}.
+		\item Data Uji (\textit{Test}): 3.100 citra untuk evaluasi akhir klasifikasi, kalibrasi, XAI kuantitatif, serta audit kuantisasi INT8.
+		\item Data Uji Lapangan (Kamera Ponsel): 20--50 foto bulir beras yang diambil langsung menggunakan kamera ponsel dengan latar dan pencahayaan alami untuk menguji ketahanan terhadap pergeseran domain (\textit{domain shift}).
 	\end{secenumerate}
 
 	\section{Tahapan Penelitian}
@@ -24,10 +24,10 @@
 	\subsection{Tahap 3: Ablasi Modifikasi Arsitektur \texttt{MobileNetV4-Small} dan \textit{Knowledge Distillation}}
 	Untuk memperoleh keseimbangan optimal antara akurasi, \textit{Macro F1}, fokus \textit{Grad-CAM}, dan ukuran model, dilakukan studi ablasi pada \texttt{MobileNetV4-Small} dengan tujuh konfigurasi (Tabel~\ref{tab:ablation-plan}):
 	\begin{secenumerate}
-		\item \textbf{Variasi Mekanisme Atensi}: membandingkan \texttt{CoordAtt} (\textit{Hardswish}), \texttt{CBAM}, dan \texttt{SimAM} (atensi 3D tanpa parameter tambahan) pada peta fitur akhir $960\times7\times7$.
-		\item \textbf{Variasi Posisi dan Aktivasi Atensi}: menguji penyisipan \texttt{CoordAtt} pada multi-tahap ($14\times14$ dan $7\times7$) serta penggantian aktivasi \texttt{Hardswish} menjadi \texttt{ReLU6} untuk stabilitas kuantisasi INT8.
-		\item \textbf{Kompresi \textit{Head} dan \textit{GeM Pooling}}: memangkas dimensi \textit{conv\_head} dari $960\rightarrow 1280$ menjadi $384$ saluran dengan \textit{Generalized Mean (GeM) Pooling} untuk menekan jumlah parameter sekaligus menjaga kepekaan terhadap cacat lokal berukuran kecil.
-		\item \textbf{\textit{Knowledge Distillation} (KD)}: mentransfer distribusi pengetahuan (\textit{soft logits}) dari model guru \texttt{Swin-Tiny} ke \texttt{MobileNetV4-Small + CoordAtt} untuk memperbaiki kalibrasi probabilitas (\textit{ECE}).
+		\item Variasi Mekanisme Atensi: membandingkan \texttt{CoordAtt} (\textit{Hardswish}), \texttt{CBAM}, dan \texttt{SimAM} (atensi 3D tanpa parameter tambahan) pada peta fitur akhir $960\times7\times7$.
+		\item Variasi Posisi dan Aktivasi Atensi: menguji penyisipan \texttt{CoordAtt} pada multi-tahap ($14\times14$ dan $7\times7$) serta penggantian aktivasi \texttt{Hardswish} menjadi \texttt{ReLU6} untuk stabilitas kuantisasi INT8.
+		\item Kompresi \textit{Head} dan \textit{GeM Pooling}: memangkas dimensi \textit{conv\_head} dari $960\rightarrow 1280$ menjadi $384$ saluran dengan \textit{Generalized Mean (GeM) Pooling} untuk menekan jumlah parameter sekaligus menjaga kepekaan terhadap cacat lokal berukuran kecil.
+		\item \textit{Knowledge Distillation} (KD): mentransfer distribusi pengetahuan (\textit{soft logits}) dari model guru \texttt{Swin-Tiny} ke \texttt{MobileNetV4-Small + CoordAtt} untuk memperbaiki kalibrasi probabilitas (\textit{ECE}).
 	\end{secenumerate}
 
 	\begin{table}[h!]
@@ -60,7 +60,7 @@
 	\section{Metrik Evaluasi}
 	Evaluasi menyeluruh mencakup empat dimensi utama:
 	\begin{secenumerate}
-		\item \textbf{Kinerja Klasifikasi dan Kalibrasi}: \textit{Accuracy}, \textit{Macro F1-Score} (metrik utama data tidak seimbang), \textit{Macro PR-AUC}, serta \textit{Expected Calibration Error} (ECE, 15 \textit{bin}).
-		\item \textbf{Kesetiaan XAI Kuantitatif}: \textit{Deletion AUC} (semakin rendah semakin tajam penurunan keyakinan saat piksel terpenting dihapus), \textit{Insertion AUC} (semakin tinggi semakin baik), dan \textit{Inside-Kernel Energy Ratio} (proporsi energi \textit{Grad-CAM} yang jatuh tepat di dalam masker segmentasi bulir Otsu).
-		\item \textbf{Efisiensi dan Konsistensi Kuantisasi}: jumlah parameter (juta), ukuran berkas ONNX (MB), latensi inferensi per citra (ms), serta \textit{FP32 Agreement} (\% kesesuaian prediksi INT8 terhadap FP32).
+		\item Kinerja Klasifikasi dan Kalibrasi: \textit{Accuracy}, \textit{Macro F1-Score} (metrik utama data tidak seimbang), \textit{Macro PR-AUC}, serta \textit{Expected Calibration Error} (ECE, 15 \textit{bin}).
+		\item Kesetiaan XAI Kuantitatif: \textit{Deletion AUC} (semakin rendah semakin tajam penurunan keyakinan saat piksel terpenting dihapus), \textit{Insertion AUC} (semakin tinggi semakin baik), dan \textit{Inside-Kernel Energy Ratio} (proporsi energi \textit{Grad-CAM} yang jatuh tepat di dalam masker segmentasi bulir Otsu).
+		\item Efisiensi dan Konsistensi Kuantisasi: jumlah parameter (juta), ukuran berkas ONNX (MB), latensi inferensi per citra (ms), serta \textit{FP32 Agreement} (\% kesesuaian prediksi INT8 terhadap FP32).
 	\end{secenumerate}
