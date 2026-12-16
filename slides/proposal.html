@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Sidang Proposal Skripsi — Edge AI Mutu Beras (FST UNIDA Gontor)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+      html, body { height: 100%; height: 100dvh; background: #fafafa; color: #09090b; overflow: hidden; touch-action: pan-y; }
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        padding: max(env(safe-area-inset-top), 0.5rem) max(env(safe-area-inset-right), 0.75rem) max(env(safe-area-inset-bottom), 0.5rem) max(env(safe-area-inset-left), 0.75rem);
+      }
+      .font-mono-code { font-family: "Geist Mono", monospace; }
+      .slide { display: none; opacity: 0; transform: translateY(6px); transition: opacity 0.2s ease, transform 0.2s ease; height: calc(100dvh - 122px); -webkit-overflow-scrolling: touch; }
+      .slide.active { display: flex; opacity: 1; transform: translateY(0); }
+      .mono-card { background: #fff; border: 1px solid #e4e4e7; border-radius: 10px; box-shadow: 0 1px 2px rgba(0,0,0,.03); }
+      .slide-scroll::-webkit-scrollbar { width: 4px; }
+      .slide-scroll::-webkit-scrollbar-thumb { background: #d4d4d8; border-radius: 10px; }
+      @media print {
+        body { overflow: visible !important; height: auto !important; background: #fff !important; }
+        .slide { display: flex !important; opacity: 1 !important; transform: none !important; page-break-after: always; height: auto !important; min-height: 92vh; }
+        .no-print { display: none !important; }
+      }
+    </style>
+  </head>
+  <body class="flex flex-col justify-between relative bg-[#fafafa] text-zinc-950">
+    <div class="fixed top-0 left-0 w-full h-1 bg-zinc-200 z-50 no-print">
+      <div id="progress-bar" class="h-full bg-emerald-600 transition-all duration-300 w-[9%]"></div>
+    </div>
+
+    <header class="flex items-center justify-between z-20 pb-2.5 border-b border-zinc-200 no-print">
+      <div class="flex items-center space-x-2.5 overflow-hidden">
+        <a href="./" class="w-7 h-7 sm:w-8 sm:h-8 rounded bg-zinc-950 text-white flex-shrink-0 flex items-center justify-center font-bold text-xs font-mono-code" title="Home">TI</a>
+        <div class="truncate">
+          <div class="text-xs font-bold tracking-tight uppercase text-zinc-950 font-mono-code truncate">
+            Seminar Proposal Skripsi &bull; FST UNIDA Gontor
+          </div>
+          <p class="text-[10px] sm:text-[11px] text-zinc-500 font-mono-code truncate">
+            Fatih Jawwad Al Mumtaz (432022611076) &bull; Pembimbing: Ustadz Oddy Virgantara Putra, M.T.
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center space-x-1.5 flex-shrink-0">
+        <span id="slide-indicator" class="text-[11px] font-semibold px-2 py-1 bg-white text-zinc-800 rounded border border-zinc-200 font-mono-code">01 / 11</span>
+        <button onclick="toggleNotes()" class="p-1.5 px-2.5 bg-white hover:bg-zinc-100 text-zinc-700 rounded border border-zinc-200 text-xs font-mono-code font-semibold" title="Catatan Pembicara (N)">
+          <i class="fa-regular fa-note-sticky mr-1"></i><span class="hidden sm:inline">Notes</span>
+        </button>
+        <button onclick="toggleFullScreen()" class="p-1.5 px-2 bg-white hover:bg-zinc-100 text-zinc-700 rounded border border-zinc-200 text-xs" title="Full Screen (F)">
+          <i class="fa-solid fa-expand"></i>
+        </button>
+        <button onclick="window.print()" class="hidden sm:inline-block p-1.5 px-2 bg-white hover:bg-zinc-100 text-zinc-700 rounded border border-zinc-200 text-xs" title="Save PDF (P)">
+          <i class="fa-solid fa-file-pdf"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col justify-center overflow-hidden py-1.5 relative">
+      <!-- SLIDE 01: JUDUL -->
+      <section class="slide active flex-col justify-center items-center text-center max-w-4xl w-full mx-auto overflow-y-auto slide-scroll px-2" data-note="Buka dengan salam, perkenalkan judul skripsi secara tenang, lalu sebutkan bahwa presentasi ini mengikuti sistematika Bab I sampai Bab III beserta studi pendahuluan.">
+        <span class="px-2.5 py-1 text-[11px] font-mono-code font-bold bg-emerald-700 text-white rounded mb-4">
+          SEMINAR PROPOSAL SKRIPSI &bull; TEKNIK INFORMATIKA
+        </span>
+        <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-zinc-950 tracking-tight leading-snug max-w-3xl mb-4">
+          Klasifikasi Mutu Bulir Padi Berbasis Edge AI Mobile dengan Audit Explainability Grad-CAM dan Kuantisasi INT8
+        </h1>
+        <p class="text-xs sm:text-sm text-zinc-600 max-w-2xl mb-6">
+          Implementasi pada Aplikasi Android Luring (*Offline*) untuk Mendukung Penilaian Mutu Beras Mengacu SNI 6128:2020
+        </p>
+        <div class="mono-card p-4 text-xs font-mono-code text-zinc-700 space-y-1 max-w-md w-full">
+          <div><strong>Penyusun:</strong> Fatih Jawwad Al Mumtaz (432022611076)</div>
+          <div><strong>Pembimbing:</strong> Ustadz Oddy Virgantara Putra, M.T.</div>
+          <div><strong>Program Studi:</strong> Teknik Informatika &bull; FST UNIDA Gontor 2026</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 02: BAB I - BUKTI MASALAH & SNI 6128:2020 -->
+      <section class="slide flex-col justify-center max-w-5xl w-full mx-auto overflow-y-auto slide-scroll px-2" data-note="Tekankan angka SNI 6128:2020 (0.01% benda asing dan 0.5% rusak/kuning). Mustahil mata manusia konsisten menaksir 0.5% secara manual, dan aturan warna RGB biasa gagal membedakan kapur Fusarium vs belum matang.">
+        <div class="mb-3">
+          <span class="text-[11px] font-mono-code font-bold text-emerald-700 uppercase">Bab I &bull; Latar Belakang (Fakta Lapangan vs Standar)</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-zinc-950 mt-0.5">Mengapa Inspeksi Manual Gagal Memenuhi SNI 6128:2020?</h2>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5">
+          <div class="lg:col-span-6 mono-card p-4">
+            <div class="text-xs font-mono-code font-bold text-zinc-500 mb-2">SYARAT MUTU SNI 6128:2020 (BSN, 2020)</div>
+            <table class="w-full text-left text-xs font-mono-code">
+              <thead>
+                <tr class="border-b border-zinc-200 text-zinc-500">
+                  <th class="py-1">Parameter Mutu</th>
+                  <th class="py-1 text-center">Premium</th>
+                  <th class="py-1 text-center">Medium I</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-zinc-100">
+                <tr><td class="py-1.5">Butir Kepala (Utuh)</td><td class="text-center font-bold">&ge; 95.0%</td><td class="text-center">&ge; 78.0%</td></tr>
+                <tr><td class="py-1.5">Butir Patah (Broken)</td><td class="text-center">&le; 15.0%</td><td class="text-center">&le; 25.0%</td></tr>
+                <tr><td class="py-1.5">Butir Kapur / Rusak</td><td class="text-center font-bold text-red-600">&le; 0.5%</td><td class="text-center">&le; 3.0%</td></tr>
+                <tr><td class="py-1.5">Butir Kuning / Jamur</td><td class="text-center font-bold text-red-600">&le; 0.5%</td><td class="text-center">&le; 3.0%</td></tr>
+                <tr><td class="py-1.5">Benda Asing (Kotoran)</td><td class="text-center font-bold text-red-600">&le; 0.01%</td><td class="text-center">&le; 0.05%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="lg:col-span-6 space-y-3">
+            <div class="mono-card p-4 border-l-4 border-l-red-500">
+              <div class="text-xs font-mono-code font-bold text-red-600 mb-1">FAKTA LAPANGAN (Zareiforoush 2016; Xia 2025)</div>
+              <p class="text-xs text-zinc-700 leading-relaxed">
+                Di penggilingan padi rakyat &amp; gudang lokal, pemeriksaan masih bertumpu pada <strong>pengamatan visual manusia</strong>—lambat, subjektif, bias kelelahan &amp; pencahayaan, sehingga memicu selisih harga bagi petani kecil.
+              </p>
+            </div>
+            <div class="mono-card p-4 border-l-4 border-l-emerald-600">
+              <div class="text-xs font-mono-code font-bold text-emerald-700 mb-1">MENGAPA HARUS DEEP LEARNING?</div>
+              <p class="text-xs text-zinc-700 leading-relaxed">
+                Cacat beras tumpang-tindih secara visual: kapur <em>Fusarium</em> vs belum matang, atau lubang hama vs patah mekanis menuntut fitur <strong>tekstur &amp; morfologi lokal</strong> yang tahan rotasi—aturan warna RGB/tepi klasik mudah gagal.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 03: JEMBATAN MASALAH KE EDGE AI & XAI -->
+      <section class="slide flex-col justify-center max-w-5xl w-full mx-auto overflow-y-auto slide-scroll px-2" data-note="Ini jembatan logika agar tidak terkesan tiba-tiba membahas model: Masalah lapangan -> harus offline di HP -> model SOTA terlalu berat -> model ringan punya masalah atensi & INT8 -> solusi kita.">
+        <div class="mb-4">
+          <span class="text-[11px] font-mono-code font-bold text-emerald-700 uppercase">Bab I &bull; Alur Penalaran Latar Belakang</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-zinc-950 mt-0.5">Dari Kebutuhan Lapangan Menuju Edge AI yang Terpercaya</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+          <div class="mono-card p-4">
+            <div class="text-[10px] font-mono-code font-bold text-zinc-400">LANGKAH 1 &bull; KENDALA</div>
+            <h3 class="text-sm font-bold mt-1 mb-1.5">Pedesaan Minim Internet</h3>
+            <p class="text-xs text-zinc-600 leading-relaxed">
+              Inferensi <em>cloud</em> tidak andal di penggilingan desa. Alat bantu harus berjalan <strong>luring (<em>offline</em>)</strong> langsung di HP Android kelas menengah.
+            </p>
+          </div>
+          <div class="mono-card p-4">
+            <div class="text-[10px] font-mono-code font-bold text-zinc-400">LANGKAH 2 &bull; GAP MODEL</div>
+            <h3 class="text-sm font-bold mt-1 mb-1.5">Model Acuan Terlalu Berat</h3>
+            <p class="text-xs text-zinc-600 leading-relaxed">
+              <code>SE-ResNet50</code> (97,67 MB; 404 ms CPU) dan <code>Swin-Tiny</code> (107,65 MB) terlalu lambat &amp; boros memori untuk memeriksa puluhan bulir di ponsel.
+            </p>
+          </div>
+          <div class="mono-card p-4 border-l-4 border-l-amber-500">
+            <div class="text-[10px] font-mono-code font-bold text-amber-700">LANGKAH 3 &bull; RISIKO</div>
+            <h3 class="text-sm font-bold mt-1 mb-1.5">Model Ringan Rentan Rapuh</h3>
+            <p class="text-xs text-zinc-600 leading-relaxed">
+              Pada uji awal, <code>MobileNetV4-S</code> cepat (1,7 ms), tetapi <strong>47% atensi Grad-CAM bocor ke latar</strong> dan akurasinya anjlok saat dikuantisasi dinamis.
+            </p>
+          </div>
+          <div class="mono-card p-4 border-l-4 border-l-emerald-600">
+            <div class="text-[10px] font-mono-code font-bold text-emerald-700">LANGKAH 4 &bull; SOLUSI</div>
+            <h3 class="text-sm font-bold mt-1 mb-1.5">Optimasi &amp; Audit Terpadu</h3>
+            <p class="text-xs text-zinc-600 leading-relaxed">
+              Diperlukan <strong>Domain-Safe Aug + CoordAtt</strong> agar fokus ke lesi, <strong>Static INT8</strong> agar stabil di 2,79 MB, dan audit kuantitatif <strong>Grad-CAM</strong>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 04: RUMUSAN MASALAH (1), TUJUAN, BATASAN & 3 MANFAAT -->
+      <section class="slide flex-col justify-center max-w-5xl w-full mx-auto overflow-y-auto slide-scroll px-2" data-note="Bacakan 1 Rumusan Masalah utama dengan tegas, lalu tunjukkan bagaimana Tujuan, Batasan, dan 3 komponen Manfaat (Peneliti, Masyarakat, Institusi) langsung menjawabnya.">
+        <div class="mb-3">
+          <span class="text-[11px] font-mono-code font-bold text-emerald-700 uppercase">Bab I &bull; Rumusan Masalah, Tujuan &amp; Manfaat</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-zinc-950 mt-0.5">Fokus Pertanyaan Riset &amp; Tiga Komponen Manfaat</h2>
+        </div>
+        <div class="mono-card p-4 border-l-4 border-l-zinc-950 mb-3.5">
+          <div class="text-[10px] font-mono-code font-bold text-zinc-500 uppercase mb-1">Rumusan Masalah Tunggal</div>
+          <p class="text-xs sm:text-sm font-semibold text-zinc-900 leading-relaxed">
+            &ldquo;Bagaimana merancang, mengevaluasi, dan mengompresi model klasifikasi mutu bulir padi berbasis arsitektur ringan (<code>MobileNetV4-Small</code>) agar mencapai akurasi dan kesetiaan penjelasan visual (<code>Grad-CAM</code>) yang setara atau melampaui model berat, serta tetap stabil setelah kuantisasi <code>Static INT8</code> untuk inferensi luring pada perangkat Android?&rdquo;
+          </p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div class="mono-card p-3.5">
+            <div class="text-xs font-mono-code font-bold text-emerald-700 mb-1.5">TUJUAN &amp; BATASAN</div>
+            <ul class="text-xs text-zinc-700 space-y-1.5 leading-relaxed">
+              <li>&bull; <strong>Tujuan:</strong> (1) Memodifikasi &amp; membandingkan model ringan vs acuan pada data tidak seimbang; (2) Mengaudit fokus <em>Grad-CAM</em> secara kuantitatif; (3) Mengaudit PTQ <em>Dynamic</em> vs <em>Static INT8</em>; (4) Membangun aplikasi Android luring + uji kamera ponsel.</li>
+              <li>&bull; <strong>Batasan:</strong> Dataset <em>GrainSet Rice</em> (31.000 citra, 8 kelas) + 20–50 foto kamera ponsel; kompresi PTQ INT8 &amp; KD (tanpa QAT/pruning); pemetaan SNI 6128:2020 bersifat indikatif berbasis hitungan butir.</li>
+            </ul>
+          </div>
+          <div class="mono-card p-3.5">
+            <div class="text-xs font-mono-code font-bold text-zinc-700 mb-1.5">MANFAAT PENELITIAN (3 KOMPONEN)</div>
+            <ul class="text-xs text-zinc-700 space-y-1.5 leading-relaxed">
+              <li>&bull; <strong>Pengembangan Ilmu (Peneliti):</strong> Rujukan ablasi atensi ringan, audit <em>XAI faithfulness</em>, dan stabilitas <em>Static INT8</em> pada citra pangan.</li>
+              <li>&bull; <strong>Masyarakat (Petani &amp; RMU):</strong> Alat bantu periksa mutu beras cepat, murah, dan tanpa internet untuk transparansi harga.</li>
+              <li>&bull; <strong>Penulis &amp; Institusi (UNIDA):</strong> Penguasaan rekayasa <em>Edge AI end-to-end</em> dan kontribusi riset terapan bernilai Islam di Prodi TI.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 05: LANDASAN TEORI & ISLAMISASI -->
+      <section class="slide flex-col justify-center max-w-5xl w-full mx-auto overflow-y-auto slide-scroll px-2" data-note="Jelaskan konsep inti dengan bahasa sederhana (tanpa membaca rumus panjang) serta tekankan muatan Islamisasi UNIDA: QS. al-Muthaffifin & al-Baqarah, menjaga harta dan jiwa.">
+        <div class="mb-3">
+          <span class="text-[11px] font-mono-code font-bold text-emerald-700 uppercase">Bab II &bull; Landasan Teori &amp; Muatan Islamisasi</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-zinc-950 mt-0.5">Empat Pilar Teori &amp; Landasan Nilai Islam</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-3">
+          <div class="mono-card p-3.5">
+            <div class="text-xs font-bold text-zinc-900">1. MobileNetV4 + Coordinate Attention (CoordAtt)</div>
+            <p class="text-xs text-zinc-600 mt-1 leading-relaxed">
+              Attention biasa (SE) memeras fitur jadi 1 angka per channel (tahu <em>apa</em>, lupa <em>di mana</em>). <strong>CoordAtt</strong> memfaktorkan pooling ke arah <strong>X dan Y</strong> terpisah agar model ringan mengunci koordinat cacat (+0,09M param).
+            </p>
+          </div>
+          <div class="mono-card p-3.5">
+            <div class="text-xs font-bold text-zinc-900">2. Grad-CAM &amp; Deletion/Insertion AUC</div>
+            <p class="text-xs text-zinc-600 mt-1 leading-relaxed">
+              <em>ROC-AUC</em> biasa hanya menilai prediksi label. <strong>Deletion/Insertion AUC</strong> menilai <em>kejujuran heatmap Grad-CAM</em> tanpa butuh <em>bounding box</em>: menghapus piksel terpenting harus menjatuhkan keyakinan model secara tajam.
+            </p>
+          </div>
+          <div class="mono-card p-3.5">
+            <div class="text-xs font-bold text-zinc-900">3. Kuantisasi PTQ Dynamic vs Static INT8 (QDQ)</div>
+            <p class="text-xs text-zinc-600 mt-1 leading-relaxed">
+              Memetakan bobot/aktivasi FP32 ke INT8 (~4&times; lebih kecil). <em>Static INT8</em> mengkalibrasi rentang aktivasi memakai data sampel sehingga aman untuk <code>Conv2d + Hardswish/Sigmoid</code>.
+            </p>
+          </div>
+          <div class="mono-card p-3.5 border-l-4 border-l-emerald-600 bg-emerald-50/30">
+            <div class="text-xs font-bold text-emerald-900">4. Perspektif Islamisasi Ilmu (FST UNIDA)</div>
+            <p class="text-xs text-zinc-700 mt-1 leading-relaxed">
+              Menolak kecurangan mutu/takaran (<strong>QS. al-Muthaffifin [83]: 1–3</strong>) dan menjaga pangan <em>halalan thayyiban</em> (<strong>QS. al-Baqarah [2]: 168</strong>) sebagai wujud <em>hifdz al-mal</em> (harta petani) &amp; <em>hifdz an-nafs</em> (kesehatan konsumen).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 06: STATE OF THE ART -->
+      <section class="slide flex-col justify-center max-w-5xl w-full mx-auto overflow-y-auto slide-scroll px-2" data-note="Tunjukkan tabel penelitian terdahulu yang konkret: semua punya celah masing-masing, dan penelitian kita tepat mengisi irisan GrainSet + Model Ringan + XAI Kuantitatif + Static INT8 Android.">
+        <div class="mb-3">
+          <span class="text-[11px] font-mono-code font-bold text-emerald-700 uppercase">Bab II &bull; Penelitian Terdahulu (State of the Art)</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-zinc-950 mt-0.5">Posisi Riset Dibanding 7 Penelitian Terdahulu</h2>
+        </div>
+        <div class="mono-card p-3.5 overflow-x-auto">
+          <table class="w-full text-left text-[11px] font-mono-code min-w-[680px]">
+            <thead>
+              <tr class="border-b border-zinc-200 text-zinc-500">
+                <th class="py-1.5">Peneliti (Tahun)</th>
+                <th class="py-1.5">Dataset &amp; Objek</th>
+                <th class="py-1.5">Metode Utama</th>
+                <th class="py-1.5">Hasil Utama</th>
+                <th class="py-1.5">Celah (*Gap*) ke Riset Ini</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-zinc-100">
+              <tr><td class="py-1.5 font-bold">Fan dkk. (2023)</td><td>GrainSet (31k beras, 8 kelas)</td><td>SE-ResNet50 (26.1M)</td><td>Acc 95.7%, F1 91.9%</td><td>Model berat GPU server; tanpa Edge/INT8 &amp; XAI</td></tr>
+              <tr><td class="py-1.5 font-bold">Moses dkk. (2022)</td><td>Beras giling res. tinggi</td><td>EfficientNet-B0</td><td>Acc 98.37%</td><td>Bukan GrainSet; belum diuji kamera ponsel</td></tr>
+              <tr><td class="py-1.5 font-bold">Din dkk. (2024)</td><td>5 varietas beras (~4.7k)</td><td>RiceNet CNN</td><td>Acc 94%</td><td>Klasifikasi varietas, bukan kelas cacat mutu</td></tr>
+              <tr><td class="py-1.5 font-bold">Saeedi dkk. (2024)</td><td>Foto HP beras Persia</td><td>ResNet &amp; U-Net</td><td>Layak bulir tunggal</td><td>Tidak menyasar cacat mutu, model ringan &amp; INT8</td></tr>
+              <tr><td class="py-1.5 font-bold">Xia dkk. (2025)</td><td>Citra industri beras</td><td>YOLOv5+SimAM, ConvNeXt</td><td>mAP 99.14%</td><td>Latar polos industri; belum uji perangkat nyata</td></tr>
+              <tr><td class="py-1.5 font-bold">Chen dkk. (2026)</td><td>Citra hitung biji-bijian</td><td>Swin + Grad-CAM</td><td>Acc 98%</td><td>Tugas hitung biji; tanpa efisiensi/latency HP</td></tr>
+              <tr><td class="py-1.5 font-bold">Saddami dkk. (2024)</td><td>Daun padi</td><td>MobileNetV2, EffNet-B0</td><td>Efisiensi CNN mobile</td><td>Objek daun padi, bukan bulir beras GrainSet</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SLIDE 07: KERANGKA BERPIKIR & HIPOTESIS -->
+      <section class="slide flex-col justify-center max-w-5xl w-full mx-auto overflow-y-auto slide-scroll px-2" data-note="Sampaikan kerangka berpikir sebagai alur sebab-akibat yang jelas, diikuti 3 hipotesis yang akan diuji secara kuantitatif.">
+        <div class="mb-4">
+          <span class="text-[11px] font-mono-code font-bold text-emerald-700 uppercase">Bab II &bull; Kerangka Berpikir &amp; Hipotesis</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-zinc-950 mt-0.5">Alur Logika Solusi &amp; Hipotesis Penelitian</h2>
+        </div>
+        <div class="mono-card p-4 mb-4 flex flex-wrap items-center justify-between gap-2 text-xs font-mono-code">
+          <span class="px-3 py-2 bg-red-50 border border-red-200 rounded font-bold text-red-800">Masalah: Manual, Berat, Shortcut</span>
+          <span>&rarr;</span>
+          <span class="px-3 py-2 bg-zinc-100 border border-zinc-300 rounded font-bold">DomainAug + CoordAtt + KD</span>
+          <span>&rarr;</span>
+          <span class="px-3 py-2 bg-zinc-100 border border-zinc-300 rounded font-bold">Audit XAI &amp; Static INT8</span>
+          <span>&rarr;</span>
+          <span class="px-3 py-2 bg-emerald-50 border border-emerald-300 rounded font-bold text-emerald-800">App Android Offline (SNI)</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="mono-card p-4">
+            <div class="text-xs font-mono-code font-bold text-emerald-700 mb-1">HIPOTESIS 1 (Kinerja)</div>
+            <p class="text-xs text-zinc-700 leading-relaxed">
+              Kombinasi <em>Domain-Safe Augmentation</em>, pembobotan kelas, dan <code>CoordAtt</code> meningkatkan <strong>Macro F1</strong> pada kelas minoritas melampaui <code>MobileNetV4-S</code> baseline maupun <code>SE-ResNet50</code>.
+            </p>
+          </div>
+          <div class="mono-card p-4">
+            <div class="text-xs font-mono-code font-bold text-emerald-700 mb-1">HIPOTESIS 2 (XAI &amp; KD)</div>
+            <p class="text-xs text-zinc-700 leading-relaxed">
+              <code>CoordAtt</code> menurunkan <em>Deletion AUC</em> dan meningkatkan fokus atensi di dalam bulir, sementara <em>Knowledge Distillation</em> dari <code>Swin-Tiny</code> menurunkan galat kalibrasi (<em>ECE</em>).
+            </p>
+          </div>
+          <div class="mono-card p-4">
+            <div class="text-xs font-mono-code font-bold text-emerald-700 mb-1">HIPOTESIS 3 (Kuantisasi)</div>
+            <p class="text-xs text-zinc-700 leading-relaxed">
+              <em>Calibrated Static INT8 (QDQ)</em> mempertahankan akurasi jauh lebih stabil dibanding <em>Dynamic INT8</em> sekaligus menekan ukuran model &lt; 3 MB untuk Android.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 08: BAB III - DATA & SKENARIO MODEL -->
+      <section class="slide flex-col justify-center max-w-5xl w-full mx-auto overflow-y-auto slide-scroll px-2" data-note="Jelaskan pembagian data resmi GrainSet (24.767 train, 3.095 val, 3.100 test) plus 20-50 foto HP nyata, serta matriks ablasi 7 konfigurasi pada MobileNetV4-Small.">
+        <div class="mb-3">
+          <span class="text-[11px] font-mono-code font-bold text-emerald-700 uppercase">Bab III &bull; Sumber Data &amp; Skenario Ablasi</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-zinc-950 mt-0.5">Dataset GrainSet Rice (31.000 Citra) &amp; Desain Eksperimen</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
+          <div class="md:col-span-5 mono-card p-4">
+            <div class="text-xs font-mono-code font-bold text-zinc-500 mb-2">PEMBAGIAN DATA RESMI</div>
+            <ul class="text-xs text-zinc-700 space-y-1.5">
+              <li>&bull; <strong>Train:</strong> 24.767 citra (pembaruan bobot).</li>
+              <li>&bull; <strong>Validation:</strong> 3.095 citra (seleksi <em>Val Macro F1</em>).</li>
+              <li>&bull; <strong>Test:</strong> 3.100 citra (2.000 Normal + 150–200 per cacat).</li>
+              <li>&bull; <strong>Uji Lapangan:</strong> 20–50 foto kamera ponsel nyata (uji <em>domain shift</em>).</li>
+            </ul>
+          </div>
+          <div class="md:col-span-7 mono-card p-4">
+            <div class="text-xs font-mono-code font-bold text-zinc-500 mb-2">SKENARIO PEMBANDING &amp; ABLASI</div>
+            <ul class="text-xs text-zinc-700 space-y-1.5">
+              <li>&bull; <strong>Acuan Berat:</strong> <code>SE-ResNet50</code> (26,1M) &amp; <code>Swin-Tiny</code> (27,5M).</li>
+              <li>&bull; <strong>Pembanding Ringan:</strong> <code>EfficientNet-B0</code> (4,02M) &amp; <code>MobileNetV3-L</code> (4,21M).</li>
+              <li>&bull; <strong>Ablasi <code>MobileNetV4-S</code>:</strong> <code>DomainAug</code>, <code>CoordAtt</code> (Hardswish/ReLU6), <code>CBAM</code>, <code>SimAM</code>, <em>Multi-Stage</em>, <em>Compact GeM Head</em>, dan <em>KD Swin-Tiny</em>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 09: BAB III - 5 TAHAPAN & METRIK -->
+      <section class="slide flex-col justify-center max-w-5xl w-full mx-auto overflow-y-auto slide-scroll px-2" data-note="Tunjukkan bahwa penelitian dilakukan bertahap dan terukur dalam 3 dimensi metrik: Klasifikasi/Kalibrasi, XAI Faithfulness, dan Efisiensi Edge.">
+        <div class="mb-4">
+          <span class="text-[11px] font-mono-code font-bold text-emerald-700 uppercase">Bab III &bull; Tahapan Penelitian &amp; Metrik Evaluasi</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-zinc-950 mt-0.5">Lima Tahap Eksekusi &amp; Indikator Keberhasilan</h2>
+        </div>
+        <div class="grid grid-cols-5 gap-2 mb-4 text-center text-[11px] font-mono-code">
+          <div class="mono-card p-2.5"><strong>Tahap 1</strong><br/>Baseline &amp; XAI</div>
+          <div class="mono-card p-2.5"><strong>Tahap 2</strong><br/>DomainAug &amp; Loss</div>
+          <div class="mono-card p-2.5"><strong>Tahap 3</strong><br/>Ablasi &amp; KD</div>
+          <div class="mono-card p-2.5"><strong>Tahap 4</strong><br/>Audit Static INT8</div>
+          <div class="mono-card p-2.5 border-emerald-500"><strong>Tahap 5</strong><br/>Android &amp; Kamera HP</div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="mono-card p-3.5">
+            <div class="text-xs font-bold text-zinc-900 mb-1">1. Klasifikasi &amp; Kalibrasi</div>
+            <p class="text-xs text-zinc-600">Accuracy, <strong>Macro F1</strong> (utama), <strong>Macro PR-AUC</strong>, Confusion Matrix, dan <strong>ECE</strong> (15 bins).</p>
+          </div>
+          <div class="mono-card p-3.5">
+            <div class="text-xs font-bold text-zinc-900 mb-1">2. Kesetiaan XAI (400 Sampel)</div>
+            <p class="text-xs text-zinc-600"><strong>Deletion AUC</strong> (&darr;), <strong>Insertion AUC</strong> (&uarr;), dan <strong>Inside-Kernel Energy Ratio</strong> (masker Otsu).</p>
+          </div>
+          <div class="mono-card p-3.5">
+            <div class="text-xs font-bold text-zinc-900 mb-1">3. Efisiensi &amp; Kuantisasi</div>
+            <p class="text-xs text-zinc-600">Parameter (M), Ukuran ONNX (MB), Latensi CPU/Android (ms), dan <strong>FP32 Agreement</strong> (%).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: HASIL STUDI PENDAHULUAN -->
+      <section class="slide flex-col justify-center max-w-5xl w-full mx-auto overflow-y-auto slide-scroll px-2" data-note="Ini bukti bahwa proposal sudah jalan dan hasilnya nyata: akurasi 98.03% (FP32) & 96.45% (Static INT8), ukuran 2.79 MB, 0.99 ms, serta Deletion AUC turun tajam ke 0.4560.">
+        <div class="mb-3">
+          <span class="text-[11px] font-mono-code font-bold text-emerald-700 uppercase">Studi Pendahuluan &bull; Bukti Kelayakan Awal</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-zinc-950 mt-0.5">Hasil Awal Tahap 1–4 pada 3.100 Citra Uji GrainSet</h2>
+        </div>
+        <div class="mono-card p-3.5 overflow-x-auto mb-3">
+          <table class="w-full text-left text-xs font-mono-code">
+            <thead>
+              <tr class="border-b border-zinc-200 text-zinc-500">
+                <th class="py-1.5">Model / Varian</th>
+                <th class="py-1.5 text-center">Size (MB)</th>
+                <th class="py-1.5 text-center">Acc</th>
+                <th class="py-1.5 text-center">Macro F1</th>
+                <th class="py-1.5 text-center">Del-AUC (&darr;)</th>
+                <th class="py-1.5 text-center">Inside-Kernel</th>
+                <th class="py-1.5 text-center">CPU 4T</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-zinc-100">
+              <tr><td class="py-1.5">SE-ResNet50 (Acuan)</td><td class="text-center">97.67</td><td class="text-center">96.42%</td><td class="text-center">94.48%</td><td class="text-center">0.5346</td><td class="text-center">56.12%</td><td class="text-center">404.0 ms</td></tr>
+              <tr><td class="py-1.5">Swin-Tiny (Teacher)</td><td class="text-center">107.65</td><td class="text-center">95.16%</td><td class="text-center">92.43%</td><td class="text-center">0.6948</td><td class="text-center">55.50%</td><td class="text-center">51.8 ms</td></tr>
+              <tr><td class="py-1.5">MobileNetV4-S (Baseline)</td><td class="text-center">9.52</td><td class="text-center">95.23%</td><td class="text-center">92.19%</td><td class="text-center text-red-600">0.8054</td><td class="text-center">53.00%</td><td class="text-center">1.7 ms</td></tr>
+              <tr class="bg-emerald-50/70"><td class="py-1.5 font-bold text-emerald-950">+ DomainAug + CoordAtt (FP32)</td><td class="text-center">9.86</td><td class="text-center font-bold text-emerald-700">98.03%</td><td class="text-center font-bold text-emerald-700">96.82%</td><td class="text-center font-bold text-emerald-700">0.4560</td><td class="text-center font-bold text-emerald-700">57.25%</td><td class="text-center">1.8 ms</td></tr>
+              <tr class="bg-emerald-50/70"><td class="py-1.5 font-bold text-emerald-950">+ DomainAug + CoordAtt (Static INT8)</td><td class="text-center font-bold">2.79</td><td class="text-center font-bold text-emerald-700">96.45%</td><td class="text-center font-bold text-emerald-700">94.87%</td><td class="text-center text-zinc-400">--</td><td class="text-center text-zinc-400">--</td><td class="text-center font-bold text-emerald-700">0.99 ms</td></tr>
+              <tr class="bg-blue-50/60"><td class="py-1.5 font-bold text-blue-950">+ CoordAtt + KD Swin (FP32 / Static INT8)</td><td class="text-center">9.86 / 2.79</td><td class="text-center">97.16 / 95.58%</td><td class="text-center">95.56 / 93.57%</td><td class="text-center">0.6172</td><td class="text-center font-bold text-blue-700">58.32%</td><td class="text-center">0.99 ms</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-zinc-600 mono-card p-3">
+          <strong>Catatan Kritis:</strong> <em>Dynamic INT8</em> tanpa kalibrasi sempat anjlok ke <strong>6,45%</strong>; dengan <em>Static INT8 QDQ</em> (200 sampel kalibrasi) akurasi pulih ke <strong>96,45%</strong> dengan ukuran <strong>2,79 MB</strong>.
+        </p>
+      </section>
+
+      <!-- SLIDE 11: DAFTAR PUSTAKA & PENUTUP -->
+      <section class="slide flex-col justify-center max-w-5xl w-full mx-auto overflow-y-auto slide-scroll px-2" data-note="Tutup presentasi dengan singkat dan ucapkan terima kasih, siap menerima arahan dan pertanyaan dari dewan penguji.">
+        <div class="mb-3">
+          <span class="text-[11px] font-mono-code font-bold text-emerald-700 uppercase">Daftar Pustaka Utama &amp; Penutup</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-zinc-950 mt-0.5">Referensi Inti &amp; Sesi Diskusi</h2>
+        </div>
+        <div class="mono-card p-4 text-xs text-zinc-700 space-y-1.5 leading-relaxed mb-4">
+          <div>&bull; <strong>BSN (2020)</strong>. <em>SNI 6128:2020 — Beras Giling: Syarat Mutu dan Metode Pengujian</em>.</div>
+          <div>&bull; <strong>Fan dkk. (2023)</strong>. GrainSet: an annotated grain kernel image database. <em>Nature Scientific Data</em>, 10(1), 778.</div>
+          <div>&bull; <strong>Qin dkk. (2024)</strong>. MobileNetV4 — Universal Models for the Mobile Ecosystem. <em>ECCV / arXiv:2404.10518</em>.</div>
+          <div>&bull; <strong>Hou dkk. (2021)</strong>. Coordinate Attention for Efficient Mobile Network Design. <em>CVPR</em>.</div>
+          <div>&bull; <strong>Jacob dkk. (2018)</strong>. Quantization and Training of Neural Networks for Integer-Arithmetic-Only Inference. <em>CVPR</em>.</div>
+          <div>&bull; <strong>Selvaraju dkk. (2017)</strong>. Grad-CAM: Visual Explanations from Deep Networks. <em>ICCV</em>.</div>
+          <div>&bull; <strong>Petsiuk dkk. (2018)</strong>. RISE: Randomized Input Sampling for Explanation (Deletion/Insertion AUC). <em>BMVC</em>.</div>
+          <div>&bull; <strong>Chen dkk. (2026)</strong>; <strong>Xia dkk. (2025)</strong>; <strong>Saeedi dkk. (2024)</strong>; <strong>Zareiforoush dkk. (2016)</strong>.</div>
+        </div>
+        <div class="text-center mono-card p-4 bg-zinc-950 text-white">
+          <div class="text-sm font-bold">Terima Kasih — Mohon Arahan &amp; Masukan Dewan Penguji</div>
+          <div class="text-[11px] font-mono-code text-zinc-400 mt-1">Dashboard Lengkap: skripsi.wedjaw.my.id &bull; MLflow: ml.wedjaw.my.id</div>
+        </div>
+      </section>
+    </main>
+
+    <div id="speaker-notes" class="hidden fixed bottom-14 left-1/2 -translate-x-1/2 w-[92%] max-w-3xl bg-zinc-950 text-zinc-100 text-xs rounded-lg p-3 shadow-lg z-40 border border-zinc-700 no-print">
+      <div class="flex justify-between items-center mb-1">
+        <span class="font-mono-code text-[10px] uppercase text-emerald-400 font-bold">Catatan Pembicara (Tekan N untuk tutup)</span>
+        <button onclick="toggleNotes()" class="text-zinc-400 hover:text-white">&times;</button>
+      </div>
+      <p id="speaker-note-text" class="leading-relaxed"></p>
+    </div>
+
+    <footer class="flex items-center justify-between pt-2 border-t border-zinc-200 z-20 no-print">
+      <div class="flex items-center space-x-2">
+        <button onclick="prevSlide()" id="btn-prev" class="px-3 py-1.5 bg-white hover:bg-zinc-100 border border-zinc-300 rounded text-xs font-mono-code font-semibold disabled:opacity-40">
+          <i class="fa-solid fa-arrow-left mr-1"></i> Prev
+        </button>
+        <button onclick="nextSlide()" id="btn-next" class="px-3 py-1.5 bg-zinc-950 hover:bg-zinc-800 text-white rounded text-xs font-mono-code font-semibold disabled:opacity-40">
+          Next <i class="fa-solid fa-arrow-right ml-1"></i>
+        </button>
+      </div>
+      <div id="slide-dots" class="hidden sm:flex items-center space-x-1.5"></div>
+      <div class="flex items-center space-x-2 text-[11px] font-mono-code">
+        <a href="./" class="text-zinc-500 hover:text-zinc-950">Home</a>
+        <span class="text-zinc-300">|</span>
+        <a href="./models.html" class="text-zinc-500 hover:text-zinc-950">Models</a>
+        <span class="text-zinc-300">|</span>
+        <a href="./gradcam.html" class="text-emerald-700 font-bold hover:underline">Grad-CAM</a>
+      </div>
+    </footer>
+
+    <script>
+      const slides = document.querySelectorAll(".slide");
+      const totalSlides = slides.length;
+      let currentSlide = 1;
+      function initDots() {
+        const dots = document.getElementById("slide-dots");
+        dots.innerHTML = "";
+        for (let i = 1; i <= totalSlides; i++) {
+          const b = document.createElement("button");
+          b.className = "w-2 h-2 rounded-full transition-all bg-zinc-300";
+          b.onclick = () => showSlide(i);
+          dots.appendChild(b);
+        }
+      }
+      function showSlide(n) {
+        if (n < 1) n = 1;
+        if (n > totalSlides) n = totalSlides;
+        currentSlide = n;
+        slides.forEach((s, idx) => s.classList.toggle("active", idx + 1 === n));
+        document.getElementById("slide-indicator").textContent = `${String(n).padStart(2, "0")} / ${String(totalSlides).padStart(2, "0")}`;
+        document.getElementById("progress-bar").style.width = `${(n / totalSlides) * 100}%`;
+        document.getElementById("btn-prev").disabled = n === 1;
+        document.getElementById("btn-next").disabled = n === totalSlides;
+        const dots = document.getElementById("slide-dots").children;
+        for (let i = 0; i < dots.length; i++) {
+          dots[i].className = i + 1 === n ? "w-5 h-2 rounded-full bg-zinc-950 transition-all" : "w-2 h-2 rounded-full bg-zinc-300 transition-all";
+        }
+        document.getElementById("speaker-note-text").textContent = slides[n - 1].dataset.note || "";
+      }
+      function nextSlide() { showSlide(currentSlide + 1); }
+      function prevSlide() { showSlide(currentSlide - 1); }
+      function toggleNotes() { document.getElementById("speaker-notes").classList.toggle("hidden"); }
+      function toggleFullScreen() {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+        else if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") nextSlide();
+        else if (e.key === "ArrowLeft" || e.key === "PageUp") prevSlide();
+        else if (e.key.toLowerCase() === "f") toggleFullScreen();
+        else if (e.key.toLowerCase() === "n") toggleNotes();
+        else if (e.key.toLowerCase() === "p") window.print();
+      });
+      window.onload = () => { initDots(); showSlide(1); };
+    </script>
+  </body>
+</html>

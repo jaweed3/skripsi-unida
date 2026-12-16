@@ -1,0 +1,74 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.6cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+\definecolor{accent}{RGB}{5,150,105}
+\definecolor{dark}{RGB}{24,24,27}
+
+\titleformat{\section}{\large\bfseries\color{dark}}{}{0em}{}[\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{accent}}{}{0em}{}
+\setlist[itemize]{nosep,leftmargin=1.3em}
+\setlist[enumerate]{nosep,leftmargin=1.5em}
+
+\begin{document}
+\begin{center}
+  {\Large\bfseries Cheat Sheet Sidang Proposal Skripsi (FST UNIDA Gontor)}\\[4pt]
+  {\small Fatih Jawwad Al Mumtaz (432022611076) $\bullet$ Pembimbing: Ustadz Oddy Virgantara Putra, M.T.}\\[2pt]
+  {\footnotesize Web Slide: \texttt{https://skripsi.wedjaw.my.id/proposal} $\bullet$ MLflow: \texttt{https://ml.wedjaw.my.id}}
+\end{center}
+
+\section{1. Alur Logika Presentasi (11 Slide, 5--7 Menit)}
+\begin{enumerate}
+  \item \textbf{Slide 1--2 (Judul \& Masalah SNI):} Mulai dari standar \textbf{SNI 6128:2020} (Premium: $\ge 95\%$ kepala, $\le 0{,}5\%$ kapur/jamur, $\le 0{,}01\%$ kotoran). Jelaskan bukti bahwa inspeksi di RMU rakyat masih visual manusia (Zareiforoush 2016; Xia 2025)---mustahil konsisten menaksir $0{,}5\%$.
+  \item \textbf{Slide 3 (Jembatan ke Edge AI):} Jangan loncat langsung ke model! Alurnya: \textit{Manual tidak konsisten $\rightarrow$ butuh alat bantu di HP $\rightarrow$ pedesaan minim internet (wajib offline/Edge AI) $\rightarrow$ SE-ResNet50 (97,67 MB; 404 ms) terlalu berat $\rightarrow$ MobileNetV4-S cepat (1,7 ms) tapi 47\% atensi bocor ke luar biji \& kolaps di Dynamic INT8 $\rightarrow$ solusi: DomainAug + CoordAtt + Static INT8.}
+  \item \textbf{Slide 4 (1 Rumusan Masalah, Tujuan, Batasan, 3 Manfaat):} Bacakan 1 rumusan masalah tunggal, jelaskan 4 tujuan sejajar, batasan (GrainSet 31k + 20--50 foto HP, tanpa QAT/pruning, SNI indikatif), dan 3 manfaat (Peneliti, Masyarakat/Petani, Penulis \& UNIDA).
+  \item \textbf{Slide 5--7 (Teori, Islamisasi, State of the Art, Hipotesis):} Tekankan \textbf{QS. al-Muthaffifin [83]: 1--3} (anti-curang mutu) \& \textbf{QS. al-Baqarah [2]: 168} (\textit{halalan thayyiban}, \textit{hifdz al-mal}, \textit{hifdz an-nafs}). Tunjukkan celah 7 penelitian terdahulu (belum ada yang menggabungkan GrainSet + model ringan + XAI kuantitatif + Static INT8 Android).
+  \item \textbf{Slide 8--11 (Metode Bab III, Hasil Awal, Pustaka):} Jelaskan split resmi (24.767 train / 3.095 val / 3.100 test), 5 tahap, lalu tutup dengan bukti studi pendahuluan (\textbf{98,03\% FP32}, \textbf{96,45\% Static INT8}, \textbf{2,79 MB}, \textbf{0,99 ms}, Del-AUC \textbf{0,4560}).
+\end{enumerate}
+
+\section{2. Penjelasan Konsep Teknis (Jika Ditanya Mendalam)}
+\subsection{A. Kenapa Harus Deep Learning, Bukan Thresholding Warna RGB Biasa?}
+Cacat beras tumpang-tindih secara warna dan bentuk. Kapur \textit{Fusarium} (\texttt{1\_F\&S}) dan bulir muda (\texttt{6\_UN}) sama-sama pucat/putih, dibedakan oleh tekstur permukaan dan tingkat opasitas; lubang hama (\texttt{4\_AP}) vs patah mekanis (\texttt{5\_BN}) dibedakan oleh pola tepi lokal yang harus tahan rotasi. Aturan warna/tepi manual rapuh terhadap pencahayaan, sedangkan CNN mempelajari fitur tekstur-morfologi secara otomatis.
+
+\subsection{B. Apa Itu Coordinate Attention (CoordAtt)?}
+Attention standar seperti \textit{Squeeze-and-Excitation (SE)} memeras seluruh peta fitur $H \times W$ menjadi satu skalar per kanal---model tahu \textit{``apa''} fiturnya, tetapi kehilangan informasi \textit{``di mana''} lokasinya. \textbf{CoordAtt} (Hou dkk., CVPR 2021) memfaktorkan \textit{global pooling} menjadi dua arah terpisah (horizontal $X$ dan vertikal $Y$), lalu menggabungkannya kembali untuk memboboti peta fitur $960 \times 7 \times 7$. Dengan tambahan hanya \textbf{+0,09M parameter} ($2{,}50\text{M} \rightarrow 2{,}59\text{M}$), model ringan dapat mengunci koordinat spasial lesi.
+
+\subsection{C. Kenapa Pakai Deletion/Insertion AUC, Bukan ROC-AUC Biasa?}
+\textbf{ROC-AUC} hanya mengevaluasi kebenaran \textit{prediksi kelas}, bukan apakah penjelasan \textit{Grad-CAM}-nya jujur. Karena GrainSet tidak memiliki anotasi \textit{bounding box} lesi, kesetiaan (\textit{faithfulness}) diukur memakai \textbf{Deletion/Insertion AUC} (Petsiuk dkk., 2018):
+\begin{itemize}
+  \item \textbf{Deletion AUC ($\downarrow$ lebih baik):} Piksel terpenting versi Grad-CAM dihapus bertahap ($0\% \rightarrow 100\%$). Jika heatmap jujur, keyakinan model anjlok cepat (Baseline \textbf{0,8054} $\rightarrow$ CoordAtt \textbf{0,4560}).
+  \item \textbf{Insertion AUC ($\uparrow$ lebih baik):} Piksel terpenting dibuka bertahap dari citra kabur.
+  \item \textbf{Inside-Kernel Energy Ratio:} Memakai masker biner Otsu untuk menghitung \% energi Grad-CAM di dalam bulir vs bocor ke latar (Baseline \textbf{53,00\%} $\rightarrow$ CoordAtt \textbf{57,25\%} $\rightarrow$ KD \textbf{58,32\%}).
+\end{itemize}
+
+\subsection{D. Kenapa Dynamic INT8 Kolaps (6,45\%) \& Bagaimana Static INT8 Memperbaikinya?}
+\texttt{quantize\_dynamic} hanya mengkuantisasi bobot operasi matriks linier dan menghitung skala aktivasi secara kasar saat inferensi; pada blok \texttt{Conv2d + Hardswish + Sigmoid} di \texttt{CoordAtt}, rentang aktivasi meluap sehingga akurasi jatuh ke \textbf{6,45\%}. \textbf{Calibrated Static INT8 (QDQ)} menjalankan 200 sampel kalibrasi terstratifikasi (25/kelas) sebelum ekspor untuk mengunci rentang skala tiap aktivasi, memulihkan akurasi ke \textbf{96,45\%} (Macro F1 \textbf{94,87\%}, ukuran \textbf{2,79 MB}, latensi \textbf{0,99 ms}).
+
+\subsection{E. Trade-Off Knowledge Distillation (KD Swin-Tiny $\rightarrow$ CoordAtt)}
+\begin{itemize}
+  \item \textbf{CoordAtt tanpa KD:} unggul pada Test Acc (\textbf{98,03\%}), Macro F1 (\textbf{96,82\%}), dan Del-AUC (\textbf{0,4560}), namun \textit{ECE} tinggi (\textbf{10,091\%}) akibat efek \textit{label smoothing} $0{,}05$ (sengaja \textit{underconfident}).
+  \item \textbf{CoordAtt + KD Swin-Tiny ($T=4{,}0, \alpha=0{,}5$):} mencetak \textbf{PR-AUC tertinggi (99,28\%)}, \textbf{Inside-Kernel tertinggi (58,32\%)}, serta memperbaiki kalibrasi \textbf{ECE 12$\times$ lipat menjadi 0,819\%} (mengikuti guru Swin-Tiny 0,796\%).
+\end{itemize}
+
+\section{3. Bank Tanya-Jawab Penguji Sidang Proposal}
+\begin{enumerate}
+  \item \textbf{``GrainSet pakai scanner, sedangkan aplikasimu pakai kamera HP. Bagaimana menjembatani beda domainnya?''} \\
+  \textit{Jawab:} Di Tahap 2 kami gunakan \textit{Domain-Safe Augmentation} (rotasi penuh, \textit{flip}, variasi kecerahan/kontras $\pm 12\%$, \textit{CoarseDropout}) agar model tidak bergantung pada orientasi atau latar scanner. Lalu di Tahap 5 (Tabel Data Bab III), kami mengumpulkan 20--50 foto kamera HP nyata khusus untuk menguji penurunan akurasi dan pergeseran Grad-CAM akibat \textit{domain shift}.
+  \item \textbf{``Kenapa di proposal pemetaan SNI 6128:2020 disebut bersifat indikatif?''} \\
+  \textit{Jawab:} Karena SNI 6128:2020 menggunakan persentase \textit{berat (gram)} dan kategori seperti menir/butir merah, sedangkan GrainSet menggunakan citra bulir tunggal dengan 8 kelas berbasis hitungan butir. Jadi aplikasi menghitung persentase jumlah butir per kelas sebagai indikator cepat mutu SNI.
+  \item \textbf{``Kenapa memilih MobileNetV4-Small, bukan EfficientNet-B0 atau Swin-Tiny?''} \\
+  \textit{Jawab:} Swin-Tiny (107,65 MB; 51,8 ms) terlalu berat untuk Android; EfficientNet-B0 (15,30 MB; 4,7 ms) masih 5,5$\times$ lebih besar dari Static INT8 kita (2,79 MB; 0,99 ms). MobileNetV4-Small + CoordAtt (2,59M param) bahkan melampaui akurasi keduanya (98,03\% FP32; 96,45\% INT8).
+  \item \textbf{``Target layer Grad-CAM tiap model apa saja?''} \\
+  \textit{Jawab:} Swin-Tiny memakai \texttt{layers[-1].blocks[-1].norm2} dengan \textit{reshape} token $49 \rightarrow 7\times7$; SE-ResNet50 memakai \texttt{layer4[-1]}; MobileNetV4-Small memakai \texttt{blocks[-1]}; dan varian usulan memakai \texttt{model.attn} (\texttt{CoordAtt}).
+  \item \textbf{``Kalau ada hal yang belum diuji (mis. CBAM atau XAI langsung pada model INT8)?''} \\
+  \textit{Jawab (jujur, jangan mengarang):} ``Bagian itu memang masuk dalam rencana ablasi lanjutan setelah proposal disetujui; saat ini baseline, DomainAug, CoordAtt, KD Swin, dan Static INT8 sudah teruji.''
+\end{enumerate}
+
+\end{document}
