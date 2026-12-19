@@ -66,15 +66,21 @@
           SEMINAR PROPOSAL SKRIPSI &bull; TEKNIK INFORMATIKA
         </span>
         <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-zinc-950 tracking-tight leading-snug max-w-3xl mb-4">
-          Klasifikasi Mutu Bulir Padi Berbasis Edge AI Mobile dengan Audit Explainability Grad-CAM dan Kuantisasi INT8
+          Klasifikasi Mutu Bulir Padi Berbasis Edge AI Mobile dengan Audit Explainability <span class="whitespace-nowrap">Grad-CAM</span> dan Kuantisasi INT8
         </h1>
         <p class="text-xs sm:text-sm text-zinc-600 max-w-2xl mb-6">
-          Implementasi pada Aplikasi Android Luring (*Offline*) untuk Mendukung Penilaian Mutu Beras Mengacu SNI 6128:2020
+          Implementasi pada Aplikasi Android Luring (<em>Offline</em>) untuk Mendukung Penilaian Mutu Beras Mengacu SNI 6128:2020
         </p>
         <div class="mono-card p-4 text-xs font-mono-code text-zinc-700 space-y-1 max-w-md w-full">
           <div><strong>Penyusun:</strong> Fatih Jawwad Al Mumtaz (432022611076)</div>
           <div><strong>Pembimbing:</strong> Ustadz Oddy Virgantara Putra, M.T.</div>
           <div><strong>Program Studi:</strong> Teknik Informatika &bull; FST UNIDA Gontor 2026</div>
+        </div>
+        <div class="mono-card p-3 mt-4 max-w-md w-full text-left">
+          <div class="text-[10px] font-mono-code font-bold text-zinc-500 uppercase mb-1">Inti dalam satu baris</div>
+          <p class="text-xs text-zinc-700 leading-relaxed">
+            Model ringan <code>MobileNetV4-S</code> + <code>CoordAtt</code> yang <strong>jejaknya bisa diaudit</strong> (Grad-CAM) dan <strong>tetap akurat setelah dikompresi</strong> ke <code>Static INT8</code> (2,79 MB) agar bisa diperiksa offline di HP Android.
+          </p>
         </div>
       </section>
 
@@ -165,23 +171,23 @@
           <span class="text-[11px] font-mono-code font-bold text-emerald-700 uppercase">Bab I &bull; Rumusan Masalah, Tujuan &amp; Manfaat</span>
           <h2 class="text-xl sm:text-2xl font-extrabold text-zinc-950 mt-0.5">Fokus Pertanyaan Riset &amp; Tiga Komponen Manfaat</h2>
         </div>
-        <div class="mono-card p-4 border-l-4 border-l-zinc-950 mb-3.5">
+        <div class="mono-card p-3 border-l-4 border-l-zinc-950 mb-2.5">
           <div class="text-[10px] font-mono-code font-bold text-zinc-500 uppercase mb-1">Rumusan Masalah Tunggal</div>
           <p class="text-xs sm:text-sm font-semibold text-zinc-900 leading-relaxed">
             &ldquo;Bagaimana merancang, mengevaluasi, dan mengompresi model klasifikasi mutu bulir padi berbasis arsitektur ringan (<code>MobileNetV4-Small</code>) agar mencapai akurasi dan kesetiaan penjelasan visual (<code>Grad-CAM</code>) yang setara atau melampaui model berat, serta tetap stabil setelah kuantisasi <code>Static INT8</code> untuk inferensi luring pada perangkat Android?&rdquo;
           </p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-          <div class="mono-card p-3.5">
-            <div class="text-xs font-mono-code font-bold text-emerald-700 mb-1.5">TUJUAN &amp; BATASAN</div>
-            <ul class="text-xs text-zinc-700 space-y-1.5 leading-relaxed">
+          <div class="mono-card p-2.5">
+            <div class="text-xs font-mono-code font-bold text-emerald-700 mb-1">TUJUAN &amp; BATASAN</div>
+            <ul class="text-[11px] text-zinc-700 space-y-1 leading-relaxed">
               <li>&bull; <strong>Tujuan:</strong> (1) Memodifikasi &amp; membandingkan model ringan vs acuan pada data tidak seimbang; (2) Mengaudit fokus <em>Grad-CAM</em> secara kuantitatif; (3) Mengaudit PTQ <em>Dynamic</em> vs <em>Static INT8</em>; (4) Membangun aplikasi Android luring + uji kamera ponsel.</li>
               <li>&bull; <strong>Batasan:</strong> Dataset <em>GrainSet Rice</em> (31.000 citra, 8 kelas) + 20–50 foto kamera ponsel; kompresi PTQ INT8 &amp; KD (tanpa QAT/pruning); pemetaan SNI 6128:2020 bersifat indikatif berbasis hitungan butir.</li>
             </ul>
           </div>
-          <div class="mono-card p-3.5">
-            <div class="text-xs font-mono-code font-bold text-zinc-700 mb-1.5">MANFAAT PENELITIAN (3 KOMPONEN)</div>
-            <ul class="text-xs text-zinc-700 space-y-1.5 leading-relaxed">
+          <div class="mono-card p-2.5">
+            <div class="text-xs font-mono-code font-bold text-zinc-700 mb-1">MANFAAT PENELITIAN (3 KOMPONEN)</div>
+            <ul class="text-[11px] text-zinc-700 space-y-1 leading-relaxed">
               <li>&bull; <strong>Pengembangan Ilmu (Peneliti):</strong> Rujukan ablasi atensi ringan, audit <em>XAI faithfulness</em>, dan stabilitas <em>Static INT8</em> pada citra pangan.</li>
               <li>&bull; <strong>Masyarakat (Petani &amp; RMU):</strong> Alat bantu periksa mutu beras cepat, murah, dan tanpa internet untuk transparansi harga.</li>
               <li>&bull; <strong>Penulis &amp; Institusi (UNIDA):</strong> Penguasaan rekayasa <em>Edge AI end-to-end</em> dan kontribusi riset terapan bernilai Islam di Prodi TI.</li>
@@ -245,13 +251,16 @@
               <tr><td class="py-1.5 font-bold">Fan dkk. (2023)</td><td>GrainSet (31k beras, 8 kelas)</td><td>SE-ResNet50 (26.1M)</td><td>Acc 95.7%, F1 91.9%</td><td>Model berat GPU server; tanpa Edge/INT8 &amp; XAI</td></tr>
               <tr><td class="py-1.5 font-bold">Moses dkk. (2022)</td><td>Beras giling res. tinggi</td><td>EfficientNet-B0</td><td>Acc 98.37%</td><td>Bukan GrainSet; belum diuji kamera ponsel</td></tr>
               <tr><td class="py-1.5 font-bold">Din dkk. (2024)</td><td>5 varietas beras (~4.7k)</td><td>RiceNet CNN</td><td>Acc 94%</td><td>Klasifikasi varietas, bukan kelas cacat mutu</td></tr>
-              <tr><td class="py-1.5 font-bold">Saeedi dkk. (2024)</td><td>Foto HP beras Persia</td><td>ResNet &amp; U-Net</td><td>Layak bulir tunggal</td><td>Tidak menyasar cacat mutu, model ringan &amp; INT8</td></tr>
+              <tr><td class="py-1.5 font-bold">Saeedi dkk. (2024)</td><td>Foto HP beras Persia</td><td>ResNet &amp; U-Net</td><td>Seg 93% IoU; klasifikasi 55%</td><td>Tidak menyasar cacat mutu, model ringan &amp; INT8</td></tr>
               <tr><td class="py-1.5 font-bold">Xia dkk. (2025)</td><td>Citra industri beras</td><td>YOLOv5+SimAM, ConvNeXt</td><td>mAP 99.14%</td><td>Latar polos industri; belum uji perangkat nyata</td></tr>
               <tr><td class="py-1.5 font-bold">Chen dkk. (2026)</td><td>Citra hitung biji-bijian</td><td>Swin + Grad-CAM</td><td>Acc 98%</td><td>Tugas hitung biji; tanpa efisiensi/latency HP</td></tr>
-              <tr><td class="py-1.5 font-bold">Saddami dkk. (2024)</td><td>Daun padi</td><td>MobileNetV2, EffNet-B0</td><td>Efisiensi CNN mobile</td><td>Objek daun padi, bukan bulir beras GrainSet</td></tr>
+              <tr><td class="py-1.5 font-bold">Saddami dkk. (2024)</td><td>Daun padi</td><td>MobileNetV2, EffNet-B0</td><td>EffNet-B0 99.52%</td><td>Objek daun padi, bukan bulir beras GrainSet</td></tr>
             </tbody>
           </table>
         </div>
+        <p class="text-xs text-zinc-600 mono-card p-3 mt-3">
+          <strong>Bacaan tabel:</strong> semua sudah bagus di satu dimensi, tapi belum ada yang menutup empat sekaligus &mdash; <em>dataset GrainSet</em>, <em>model ringan</em>, <em>audit XAI kuantitatif</em>, dan <em>Static INT8 untuk Android</em>. Itulah irisan yang dituju riset ini.
+        </p>
       </section>
 
       <!-- SLIDE 07: KERANGKA BERPIKIR & HIPOTESIS -->
@@ -348,10 +357,10 @@
       </section>
 
       <!-- SLIDE 10: HASIL STUDI PENDAHULUAN -->
-      <section class="slide flex-col justify-center max-w-5xl w-full mx-auto overflow-y-auto slide-scroll px-2" data-note="Ini bukti bahwa proposal sudah jalan dan hasilnya nyata: akurasi 98.03% (FP32) & 96.45% (Static INT8), ukuran 2.79 MB, 0.99 ms, serta Deletion AUC turun tajam ke 0.4560.">
+      <section class="slide flex-col justify-center max-w-5xl w-full mx-auto overflow-y-auto slide-scroll px-2" data-note="Tandai jelas ini studi pendahuluan, bukan hasil final. Angka inti: 98.48% FP32 / 98.29% Static INT8 pada CoordAtt-ReLU6, ukuran 2.79 MB, 0.99 ms. Del-AUC 0.8054 baseline turun ke 0.6006 (ReLU6) atau 0.4560 (Hardswish). Dynamic INT8 kolaps ke 6.45%; Static INT8 QDQ memulihkannya.">
         <div class="mb-3">
-          <span class="text-[11px] font-mono-code font-bold text-emerald-700 uppercase">Studi Pendahuluan &bull; Bukti Kelayakan Awal</span>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-zinc-950 mt-0.5">Hasil Awal Tahap 1–4 pada 3.100 Citra Uji GrainSet</h2>
+          <span class="text-[11px] font-mono-code font-bold text-emerald-700 uppercase">Studi Pendahuluan &bull; Bukti Kelayakan Awal (Bukan Hasil Final)</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-zinc-950 mt-0.5">Hasil Awal pada 3.100 Citra Uji GrainSet</h2>
         </div>
         <div class="mono-card p-3.5 overflow-x-auto mb-3">
           <table class="w-full text-left text-xs font-mono-code">
@@ -362,42 +371,57 @@
                 <th class="py-1.5 text-center">Acc</th>
                 <th class="py-1.5 text-center">Macro F1</th>
                 <th class="py-1.5 text-center">Del-AUC (&darr;)</th>
-                <th class="py-1.5 text-center">Inside-Kernel</th>
                 <th class="py-1.5 text-center">CPU 4T</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-zinc-100">
-              <tr><td class="py-1.5">SE-ResNet50 (Acuan)</td><td class="text-center">97.67</td><td class="text-center">96.42%</td><td class="text-center">94.48%</td><td class="text-center">0.5346</td><td class="text-center">56.12%</td><td class="text-center">404.0 ms</td></tr>
-              <tr><td class="py-1.5">Swin-Tiny (Teacher)</td><td class="text-center">107.65</td><td class="text-center">95.16%</td><td class="text-center">92.43%</td><td class="text-center">0.6948</td><td class="text-center">55.50%</td><td class="text-center">51.8 ms</td></tr>
-              <tr><td class="py-1.5">MobileNetV4-S (Baseline)</td><td class="text-center">9.52</td><td class="text-center">95.23%</td><td class="text-center">92.19%</td><td class="text-center text-red-600">0.8054</td><td class="text-center">53.00%</td><td class="text-center">1.7 ms</td></tr>
-              <tr class="bg-emerald-50/70"><td class="py-1.5 font-bold text-emerald-950">+ DomainAug + CoordAtt (FP32)</td><td class="text-center">9.86</td><td class="text-center font-bold text-emerald-700">98.03%</td><td class="text-center font-bold text-emerald-700">96.82%</td><td class="text-center font-bold text-emerald-700">0.4560</td><td class="text-center font-bold text-emerald-700">57.25%</td><td class="text-center">1.8 ms</td></tr>
-              <tr class="bg-emerald-50/70"><td class="py-1.5 font-bold text-emerald-950">+ DomainAug + CoordAtt (Static INT8)</td><td class="text-center font-bold">2.79</td><td class="text-center font-bold text-emerald-700">96.45%</td><td class="text-center font-bold text-emerald-700">94.87%</td><td class="text-center text-zinc-400">--</td><td class="text-center text-zinc-400">--</td><td class="text-center font-bold text-emerald-700">0.99 ms</td></tr>
-              <tr class="bg-blue-50/60"><td class="py-1.5 font-bold text-blue-950">+ CoordAtt + KD Swin (FP32 / Static INT8)</td><td class="text-center">9.86 / 2.79</td><td class="text-center">97.16 / 95.58%</td><td class="text-center">95.56 / 93.57%</td><td class="text-center">0.6172</td><td class="text-center font-bold text-blue-700">58.32%</td><td class="text-center">0.99 ms</td></tr>
+              <tr><td class="py-1.5">SE-ResNet50 (Acuan)</td><td class="text-center">97.67</td><td class="text-center">96.42%</td><td class="text-center">94.48%</td><td class="text-center">0.5346</td><td class="text-center">404.0 ms</td></tr>
+              <tr><td class="py-1.5">MobileNetV4-S (Baseline)</td><td class="text-center">9.52</td><td class="text-center">95.23%</td><td class="text-center">92.19%</td><td class="text-center text-red-600">0.8054</td><td class="text-center">1.7 ms</td></tr>
+              <tr class="bg-emerald-50/70"><td class="py-1.5 font-bold text-emerald-950">+ CoordAtt-ReLU6 (FP32)</td><td class="text-center">9.86</td><td class="text-center font-bold text-emerald-700">98.48%</td><td class="text-center font-bold text-emerald-700">97.41%</td><td class="text-center">0.6006</td><td class="text-center">1.8 ms</td></tr>
+              <tr class="bg-emerald-50/70"><td class="py-1.5 font-bold text-emerald-950">+ CoordAtt-ReLU6 (Static INT8)</td><td class="text-center font-bold">2.79</td><td class="text-center font-bold text-emerald-700">98.29%</td><td class="text-center font-bold text-emerald-700">96.99%</td><td class="text-center text-zinc-400">--</td><td class="text-center font-bold text-emerald-700">0.99 ms</td></tr>
+              <tr><td class="py-1.5">CoordAtt + KD Swin</td><td class="text-center">9.86 / 2.79</td><td class="text-center">97.16 / 95.58%</td><td class="text-center">95.56 / 93.57%</td><td class="text-center">0.6172</td><td class="text-center">0.99 ms</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="text-xs text-zinc-600 mono-card p-3">
-          <strong>Catatan Kritis:</strong> <em>Dynamic INT8</em> tanpa kalibrasi sempat anjlok ke <strong>6,45%</strong>; dengan <em>Static INT8 QDQ</em> (200 sampel kalibrasi) akurasi pulih ke <strong>96,45%</strong> dengan ukuran <strong>2,79 MB</strong>.
-        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="mono-card p-3">
+            <div class="text-[10px] font-mono-code font-bold text-zinc-500 uppercase">Klasifikasi</div>
+            <p class="text-xs text-zinc-700 mt-1">CoordAtt-ReLU6 unggul di akurasi (98,48%) <em>dan</em> paling tahan kuantisasi.</p>
+          </div>
+          <div class="mono-card p-3">
+            <div class="text-[10px] font-mono-code font-bold text-zinc-500 uppercase">XAI (Grad-CAM)</div>
+            <p class="text-xs text-zinc-700 mt-1">Deletion AUC turun 0.8054 &rarr; 0.6006 (ReLU6; varian Hardswish 0.4560), heatmap makin jujur menunjuk lesi.</p>
+          </div>
+          <div class="mono-card p-3 border-l-4 border-l-red-500">
+            <div class="text-[10px] font-mono-code font-bold text-red-600 uppercase">Peringatan Kuantisasi</div>
+            <p class="text-xs text-zinc-700 mt-1"><em>Dynamic INT8</em> tanpa kalibrasi anjlok ke <strong>6,45%</strong>; <em>Static INT8 QDQ</em> (200 sampel kalibrasi) memulihkannya.</p>
+          </div>
+        </div>
       </section>
 
       <!-- SLIDE 11: DAFTAR PUSTAKA & PENUTUP -->
       <section class="slide flex-col justify-center max-w-5xl w-full mx-auto overflow-y-auto slide-scroll px-2" data-note="Tutup presentasi dengan singkat dan ucapkan terima kasih, siap menerima arahan dan pertanyaan dari dewan penguji.">
-        <div class="mb-3">
+        <div class="mb-2">
           <span class="text-[11px] font-mono-code font-bold text-emerald-700 uppercase">Daftar Pustaka Utama &amp; Penutup</span>
           <h2 class="text-xl sm:text-2xl font-extrabold text-zinc-950 mt-0.5">Referensi Inti &amp; Sesi Diskusi</h2>
         </div>
-        <div class="mono-card p-4 text-xs text-zinc-700 space-y-1.5 leading-relaxed mb-4">
+        <div class="mono-card p-2.5 text-[10px] text-zinc-700 leading-snug mb-2 grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-0.5">
           <div>&bull; <strong>BSN (2020)</strong>. <em>SNI 6128:2020 — Beras Giling: Syarat Mutu dan Metode Pengujian</em>.</div>
           <div>&bull; <strong>Fan dkk. (2023)</strong>. GrainSet: an annotated grain kernel image database. <em>Nature Scientific Data</em>, 10(1), 778.</div>
-          <div>&bull; <strong>Qin dkk. (2024)</strong>. MobileNetV4 — Universal Models for the Mobile Ecosystem. <em>ECCV / arXiv:2404.10518</em>.</div>
+          <div>&bull; <strong>Qin dkk. (2024)</strong>. MobileNetV4 — Universal Models for the Mobile Ecosystem. <em>arXiv:2404.10518</em>.</div>
           <div>&bull; <strong>Hou dkk. (2021)</strong>. Coordinate Attention for Efficient Mobile Network Design. <em>CVPR</em>.</div>
-          <div>&bull; <strong>Jacob dkk. (2018)</strong>. Quantization and Training of Neural Networks for Integer-Arithmetic-Only Inference. <em>CVPR</em>.</div>
-          <div>&bull; <strong>Selvaraju dkk. (2017)</strong>. Grad-CAM: Visual Explanations from Deep Networks. <em>ICCV</em>.</div>
+          <div>&bull; <strong>Jacob dkk. (2018)</strong>. Quantization and Training of Neural Networks for Integer-Arithmetic-Only Inference. <em>CVPR</em>, 2704–2713.</div>
+          <div>&bull; <strong>Selvaraju dkk. (2017)</strong>. Grad-CAM: Visual Explanations from Deep Networks. <em>ICCV</em>, 618–626.</div>
           <div>&bull; <strong>Petsiuk dkk. (2018)</strong>. RISE: Randomized Input Sampling for Explanation (Deletion/Insertion AUC). <em>BMVC</em>.</div>
-          <div>&bull; <strong>Chen dkk. (2026)</strong>; <strong>Xia dkk. (2025)</strong>; <strong>Saeedi dkk. (2024)</strong>; <strong>Zareiforoush dkk. (2016)</strong>.</div>
+          <div>&bull; <strong>Moses dkk. (2022)</strong>. Deep CNN-based damage classification of milled rice grains. <em>Computers and Electronics in Agriculture</em>, 195, 106811.</div>
+          <div>&bull; <strong>Din dkk. (2024)</strong>. RiceNet: a deep CNN approach for classification of rice varieties. <em>Expert Systems with Applications</em>, 235, 121214.</div>
+          <div>&bull; <strong>Xia dkk. (2025)</strong>. An Overall Real-Time Mechanism for Classification and Quality Evaluation of Rice. <em>arXiv:2502.13764</em>.</div>
+          <div>&bull; <strong>Chen dkk. (2026)</strong>. Advanced deep learning vision transformer models for intelligent grain counting. <em>Scientific Reports</em>, 16, 18456.</div>
+          <div>&bull; <strong>Saeedi dkk. (2024)</strong>. Cell Phone Image-Based Persian Rice Detection and Classification. <em>arXiv:2404.13555</em>.</div>
+          <div>&bull; <strong>Saddami dkk. (2024)</strong>. Advancing Green AI: Lightweight CNNs for Rice Leaf Disease Identification. <em>arXiv:2408.01752</em>.</div>
+          <div>&bull; <strong>Zareiforoush dkk. (2016)</strong>. Qualitative classification of milled rice grains using computer vision and metaheuristic techniques. <em>J. Food Sci. Technol.</em>, 53(1), 118–131.</div>
         </div>
-        <div class="text-center mono-card p-4 bg-zinc-950 text-white">
+        <div class="text-center mono-card p-2.5 bg-zinc-950 text-white">
           <div class="text-sm font-bold">Terima Kasih — Mohon Arahan &amp; Masukan Dewan Penguji</div>
           <div class="text-[11px] font-mono-code text-zinc-400 mt-1">Dashboard Lengkap: skripsi.wedjaw.my.id &bull; MLflow: ml.wedjaw.my.id</div>
         </div>
