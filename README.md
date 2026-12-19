@@ -1,6 +1,6 @@
 # Skripsi Teknik Informatika UNIDA Gontor — Edge AI Mutu Bulir Padi
 
-**Optimasi dan Kompresi Model Deep Learning untuk Klasifikasi Kualitas Mutu Bulir Padi (*Rice Kernel*) Berbasis Edge AI Mobile (Offline On-Device Inference di Android, Dipetakan ke Standar SNI 6128:2020)**
+**Klasifikasi Mutu Bulir Padi Berbasis Edge AI Mobile dengan Audit Explainability Grad-CAM dan Kuantisasi INT8** (Offline On-Device Inference di Android, Dipetakan ke Standar SNI 6128:2020)
 
 - **Mahasiswa:** Fatih Jawwad Al Mumtaz (NIM `432022611076`)
 - **Pembimbing:** Ustadz Oddy Virgantara Putra, M.T.
