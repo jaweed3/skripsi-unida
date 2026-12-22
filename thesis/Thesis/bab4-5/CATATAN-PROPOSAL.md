@@ -26,3 +26,42 @@ Bab 1-3 (file proposal tidak diubah oleh PR ini):
 6. **Naskah Thesis**: `thesis/Thesis/mainmatter/` masih template
    mentah (lipsum); Bab 1-3 naskah perlu diadaptasi dari proposal,
    Bab 4-5 memakai kerangka di folder ini.
+
+## Ketentuan fakultas (FST UNIDA Gontor, Teknik Informatika)
+
+Pedoman resmi penulisan skripsi FST UNIDA tidak ditemukan terbuka di
+web; hanya contoh skripsi TI UNIDA di repo institusi (sampul, lembar
+pengesahan, pernyataan orisinalitas, kata pengantar). Karena itu
+template LaTeX existing di `thesis/` dipakai sebagai rujukan format
+paling otoritatif yang tersedia, dan kerangka Bab 4-5 mengikuti
+struktur, penamaan bab, dan format template tersebut.
+
+### Yang sudah mengikuti template existing
+- Struktur 5 bab: Introduction, Literature Review, Research
+  Methodology, Results and Discussion, Conclusion (main.tex Thesis).
+- Judul bab bahasa Inggris huruf kapital, penomoran bab Romawi,
+  section/subsection desimal (TEMPLATE.cls).
+- A4, 12pt, Times New Roman, margin atas/kiri 4 cm, bawah/kanan 3 cm.
+- Spasi 1,5 (onehalfspacing di main.tex), indentasi paragraf 1,27 cm.
+- Sitasi biblatex gaya chicago-notes dengan biber, footnote citation.
+- Tabel booktabs, daftar isi/tabel/gambar, frontmatter: cover,
+  abstract, authorization, statement of originality, acknowledgements.
+- Bahasa utama dokumen: template memuat polyglossia indonesian lalu
+  english (setmainlanguage terakhir english); proposal berbahasa
+  Indonesia, judul bab naskah berbahasa Inggris.
+
+### Perlu Fatih konfirmasi ke prodi/fakultas (jangan diasumsikan)
+1. Margin, font, dan ukuran font resmi (template: 4/4/3/3 cm,
+   Times New Roman 12pt) masih berlaku?
+2. Spasi resmi (template 1,5) dan spasi abstrak/kutipan/daftar pustaka.
+3. Gaya sitasi resmi (template chicago-notes footnote) atau APA/IEEE?
+4. Bahasa naskah: Indonesia atau Inggris, dan abstrak dwibahasa
+   (Indonesia + Inggris, mungkin Arab) beserta batas kata.
+5. Jumlah dan penamaan bab resmi, termasuk apakah Bab 4 wajib memuat
+   pengujian aplikasi (internal/external) seperti template.
+6. Format sampul, lembar pengesahan, pernyataan orisinalitas, dan
+   kata pengantar versi terbaru fakultas.
+7. Ketentuan jumlah halaman minimum/maksimum dan lampiran (kode,
+   hasil uji, surat izin) yang wajib disertakan.
+8. Apakah ada template resmi terbaru dari fakultas/prodi yang
+   menggantikan template di repo ini.
