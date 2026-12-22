@@ -1,0 +1,16 @@
+# Flutter
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+
+# Model hasil ekspor tidak di-commit
+assets/models/*.onnx
+
+# Android lokal
+android/local.properties
+android/.gradle/
+*.iml
