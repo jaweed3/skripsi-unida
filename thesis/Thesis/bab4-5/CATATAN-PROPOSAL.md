@@ -65,3 +65,9 @@ struktur, penamaan bab, dan format template tersebut.
    hasil uji, surat izin) yang wajib disertakan.
 8. Apakah ada template resmi terbaru dari fakultas/prodi yang
    menggantikan template di repo ini.
+
+
+## Sumber ketentuan resmi (dari Fatih, 2026-12-22)
+- Template proposal skripsi (Google Docs): https://docs.google.com/document/d/1REpjd-t_Fm-wIi3WM8X7a2VAu8M0LL-T/edit (isi tidak terbaca otomatis, perlu dibuka manual)
+- Template LaTeX resmi prodi: https://github.com/pptikunida/latex-thesis-unida (THESIS + THESIS PROPOSAL, XeLaTeX, biblatex/biber, polyglossia, Zotero Better BibTeX, sitasi footcite). Struktur thesis/ di repo ini berasal dari template tersebut.
+- Panduan unggah tugas akhir perpustakaan: https://library.unida.gontor.ac.id/unggah (sampul JPG/PNG maks 2MB, lembar pengesahan PDF maks 5MB, Bab 1-2 PDF maks 20MB, full text PDF maks 50MB, judul ID+EN, nama file Nama_JudulSingkat.pdf, review 2-3 hari kerja). Contoh TA di halaman itu skripsi berbahasa Arab, full text terkunci login SSO.
