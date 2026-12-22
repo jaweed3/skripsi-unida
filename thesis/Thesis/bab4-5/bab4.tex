@@ -1,0 +1,106 @@
+% Kerangka Bab 4 naskah skripsi (Fatih Jawwad Al Mumtaz)
+% Tabel hasil terisi dari PROGRESS_AND_PLAN.md repo jaweed3/skripsi-unida.
+% Narasi pembahasan ditandai [TULIS SENDIRI: ...] untuk ditulis Fatih
+% dengan kata-katanya sendiri. File ini belum di-include dari main.tex;
+% pindahkan isinya ke mainmatter/chapter-4.tex setelah narasi selesai.
+\chapter{RESULTS AND DISCUSSION}
+
+\section{Experimental Setup Recap}
+% [TULIS SENDIRI: ringkas dataset GrainSet 31.000 citra 8 kelas,
+% test set 3.100 citra, audit XAI 400 sampel terstratifikasi, metrik
+% Accuracy/Macro F1/PR-AUC/ECE/Del-AUC/Ins-AUC/Inside-Kernel, dan
+% perangkat benchmark CPU 4-thread pc-putih.]
+
+\section{Baseline Model Benchmark}
+\begin{table}[h!]
+\centering
+\caption{Benchmark model pada 3.100 citra uji GrainSet.}
+\label{tab:benchmark}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Model} & \textbf{Params} & \textbf{ONNX FP32} & \textbf{Test Acc} & \textbf{Macro F1} \\
+\midrule
+SE-ResNet50 (baseline) & 26,10M & 97,67 MB & 96,42\% & 94,48\% \\
+Swin-Tiny & 27,53M & 107,65 MB & 95,16\% & 92,43\% \\
+EfficientNet-B0 & 4,02M & 15,30 MB & 95,71\% & 93,00\% \\
+MobileNetV4-Conv-Small & 2,50M & 9,52 MB & 95,23\% & 92,19\% \\
+MobileNetV3-Large & 4,21M & 16,06 MB & 95,03\% & 92,55\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+% [TULIS SENDIRI: interpretasi trade-off akurasi vs ukuran/latensi,
+% kenapa MobileNetV4-Small dipilih sebagai basis pengembangan.]
+
+\section{MobileNet with Coordinate Attention}
+\begin{table}[h!]
+\centering
+\caption{Peningkatan bertahap MobileNetV4-Small dengan DomainAug dan CoordAtt.}
+\label{tab:coordatt}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Varian} & \textbf{Params} & \textbf{Acc} & \textbf{Macro F1} & \textbf{PR-AUC} & \textbf{ECE} \\
+\midrule
+Baseline & 2,50M & 95,23\% & 92,19\% & 97,77\% & 1,642\% \\
++ DomainAug & 2,50M & 96,45\% & 94,97\% & 98,39\% & 9,434\% \\
++ DomainAug + CoordAtt & 2,59M & 98,03\% & 96,82\% & 98,68\% & 10,091\% \\
++ CoordAtt + KD Swin-Tiny & 2,59M & 97,16\% & 95,56\% & 99,28\% & 0,819\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+% [TULIS SENDIRI: apa itu CoordAtt, kenapa kenaikan bertahap ini
+% terjadi, dan kenapa ECE naik akibat label smoothing lalu pulih
+% dengan knowledge distillation.]
+
+\section{Attention Ablation Study}
+\begin{table}[h!]
+\centering
+\caption{Ablation arsitektur MobileNetV4-Small (DomainAug + Sqrt Class Weights).}
+\label{tab:ablation}
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{Varian} & \textbf{Params} & \textbf{FP32 Acc} & \textbf{Macro F1} & \textbf{INT8 Acc} & \textbf{INT8 Size} \\
+\midrule
+CoordAtt (ref) & 2,592M & 98,03\% & 96,82\% & 96,45\% & 2,79 MB \\
+CBAM & 2,619M & 96,81\% & 95,51\% & 92,68\% & 2,79 MB \\
+SimAM & 2,503M & 98,10\% & 96,88\% & 97,55\% & 2,67 MB \\
+CoordAtt (ReLU6) & 2,592M & 98,48\% & 97,41\% & 98,29\% & 2,79 MB \\
+MultiStage CoordAtt & 2,594M & 98,00\% & 96,92\% & 70,10\% & 2,81 MB \\
+Compact GeM & 1,637M & 97,87\% & 96,47\% & 96,58\% & 1,83 MB \\
+Compact CoordAtt (ReLU6) & 1,725M & 97,61\% & 96,40\% & 96,48\% & 1,95 MB \\
+\bottomrule
+\end{tabular}
+\end{table}
+% [TULIS SENDIRI: varian mana menang di aspek apa, dan dasar
+% pemilihan kandidat model final.]
+
+\section{INT8 Quantization Results}
+% Fakta hasil: quantize_dynamic runtuh ke 6,45\% pada kombinasi
+% Conv2d + Hardswish + Sigmoid (CoordAtt). Calibrated static INT8
+% (QDQ, 200 sampel kalibrasi) memulihkan performa: CoordAtt-ReLU6
+% FP32 98,48\% menjadi INT8 98,29\% (drop 0,19 poin), 2,79 MB,
+% 0,99 ms/citra CPU 4-thread x86, FP32 agreement 99,32\%.
+% MultiStage CoordAtt anjlok ke 70,10\% INT8.
+% [TULIS SENDIRI: penjelasan kenapa Hardswish sensitif terhadap
+% kuantisasi INT8 dan kenapa ReLU6 memperbaikinya.]
+
+\section{Explainability Audit}
+% Fakta hasil: audit kuantitatif 400 sampel terstratifikasi,
+% Grad-CAM dan LayerCAM. Inside-Kernel terbaik Compact GeM 65,01\%;
+% Compact CoordAtt-ReLU6 Del-AUC 0,4527 dan Ins-AUC 0,8338.
+% Kelas terlemah Sprouted: precision 87,21\%, recall 100\%.
+% [TULIS SENDIRI: apa yang ditunjukkan Grad-CAM, dugaan penyebab
+% kelemahan kelas Sprouted.]
+
+\section{Application Testing Results}
+\subsection{Internal Testing}
+% [TULIS SENDIRI: hasil uji aplikasi Android offline Flutter +
+% ONNX Runtime setelah aplikasi jadi; latensi di HP nyata.]
+\subsection{External Testing}
+% [TULIS SENDIRI: uji kamera HP nyata pada bulir padi fisik,
+% domain shift terhadap dataset GrainSet.]
+
+\section{Discussion}
+% [TULIS SENDIRI: sintesis temuan, perbandingan dengan penelitian
+% terdahulu, pemetaan kelas ke SNI 6128:2020 yang masih indikatif,
+% keterbatasan: satu seed, test set dipakai memilih varian,
+% latensi x86 bukan HP, XAI di FP32 bukan INT8.]
