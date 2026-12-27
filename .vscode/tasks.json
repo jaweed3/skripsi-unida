@@ -1,0 +1,17 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Typst: watch proposal",
+      "type": "shell",
+      "command": "typst watch thesis-typst/proposal/main.typ",
+      "problemMatcher": []
+    },
+    {
+      "label": "Typst: watch skripsi",
+      "type": "shell",
+      "command": "typst watch thesis-typst/skripsi/main.typ",
+      "problemMatcher": []
+    }
+  ]
+}

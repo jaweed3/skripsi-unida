@@ -1,0 +1,7 @@
+{
+  "editor.formatOnSave": true,
+  "[typst]": {
+    "editor.defaultFormatter": "myriad-dreamin.tinymist"
+  },
+  "tinymist.exportPdf": "onSave"
+}
